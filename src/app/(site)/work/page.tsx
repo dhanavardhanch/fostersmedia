@@ -26,8 +26,9 @@ export default async function WorkListPage() {
             as="h1"
             immediate
             delay={0.07}
+            italicTailWords={1}
             text="Selected Work"
-            className="mt-3 font-display font-bold text-4xl sm:text-6xl leading-[1.04] tracking-[-0.03em] max-w-3xl"
+            className="mt-3 font-display font-medium text-4xl sm:text-6xl leading-[1.03] tracking-[-0.035em] max-w-3xl"
           />
           <Reveal immediate delay={0.18} distance={14}>
             <p className="mt-4 text-base text-[#C7BBB0] max-w-xl">
@@ -38,14 +39,20 @@ export default async function WorkListPage() {
         </div>
       </section>
 
-      <section className="bg-[#3B2418] py-12 sm:py-16 lg:py-24">
+      <section className="bg-[#F7F3EC] py-12 sm:py-16 lg:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-6">
           {site.caseStudies.map((study, idx) => (
             <div
               key={study.slug}
-              className={idx % 3 === 0 ? "lg:col-span-7" : "lg:col-span-5"}
+              className={idx % 3 === 0 ? "lg:col-span-12" : idx % 3 === 1 ? "lg:col-span-7" : "lg:col-span-5"}
             >
-              <CaseStudyCard study={study} index={idx} featured={idx % 3 === 0} />
+              <CaseStudyCard
+                study={study}
+                index={idx}
+                layout={idx % 3 === 0 ? "wide" : "default"}
+                tone={idx % 3 === 0 ? "cocoa" : idx % 3 === 1 ? "ink" : "cream"}
+                featured={idx % 3 === 1}
+              />
             </div>
           ))}
         </div>

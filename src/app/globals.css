@@ -9,11 +9,11 @@
   --caramel-hover: #73492F;
   --cream: #F7F3EC;
   --cream-subtle: #EFE9DF;
-  --cream-border: #DFD7CA;
-  --dark-border: #2C241E;
+  --cream-border: #DDD4C6;
+  --dark-border: #2A221C;
   --cocoa-border: #533829;
   --white: #FFFFFF;
-  --muted: #6B5F55;
+  --muted: #65594F;
   --muted-dark: #A99D91;
 
   /* Muted desaturated admin status tokens (never saturated orange/red/blue/purple) */
@@ -33,7 +33,7 @@
   --status-neutral-fg: #4B413A;
   --status-neutral-border: #D7CFC3;
 
-  --radius: 2px;
+  --radius: 3px;
 }
 
 @theme inline {
@@ -51,14 +51,21 @@
   --color-muted: var(--muted);
   --color-muted-dark: var(--muted-dark);
 
-  /* 2-font editorial pairing: Bricolage Grotesque (display) + Plus Jakarta Sans (UI / tabular metadata) */
-  --font-display: var(--font-bricolage), system-ui, -apple-system, sans-serif;
-  --font-sans: var(--font-jakarta), system-ui, -apple-system, sans-serif;
-  --font-mono: var(--font-jakarta), system-ui, -apple-system, sans-serif;
+  /*
+   * 2-font bespoke studio system:
+   * - Schibsted Grotesk: razor-sharp Swiss neo-grotesk for UI, dashboards, tight architectural headlines & tabular figures
+   * - Instrument Serif: high-contrast editorial italic & display accent for public agency storytelling
+   */
+  --font-display: var(--font-schibsted), "Helvetica Neue", Arial, sans-serif;
+  --font-sans: var(--font-schibsted), "Helvetica Neue", Arial, sans-serif;
+  --font-mono: var(--font-schibsted), "Helvetica Neue", Arial, sans-serif;
+  --font-editorial: var(--font-instrument-serif), Georgia, serif;
 }
 
-* {
-  border-color: var(--cream-border);
+@layer base {
+  * {
+    border-color: var(--cream-border);
+  }
 }
 
 html {
@@ -73,19 +80,29 @@ body {
   background-color: var(--cream);
   color: var(--ink);
   font-family: var(--font-sans);
+  font-feature-settings: "ss01" 1, "cv01" 1;
   overflow-x: clip;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   -webkit-tap-highlight-color: transparent;
 }
 
+/* Crisp Swiss architectural display weight — never chunky or bubbly */
 .font-display {
   font-family: var(--font-display);
-  font-weight: 600;
-  font-optical-sizing: auto;
+  font-weight: 500;
+  letter-spacing: -0.03em;
   text-wrap: balance;
 }
 
+/* Tall luxury magazine serif used intentionally for italic emphasis, folio numbers & pull-quotes */
+.font-editorial {
+  font-family: var(--font-editorial);
+  font-weight: 400;
+  letter-spacing: -0.015em;
+}
+
+/* Clean tabular metadata — avoids cliché developer typewriter look on eyebrows & INR values */
 .font-mono {
   font-family: var(--font-mono);
   font-variant-numeric: tabular-nums;
@@ -110,6 +127,20 @@ kbd {
 
 .editorial-rule {
   border-top: 1px solid var(--cream-border);
+}
+
+/* Subtle archival print paper grain — pure inline SVG, zero image request, zero layout cost */
+.paper-grain {
+  position: relative;
+}
+.paper-grain::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.032;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 180px 180px;
 }
 
 /* Smooth horizontal swipe strips (mobile tabs & tables) */
@@ -137,7 +168,7 @@ kbd {
 .animate-marquee {
   display: flex;
   width: max-content;
-  animation: marquee 34s linear infinite;
+  animation: marquee 36s linear infinite;
 }
 
 .animate-marquee:hover {

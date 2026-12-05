@@ -4,7 +4,7 @@ import * as React from "react";
 import { useRouter } from "next/navigation";
 import { ArrowRight, Lock } from "lucide-react";
 import { toast } from "sonner";
-import { TvMark } from "@/components/brand/TvMark";
+import { BrandLogo } from "@/components/brand/BrandLogo";
 import { Button } from "@/components/ui/button";
 import { Input, Label } from "@/components/ui/input";
 
@@ -48,15 +48,12 @@ export default function AdminLoginPage() {
   }
 
   return (
-    <div className="min-h-screen bg-[#0E0C0B] text-[#F7F3EC] flex flex-col items-center justify-center p-6">
-      <div className="w-full max-w-md border border-[#2C241E] bg-[#14110F] p-8 sm:p-10 rounded-[2px] animate-enter">
-        <div className="flex items-center justify-between pb-6 border-b border-[#2C241E]">
-          <div className="flex items-center gap-2.5">
-            <TvMark size={28} className="text-[#F7F3EC]" />
-            <span className="font-display text-lg tracking-[-0.02em]">fosters media</span>
-          </div>
-          <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#A99D91] border border-[#2C241E] px-2 py-0.5">
-            Admin Console
+    <div className="paper-grain min-h-[100dvh] bg-[#0E0C0B] text-[#F7F3EC] flex flex-col items-center justify-center p-5 sm:p-6">
+      <div className="w-full max-w-md border border-[#2A221C] bg-[#14110F] p-7 sm:p-10 rounded-[3px] animate-enter">
+        <div className="flex items-center justify-between gap-3 pb-6 border-b border-[#2A221C]">
+          <BrandLogo variant="image" theme="dark" size="md" href="/" />
+          <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#A99D91] border border-[#2A221C] px-2 py-0.5 shrink-0">
+            Admin
           </span>
         </div>
 

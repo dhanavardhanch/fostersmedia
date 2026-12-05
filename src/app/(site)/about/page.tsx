@@ -35,8 +35,9 @@ export default async function AboutPage() {
               as="h1"
               immediate
               delay={0.07}
+              italicTailWords={2}
               text="Sharp instinct. Black-tie execution."
-              className="font-display font-bold text-4xl sm:text-6xl leading-[1.04] tracking-[-0.03em]"
+              className="font-display font-medium text-4xl sm:text-6xl leading-[1.03] tracking-[-0.035em]"
             />
             <Reveal immediate delay={0.22} distance={14}>
               <p className="text-base text-[#C7BBB0] max-w-2xl leading-relaxed">
@@ -47,13 +48,13 @@ export default async function AboutPage() {
             </Reveal>
           </div>
           <HeroPlate className="lg:col-span-4 flex lg:justify-end">
-            <div className="bg-[#FFFFFF] p-6 border border-[#2C241E] inline-block">
+            <div className="bg-[#F7F3EC] p-5 border border-[#3E332B] rounded-[3px] inline-block">
               <Image
                 src="/brand/logo.png"
                 alt="Fosters Media wolf emblem"
-                width={180}
-                height={180}
-                className="w-36 h-36 object-contain"
+                width={220}
+                height={220}
+                className="w-44 h-44 sm:w-48 sm:h-48 object-contain mix-blend-multiply"
               />
             </div>
           </HeroPlate>

@@ -1,20 +1,21 @@
 import type { Metadata, Viewport } from "next";
-import { Bricolage_Grotesque, Plus_Jakarta_Sans } from "next/font/google";
+import { Schibsted_Grotesk, Instrument_Serif } from "next/font/google";
 import { Providers } from "@/components/providers";
 import { getSiteUrl } from "@/lib/env";
 import "./globals.css";
 
-const bricolage = Bricolage_Grotesque({
+const schibsted = Schibsted_Grotesk({
   subsets: ["latin"],
-  weight: ["500", "600", "700", "800"],
-  variable: "--font-bricolage",
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-schibsted",
   display: "swap",
 });
 
-const plusJakarta = Plus_Jakarta_Sans({
+const instrumentSerif = Instrument_Serif({
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-jakarta",
+  weight: ["400"],
+  style: ["normal", "italic"],
+  variable: "--font-instrument-serif",
   display: "swap",
 });
 
@@ -22,7 +23,7 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
-  themeColor: "#0E0C0B",
+  themeColor: "#F7F3EC",
 };
 
 export const metadata: Metadata = {
@@ -55,7 +56,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${bricolage.variable} ${plusJakarta.variable}`}>
+    <html lang="en" className={`${schibsted.variable} ${instrumentSerif.variable}`}>
       <body className="min-h-[100dvh] bg-[#F7F3EC] text-[#0E0C0B] font-sans antialiased">
         <Providers>{children}</Providers>
       </body>

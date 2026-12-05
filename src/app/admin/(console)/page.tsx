@@ -84,18 +84,22 @@ export default async function AdminDashboardPage() {
           <Link
             key={kpi.label}
             href={kpi.href}
-            className="group bg-[#FFFFFF] border border-[#DFD7CA] hover:border-[#0E0C0B] p-3.5 sm:p-4 rounded-[2px] transition-colors flex flex-col justify-between min-w-0"
+            className="group relative overflow-hidden bg-[#FFFFFF] border border-[#DDD4C6] hover:border-[#0E0C0B] shadow-[0_1px_2px_rgba(14,12,11,0.035)] p-3.5 sm:p-4 rounded-[3px] transition-all duration-200 hover:-translate-y-0.5 flex flex-col justify-between min-w-0"
           >
+            <span
+              aria-hidden="true"
+              className="absolute top-0 left-0 right-0 h-[2px] bg-[#8A5A3C] scale-x-0 group-hover:scale-x-100 origin-left transition-transform duration-300"
+            />
             <div className="flex items-start justify-between gap-1.5">
-              <span className="font-mono text-[10px] uppercase tracking-[0.08em] sm:tracking-[0.12em] text-[#6B5F55] leading-snug">
+              <span className="font-mono text-[10px] uppercase tracking-[0.09em] sm:tracking-[0.12em] text-[#65594F] leading-snug">
                 {kpi.label}
               </span>
-              <ArrowUpRight className="h-3.5 w-3.5 shrink-0 text-[#8E8276] group-hover:text-[#0E0C0B]" />
+              <ArrowUpRight className="h-3.5 w-3.5 shrink-0 text-[#8E8276] group-hover:text-[#0E0C0B] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
             </div>
-            <div className="mt-2.5 sm:mt-3 font-display text-xl sm:text-2xl tracking-[-0.02em] text-[#0E0C0B] tabular-nums truncate">
+            <div className="mt-2.5 sm:mt-3 font-display font-semibold text-xl sm:text-[26px] tracking-[-0.03em] text-[#0E0C0B] tabular-nums truncate">
               {kpi.value}
             </div>
-            <div className="mt-1 text-[11px] text-[#6B5F55] tabular-nums leading-snug line-clamp-2">{kpi.sub}</div>
+            <div className="mt-1 text-[11px] text-[#65594F] tabular-nums leading-snug line-clamp-2">{kpi.sub}</div>
           </Link>
         ))}
       </div>

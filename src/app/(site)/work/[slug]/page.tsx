@@ -56,8 +56,9 @@ export default async function CaseStudyDetailPage({
             as="h1"
             immediate
             delay={0.09}
+            italicTailWords={2}
             text={study.title}
-            className="mt-4 font-display font-bold text-3xl sm:text-5xl lg:text-6xl leading-[1.06] tracking-[-0.03em] max-w-4xl"
+            className="mt-4 font-display font-medium text-3xl sm:text-5xl lg:text-6xl leading-[1.04] tracking-[-0.035em] max-w-4xl"
           />
 
           <Reveal immediate delay={0.24} distance={14}>
@@ -78,7 +79,7 @@ export default async function CaseStudyDetailPage({
                 distance={14}
                 className="py-6 sm:py-8 odd:pr-4 even:pl-4 odd:border-r lg:odd:border-r-0 lg:border-r lg:last:border-r-0 border-b lg:border-b-0 [&:nth-last-child(-n+2)]:border-b-0 border-[#DFD7CA] lg:px-7 first:lg:pl-0"
               >
-                <div className="font-display font-bold text-2xl sm:text-4xl tracking-[-0.03em] text-[#0E0C0B] tabular-nums">
+                <div className="font-editorial text-4xl sm:text-5xl leading-[0.95] text-[#0E0C0B] tabular-nums">
                   <AnimatedCounter value={r.value} />
                 </div>
                 <div className="mt-1.5 text-[11px] sm:text-xs uppercase tracking-[0.12em] text-[#6B5F55]">
@@ -140,7 +141,7 @@ export default async function CaseStudyDetailPage({
                 <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#6B5F55]">
                   Headline Impact
                 </p>
-                <div className="mt-2 font-display font-bold text-4xl sm:text-5xl tracking-[-0.03em] text-[#0E0C0B]">
+                <div className="mt-2 font-editorial text-5xl sm:text-6xl leading-[0.92] text-[#0E0C0B]">
                   <AnimatedCounter value={study.headlineMetric} />
                 </div>
                 <p className="mt-1 text-xs text-[#4E433B]">{study.headlineLabel}</p>

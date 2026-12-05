@@ -26,6 +26,7 @@ test.describe("Mobile Responsiveness (390x844) & Typography Verification", () =>
     await expect(
       page.getByRole("heading", { name: /people their audience already trusts/i })
     ).toBeVisible();
+    await page.waitForTimeout(700);
     await assertNoHorizontalOverflow(page, "/");
     await page.screenshot({ path: path.join(SCREENSHOT_DIR, "m01-home-mobile.png") });
 
@@ -69,12 +70,23 @@ test.describe("Mobile Responsiveness (390x844) & Typography Verification", () =>
     await page.goto("/admin/payments");
     await page.screenshot({ path: path.join(SCREENSHOT_DIR, "m05-admin-payments-mobile.png") });
 
-    // Also capture desktop home screenshot to verify new typography pairing
+    // Also capture desktop screenshots to verify new editorial layout, logo & typography pairing
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto("/");
+    await page.waitForTimeout(900);
     await page.screenshot({ path: path.join(SCREENSHOT_DIR, "d01-home-new-fonts.png") });
+    await page.evaluate(() => window.scrollTo(0, 1450));
+    await page.waitForTimeout(700);
+    await page.screenshot({ path: path.join(SCREENSHOT_DIR, "d03-home-work-band.png") });
+    await page.evaluate(() => window.scrollTo(0, 3150));
+    await page.waitForTimeout(700);
+    await page.screenshot({ path: path.join(SCREENSHOT_DIR, "d04-home-services-band.png") });
     await page.goto("/admin");
+    await page.waitForTimeout(400);
     await page.screenshot({ path: path.join(SCREENSHOT_DIR, "d02-admin-new-fonts.png") });
+    await page.goto("/login");
+    await page.waitForTimeout(400);
+    await page.screenshot({ path: path.join(SCREENSHOT_DIR, "d05-login-desktop.png") });
 
     // Creator mobile view (Meera PIN 482910)
     await page.setViewportSize({ width: 390, height: 844 });

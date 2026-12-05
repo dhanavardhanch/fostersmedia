@@ -16,8 +16,8 @@ export function Providers({ children }: { children: React.ReactNode }) {
             background: "#0E0C0B",
             color: "#F7F3EC",
             border: "1px solid #3B2418",
-            borderRadius: "2px",
-            fontFamily: "var(--font-jakarta), system-ui, sans-serif",
+            borderRadius: "3px",
+            fontFamily: "var(--font-schibsted), Helvetica Neue, Arial, sans-serif",
             fontSize: "13px",
           },
         }}

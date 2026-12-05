@@ -1,6 +1,7 @@
 "use client";
 
 import * as React from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import {
@@ -25,7 +26,6 @@ import {
 } from "lucide-react";
 import dynamic from "next/dynamic";
 import { toast } from "sonner";
-import { TvMark } from "@/components/brand/TvMark";
 import { cn } from "@/lib/utils";
 import type { Notification } from "@/types/database";
 
@@ -117,12 +117,26 @@ export function AdminShell({
           collapsed ? "w-[72px]" : "w-[244px]"
         )}
       >
-        <div className="h-15 px-4 flex items-center justify-between border-b border-[#2C241E]">
-          <Link href="/admin" className="flex items-center gap-2.5 overflow-hidden">
-            <TvMark size={24} className="text-[#F7F3EC] shrink-0" />
+        <div className="h-16 px-3.5 flex items-center justify-between border-b border-[#2A221C]">
+          <Link href="/admin" className="flex items-center gap-2.5 overflow-hidden group">
+            <span className="h-9 w-9 shrink-0 rounded-[3px] bg-[#F7F3EC] ring-1 ring-[#F7F3EC]/20 overflow-hidden inline-flex items-center justify-center transition-transform duration-200 group-hover:scale-[1.04]">
+              <Image
+                src="/brand/logo.png"
+                alt="Fosters Media"
+                width={56}
+                height={56}
+                className="w-full h-full object-cover object-top scale-[1.46] translate-y-[16%] mix-blend-multiply"
+                priority
+              />
+            </span>
             {!collapsed ? (
-              <span className="font-display text-base tracking-[-0.02em] truncate">
-                fosters media
+              <span className="flex flex-col leading-none min-w-0">
+                <span className="font-display font-semibold text-[16px] tracking-[-0.03em] text-[#F7F3EC] truncate">
+                  fosters media
+                </span>
+                <span className="text-[9px] uppercase tracking-[0.18em] text-[#8E8276] mt-0.5">
+                  Admin Desk
+                </span>
               </span>
             ) : null}
           </Link>
@@ -213,10 +227,18 @@ export function AdminShell({
           }}
         >
           <div className="w-[272px] max-w-[84vw] h-[100dvh] bg-[#0E0C0B] text-[#F7F3EC] flex flex-col p-4 pb-[calc(1rem+env(safe-area-inset-bottom,0px))]">
-            <div className="flex items-center justify-between pb-4 border-b border-[#2C241E]">
-              <div className="flex items-center gap-2">
-                <TvMark size={22} className="text-[#F7F3EC]" />
-                <span className="font-display text-base">fosters media</span>
+            <div className="flex items-center justify-between pb-4 border-b border-[#2A221C]">
+              <div className="flex items-center gap-2.5">
+                <span className="h-9 w-9 shrink-0 rounded-[3px] bg-[#F7F3EC] overflow-hidden inline-flex items-center justify-center">
+                  <Image
+                    src="/brand/logo.png"
+                    alt="Fosters Media"
+                    width={56}
+                    height={56}
+                    className="w-full h-full object-cover object-top scale-[1.46] translate-y-[16%] mix-blend-multiply"
+                  />
+                </span>
+                <span className="font-display font-semibold text-base tracking-[-0.03em]">fosters media</span>
               </div>
               <button
                 type="button"

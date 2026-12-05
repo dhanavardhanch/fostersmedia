@@ -13,7 +13,7 @@ import {
   KeyRound,
 } from "lucide-react";
 import { toast } from "sonner";
-import { TvMark } from "@/components/brand/TvMark";
+import { BrandLogo } from "@/components/brand/BrandLogo";
 import { Modal } from "@/components/ui/modal";
 import { Button } from "@/components/ui/button";
 import { Input, Label } from "@/components/ui/input";
@@ -97,15 +97,14 @@ export function CreatorShell({
             <div className="h-full w-2/3 bg-[#8A5A3C] animate-pulse" />
           </div>
         ) : null}
-        <div className="mx-auto max-w-6xl px-3.5 sm:px-6 h-15 sm:h-16 flex items-center justify-between gap-2 sm:gap-4">
+        <div className="mx-auto max-w-6xl px-3.5 sm:px-6 h-16 flex items-center justify-between gap-2 sm:gap-4">
           <div className="flex items-center gap-3 sm:gap-6 min-w-0">
-            <Link href="/creator" className="flex items-center gap-2 min-w-0">
-              <TvMark size={22} className="text-[#F7F3EC] shrink-0" />
-              <span className="font-display text-[15px] sm:text-base tracking-[-0.02em] truncate">fosters media</span>
+            <div className="flex items-center gap-2.5 min-w-0">
+              <BrandLogo variant="image" theme="dark" size="sm" href="/creator" />
               <span className="hidden sm:inline font-mono text-[10px] uppercase tracking-[0.14em] text-[#A99D91] border border-[#2C241E] px-1.5 py-0.5 shrink-0">
                 Creator
               </span>
-            </Link>
+            </div>
 
             <nav className="hidden md:flex items-center gap-1">
               {CREATOR_NAV.map((item) => {

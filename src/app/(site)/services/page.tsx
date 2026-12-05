@@ -31,8 +31,9 @@ export default async function ServicesPage() {
             as="h1"
             immediate
             delay={0.07}
+            italicTailWords={2}
             text="End-to-end creator operations, built for brands that measure outcomes."
-            className="mt-3 font-display font-bold text-3xl sm:text-6xl leading-[1.04] tracking-[-0.03em] max-w-4xl"
+            className="mt-3 font-display font-medium text-3xl sm:text-6xl leading-[1.03] tracking-[-0.035em] max-w-4xl"
           />
           <Reveal immediate delay={0.24} distance={14}>
             <p className="mt-5 text-base text-[#C7BBB0] max-w-2xl leading-relaxed">

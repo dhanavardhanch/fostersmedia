@@ -2,11 +2,11 @@
 
 import * as React from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { useRouter, useSearchParams } from "next/navigation";
 import { ArrowRight, KeyRound, Mail } from "lucide-react";
 import { toast } from "sonner";
 import { BrandLogo } from "@/components/brand/BrandLogo";
-import { TvMark } from "@/components/brand/TvMark";
 import { Button } from "@/components/ui/button";
 import { Input, Label } from "@/components/ui/input";
 
@@ -61,12 +61,24 @@ function CreatorLoginInner() {
   return (
     <div className="min-h-screen grid lg:grid-cols-12 bg-[#F7F3EC]">
       {/* Left editorial panel */}
-      <div className="hidden lg:flex lg:col-span-5 flex-col justify-between bg-[#0E0C0B] text-[#F7F3EC] p-12 border-r border-[#2C241E]">
-        <BrandLogo variant="monochrome" theme="dark" size="md" href="/" />
-        <div className="space-y-6 max-w-md">
-          <TvMark size={44} className="text-[#8A5A3C]" />
-          <h1 className="font-display text-4xl leading-[1.08] tracking-[-0.03em]">
-            One email. Your campaign PIN. Straight to your brief.
+      <div className="paper-grain hidden lg:flex lg:col-span-5 flex-col justify-between bg-[#0E0C0B] text-[#F7F3EC] p-12 border-r border-[#2A221C]">
+        <BrandLogo variant="image" theme="dark" size="md" showTagline href="/" />
+        <div className="space-y-7 max-w-md">
+          <div className="inline-block bg-[#F7F3EC] p-3.5 rounded-[3px] border border-[#3E332B]">
+            <Image
+              src="/brand/logo.png"
+              alt="Fosters Media emblem"
+              width={136}
+              height={136}
+              className="w-28 h-28 object-contain mix-blend-multiply"
+              priority
+            />
+          </div>
+          <h1 className="font-display font-medium text-4xl leading-[1.06] tracking-[-0.035em]">
+            One email. Your campaign PIN.{" "}
+            <span className="font-editorial italic font-normal text-[1.08em]">
+              Straight to your brief.
+            </span>
           </h1>
           <p className="text-sm leading-relaxed text-[#A99D91]">
             No passwords, email OTPs, or authenticator apps needed. When a Fosters Media
@@ -74,27 +86,27 @@ function CreatorLoginInner() {
             unlocks that campaign&apos;s visits, proof uploads, and INR payouts.
           </p>
         </div>
-        <div className="pt-8 border-t border-[#2C241E] flex items-center justify-between text-xs text-[#A99D91] font-mono">
+        <div className="pt-8 border-t border-[#2A221C] flex items-center justify-between text-xs text-[#A99D91] font-mono">
           <span>FOSTERS MEDIA · CREATOR PORTAL</span>
           <span>PIN ACCESS</span>
         </div>
       </div>
 
       {/* Right auth form */}
-      <div className="lg:col-span-7 flex flex-col justify-between p-6 sm:p-12">
+      <div className="lg:col-span-7 flex flex-col justify-between p-5 sm:p-12">
         <div className="flex items-center justify-between">
           <div className="lg:hidden">
-            <BrandLogo variant="monochrome" theme="light" size="sm" href="/" />
+            <BrandLogo variant="image" theme="light" size="sm" href="/" />
           </div>
           <Link
             href="/"
-            className="text-xs uppercase tracking-[0.12em] text-[#6B5F55] hover:text-[#0E0C0B] ml-auto"
+            className="text-xs uppercase tracking-[0.12em] text-[#65594F] hover:text-[#0E0C0B] ml-auto"
           >
             Back to website
           </Link>
         </div>
 
-        <div className="w-full max-w-md mx-auto my-12">
+        <div className="w-full max-w-md mx-auto my-10 sm:my-12 animate-enter">
           <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#8A5A3C]">
             Creator Access
           </p>

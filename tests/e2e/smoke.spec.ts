@@ -173,7 +173,8 @@ test.describe("Fosters Media End-to-End Platform Smoke Flow (No MFA/OTP + Multi-
     // 9.5 VERIFY STRICT DB-ONLY ADMIN AI ASSISTANT (LIVE TABLES + OFF-TOPIC REFUSAL)
     await page.goto("/admin/assistant");
     await expect(page.getByRole("heading", { name: "Fosters DB Assistant" })).toBeVisible();
-    await page.click('button:has-text("Show live database table counts")');
+    await page.getByRole("button", { name: "New Thread" }).click();
+    await page.getByRole("button", { name: "Show live database table counts", exact: true }).click();
     await expect(page.getByText("Live Database Tables")).toBeVisible({ timeout: 15_000 });
 
     const assistantInput = page.locator('input[placeholder*="campaigns, creators"]');

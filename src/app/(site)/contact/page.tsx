@@ -31,8 +31,9 @@ export default async function ContactPage() {
             as="h1"
             immediate
             delay={0.07}
+            italicTailWords={2}
             text="Brief us in ten minutes."
-            className="mt-3 font-display font-bold text-4xl sm:text-6xl leading-[1.04] tracking-[-0.03em] max-w-3xl"
+            className="mt-3 font-display font-medium text-4xl sm:text-6xl leading-[1.03] tracking-[-0.035em] max-w-3xl"
           />
           <Reveal immediate delay={0.2} distance={14}>
             <p className="mt-4 text-base text-[#C7BBB0] max-w-xl">
