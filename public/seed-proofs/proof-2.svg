@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" fill="none">
+  <rect width="800" height="1000" fill="#0E0C0B"/>
+  <rect x="52" y="52" width="696" height="896" stroke="#3B2418" stroke-width="2" fill="#181412"/>
+  <rect x="96" y="96" width="608" height="8" fill="#3B2418"/>
+  <rect x="96" y="96" width="240" height="8" fill="#F7F3EC"/>
+  <text x="96" y="160" fill="#F7F3EC" font-family="sans-serif" font-size="22" font-weight="600">@meerabrews · 2h</text>
+  <rect x="96" y="210" width="608" height="480" fill="#2A1C15" stroke="#533829" stroke-width="2"/>
+  <text x="400" y="438" text-anchor="middle" fill="#F7F3EC" font-family="Georgia, serif" font-size="34">IG STORY SCREENSHOT</text>
+  <text x="400" y="484" text-anchor="middle" fill="#C9BAAB" font-family="monospace" font-size="16" letter-spacing="3">PROOF 02 · TAG + LOCATION STICKER</text>
+  <rect x="200" y="740" width="400" height="64" fill="#8A5A3C"/>
+  <text x="400" y="780" text-anchor="middle" fill="#FFFFFF" font-family="monospace" font-size="18" letter-spacing="2">@KORAROASTERS · LINK STICKER</text>
+  <text x="400" y="882" text-anchor="middle" fill="#A99D91" font-family="monospace" font-size="15">STORY RETENTION CAPTURE · 18H LIVE</text>
+</svg>

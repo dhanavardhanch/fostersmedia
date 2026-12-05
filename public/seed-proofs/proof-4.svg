@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" fill="none">
+  <rect width="800" height="1000" fill="#F7F3EC"/>
+  <rect x="36" y="36" width="728" height="928" stroke="#DFD7CA" stroke-width="2" fill="#FFFFFF"/>
+  <rect x="72" y="72" width="656" height="580" fill="#3B2418"/>
+  <rect x="190" y="180" width="420" height="360" fill="#F7F3EC" fill-opacity="0.08" stroke="#DFD7CA" stroke-opacity="0.4" stroke-width="2"/>
+  <text x="400" y="346" text-anchor="middle" fill="#F7F3EC" font-family="Georgia, serif" font-size="32">ROUTINE DIARY PROOF</text>
+  <text x="400" y="392" text-anchor="middle" fill="#C9BAAB" font-family="monospace" font-size="16" letter-spacing="3">VANA BOTANICS · DAY 14 CHECK-IN</text>
+  <text x="72" y="724" fill="#0E0C0B" font-family="Georgia, serif" font-size="34">Natural Daylight Texture Check</text>
+  <text x="72" y="772" fill="#6B5F55" font-family="sans-serif" font-size="20">Unfiltered bottle close-up + creator routine notes uploaded for review.</text>
+  <line x1="72" y1="820" x2="728" y2="820" stroke="#DFD7CA" stroke-width="2"/>
+  <text x="72" y="876" fill="#8A5A3C" font-family="monospace" font-size="16" letter-spacing="2">VERIFIED PROOF ASSET · FOSTERS MEDIA</text>
+</svg>

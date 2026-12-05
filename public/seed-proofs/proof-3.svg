@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" fill="none">
+  <rect width="800" height="1000" fill="#EFE9DF"/>
+  <rect x="36" y="36" width="728" height="928" stroke="#DFD7CA" stroke-width="2" fill="#F7F3EC"/>
+  <rect x="72" y="72" width="656" height="580" fill="#0E0C0B"/>
+  <polygon points="365,305 465,362 365,419" fill="#F7F3EC"/>
+  <circle cx="400" cy="362" r="96" stroke="#8A5A3C" stroke-width="3" fill="none"/>
+  <text x="400" y="520" text-anchor="middle" fill="#D5C8B8" font-family="monospace" font-size="16" letter-spacing="3">PROOF 03 · PRODUCT CLOSE-UP / CLIP</text>
+  <text x="72" y="724" fill="#0E0C0B" font-family="Georgia, serif" font-size="34">Packaging &amp; Menu Table Flatlay</text>
+  <text x="72" y="772" fill="#6B5F55" font-family="sans-serif" font-size="20">Final hero frame showing brand packaging, coupon card, and daylight lighting.</text>
+  <line x1="72" y1="820" x2="728" y2="820" stroke="#DFD7CA" stroke-width="2"/>
+  <text x="72" y="876" fill="#3B2418" font-family="monospace" font-size="16" letter-spacing="2">AUDIT READY · MINIMUM 3 PROOFS MET</text>
+</svg>

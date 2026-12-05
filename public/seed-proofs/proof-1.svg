@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" fill="none">
+  <rect width="800" height="1000" fill="#F7F3EC"/>
+  <rect x="36" y="36" width="728" height="928" stroke="#DFD7CA" stroke-width="2" fill="#FFFFFF"/>
+  <rect x="72" y="72" width="656" height="580" fill="#3B2418"/>
+  <circle cx="400" cy="362" r="140" fill="#8A5A3C" fill-opacity="0.32"/>
+  <rect x="260" y="250" width="280" height="224" stroke="#F7F3EC" stroke-width="2" fill="none"/>
+  <text x="400" y="352" text-anchor="middle" fill="#F7F3EC" font-family="Georgia, serif" font-size="32">STORE VISIT FRAME</text>
+  <text x="400" y="394" text-anchor="middle" fill="#D5C8B8" font-family="monospace" font-size="16" letter-spacing="3">PROOF 01 · COUNTER SHOT</text>
+  <text x="72" y="724" fill="#0E0C0B" font-family="Georgia, serif" font-size="34">Kora Roasters · Bandra Flagship</text>
+  <text x="72" y="772" fill="#6B5F55" font-family="sans-serif" font-size="20">Pour-over bar tasting frame captured on-site during scheduled slot.</text>
+  <line x1="72" y1="820" x2="728" y2="820" stroke="#DFD7CA" stroke-width="2"/>
+  <text x="72" y="876" fill="#8A5A3C" font-family="monospace" font-size="16" letter-spacing="2">VERIFIED PROOF ASSET · FOSTERS MEDIA</text>
+</svg>
