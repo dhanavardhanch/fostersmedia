@@ -126,18 +126,6 @@ function KineticTagline() {
           </motion.span>
         </AnimatePresence>
       </div>
-
-      {/* Subtle wordless 1px breathing scroll hairline */}
-      <span
-        aria-hidden="true"
-        className="relative block h-6 w-px overflow-hidden bg-white/15 rounded-full"
-      >
-        <motion.span
-          animate={{ y: ["-100%", "140%"] }}
-          transition={{ duration: 1.9, repeat: Infinity, ease: [0.45, 0, 0.55, 1] }}
-          className="block h-1/2 w-full bg-gradient-to-b from-transparent via-[#D4BE9F] to-transparent"
-        />
-      </span>
     </div>
   );
 }
@@ -380,11 +368,11 @@ export function LetterPortalHero({
           />
         ) : null}
 
-        {/* Dynamic falling-letter tagline + subtle 1px breathing scroll hairline (no menu/buttons) */}
+        {/* Dynamic falling-letter tagline (no menu, buttons, or scroll hairline) */}
         {webglReady ? (
           <div
             ref={entryCueRef}
-            className="absolute inset-x-0 bottom-7 sm:bottom-9 z-[24] px-5 flex justify-center text-center text-white pointer-events-none will-change-[opacity,transform]"
+            className="absolute inset-x-0 bottom-9 sm:bottom-12 z-[24] px-5 flex justify-center text-center text-white pointer-events-none will-change-[opacity,transform]"
           >
             <KineticTagline />
           </div>
