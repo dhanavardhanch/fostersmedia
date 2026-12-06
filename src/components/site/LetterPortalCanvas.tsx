@@ -694,9 +694,13 @@ export function LetterPortalCanvas({
         });
 
       const [, logoImg] = await Promise.all([
-        document.fonts?.ready
+        document.fonts
           ? Promise.race([
-              document.fonts.ready,
+              Promise.all([
+                document.fonts.load('600 120px "Outfit"').catch(() => undefined),
+                document.fonts.load('400 32px "Outfit"').catch(() => undefined),
+                document.fonts.ready,
+              ]),
               new Promise((resolve) => window.setTimeout(resolve, 1200)),
             ]).catch(() => undefined)
           : Promise.resolve(),
