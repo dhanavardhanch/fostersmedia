@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import { useRouter } from "next/navigation";
-import { AlertTriangle, ArrowLeft, ArrowRight, Check, Plus, RefreshCw, Search, Trash2 } from "lucide-react";
+import { AlertTriangle, ArrowLeft, ArrowRight, Check, Plus, RefreshCw, Search, Trash2, X } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Input, Label, Select, Textarea } from "@/components/ui/input";
@@ -52,8 +52,22 @@ export function CampaignWizardClient({
 
   // Step 2: Influencer Assignments
   const [search, setSearch] = React.useState("");
+  const [cityFilter, setCityFilter] = React.useState("all");
   const [selected, setSelected] = React.useState<SelectedAssignment[]>([]);
   const [submitting, setSubmitting] = React.useState(false);
+
+  const availableCities = React.useMemo(() => {
+    const set = new Set<string>();
+    influencers.forEach((inf) => {
+      if (inf.status !== "blocked" && inf.city) set.add(inf.city);
+    });
+    return Array.from(set).sort((a, b) => a.localeCompare(b));
+  }, [influencers]);
+
+  const totalEligible = React.useMemo(
+    () => influencers.filter((inf) => inf.status !== "blocked").length,
+    [influencers]
+  );
 
   const budgetNum = Math.max(0, Number(totalBudget) || 0);
   const committedTotal = selected.reduce((s, item) => s + (Number(item.agreed_fee) || 0), 0);
@@ -68,15 +82,20 @@ export function CampaignWizardClient({
     const q = search.trim().toLowerCase();
     return influencers.filter((inf) => {
       if (inf.status === "blocked") return false;
+      if (cityFilter !== "all" && inf.city !== cityFilter) return false;
       if (!q) return true;
       return (
         inf.profile.full_name.toLowerCase().includes(q) ||
+        inf.profile.email.toLowerCase().includes(q) ||
+        (inf.profile.phone || "").toLowerCase().includes(q) ||
         inf.city.toLowerCase().includes(q) ||
+        inf.state.toLowerCase().includes(q) ||
         inf.handle_instagram.toLowerCase().includes(q) ||
-        inf.niche.some((n) => n.toLowerCase().includes(q))
+        inf.niche.some((n) => n.toLowerCase().includes(q)) ||
+        inf.language.some((l) => l.toLowerCase().includes(q))
       );
     });
-  }, [influencers, search]);
+  }, [influencers, search, cityFilter]);
 
   async function createInlineBrand() {
     if (!newBrandName.trim()) return;
@@ -188,17 +207,17 @@ export function CampaignWizardClient({
 
   return (
     <div className="space-y-6 max-w-5xl">
-      <div className="pb-3 border-b border-[#DFD7CA]">
-        <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#8A5A3C]">
+      <div className="pb-3 border-b border-[#E6E1D9]">
+        <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#68625B]">
           Campaign Wizard · Step {step} of 3
         </p>
-        <h1 className="mt-1 font-display text-3xl tracking-[-0.03em] text-[#0E0C0B]">
+        <h1 className="mt-1 font-display text-3xl tracking-[-0.03em] text-[#111010]">
           Create Campaign &amp; Assign Roster
         </h1>
       </div>
 
       {/* Stepper */}
-      <div className="grid grid-cols-3 border border-[#DFD7CA] bg-[#FFFFFF] rounded-[2px] divide-x divide-[#DFD7CA] text-[11px] sm:text-xs">
+      <div className="grid grid-cols-3 border border-[#E6E1D9] bg-[#FFFFFF] rounded-[2px] divide-x divide-[#E6E1D9] text-[11px] sm:text-xs">
         {[
           { num: 1, short: "01. Brief", label: "01. Details & INR Budget" },
           { num: 2, short: "02. Roster", label: "02. Assign Creators & Budget Tracker" },
@@ -214,8 +233,8 @@ export function CampaignWizardClient({
             }}
             className={
               step === item.num
-                ? "py-2.5 px-2.5 sm:py-3 sm:px-4 bg-[#0E0C0B] text-[#F7F3EC] font-medium text-center sm:text-left cursor-pointer touch-manipulation"
-                : "py-2.5 px-2.5 sm:py-3 sm:px-4 text-[#6B5F55] hover:bg-[#FAF7F2] text-center sm:text-left cursor-pointer touch-manipulation"
+                ? "py-2.5 px-2.5 sm:py-3 sm:px-4 bg-[#111010] text-[#FAF8F5] font-medium text-center sm:text-left cursor-pointer touch-manipulation"
+                : "py-2.5 px-2.5 sm:py-3 sm:px-4 text-[#68625B] hover:bg-[#FAF8F5] text-center sm:text-left cursor-pointer touch-manipulation"
             }
           >
             <span className="sm:hidden">{item.short}</span>
@@ -239,7 +258,7 @@ export function CampaignWizardClient({
                   <button
                     type="button"
                     onClick={() => setNewBrandOpen((v) => !v)}
-                    className="text-[11px] font-mono text-[#8A5A3C] hover:underline cursor-pointer"
+                    className="text-[11px] font-mono text-[#68625B] hover:underline cursor-pointer"
                   >
                     + New brand
                   </button>
@@ -271,7 +290,7 @@ export function CampaignWizardClient({
             </div>
 
             {newBrandOpen ? (
-              <div className="border border-[#DFD7CA] bg-[#FAF7F2] p-4 rounded-[2px] flex flex-wrap gap-2 items-end">
+              <div className="border border-[#E6E1D9] bg-[#FAF8F5] p-4 rounded-[2px] flex flex-wrap gap-2 items-end">
                 <div className="flex-1 min-w-[160px]">
                   <Label>New Brand Name</Label>
                   <Input
@@ -316,7 +335,7 @@ export function CampaignWizardClient({
                   value={totalBudget}
                   onChange={(e) => setTotalBudget(e.target.value)}
                 />
-                <p className="mt-1 font-mono text-[11px] text-[#6B5F55]">
+                <p className="mt-1 font-mono text-[11px] text-[#68625B]">
                   Formatted: {formatINR(budgetNum)}
                 </p>
               </div>
@@ -372,7 +391,7 @@ export function CampaignWizardClient({
               />
             </div>
 
-            <div className="flex justify-end pt-3 border-t border-[#EFE9DF]">
+            <div className="flex justify-end pt-3 border-t border-[#F0ECE5]">
               <Button
                 type="button"
                 variant="primary"
@@ -398,26 +417,26 @@ export function CampaignWizardClient({
           <div
             className={
               isOverBudget
-                ? "border-2 border-[#6B3A31] bg-[#F2EAE7] p-5 rounded-[2px] space-y-2"
-                : "border border-[#DFD7CA] bg-[#FFFFFF] p-5 rounded-[2px] space-y-2"
+                ? "border-2 border-[#703932] bg-[#F4ECEA] p-5 rounded-[2px] space-y-2"
+                : "border border-[#E6E1D9] bg-[#FFFFFF] p-5 rounded-[2px] space-y-2"
             }
           >
             <div className="flex flex-wrap items-center justify-between gap-4">
               <div>
-                <div className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#6B5F55]">
+                <div className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#68625B]">
                   Live Budget Tracker (INR)
                 </div>
                 <div className="mt-1 flex flex-wrap items-baseline gap-4 tabular-nums">
-                  <span className="font-display text-2xl text-[#0E0C0B]">
+                  <span className="font-display text-2xl text-[#111010]">
                     Committed: {formatINR(committedTotal)}
                   </span>
-                  <span className="text-xs text-[#6B5F55]">
+                  <span className="text-xs text-[#68625B]">
                     Total Budget: {formatINR(budgetNum)}
                   </span>
                   <span
                     className={
                       isOverBudget
-                        ? "text-xs font-mono font-medium text-[#6B3A31]"
+                        ? "text-xs font-mono font-medium text-[#703932]"
                         : "text-xs font-mono text-[#344B32]"
                     }
                   >
@@ -427,7 +446,7 @@ export function CampaignWizardClient({
                   </span>
                 </div>
               </div>
-              <div className="font-mono text-xs text-[#4E433B]">
+              <div className="font-mono text-xs text-[#4A4540]">
                 {selected.length} creator(s) · {totalGeneratedVisits} visit(s) to generate
               </div>
             </div>
@@ -435,7 +454,7 @@ export function CampaignWizardClient({
             {isOverBudget ? (
               <div
                 role="alert"
-                className="flex items-center gap-2 text-xs font-medium text-[#6B3A31] pt-1"
+                className="flex items-center gap-2 text-xs font-medium text-[#703932] pt-1"
               >
                 <AlertTriangle className="h-4 w-4 shrink-0" />
                 <span>
@@ -450,53 +469,100 @@ export function CampaignWizardClient({
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
             {/* Multi-select Roster Picker */}
             <Card className="lg:col-span-5">
-              <CardHeader>
-                <CardTitle>Select Creators</CardTitle>
-                <div className="relative mt-2">
-                  <Search className="h-3.5 w-3.5 text-[#8E8276] absolute left-3 top-3" />
+              <CardHeader className="space-y-2.5">
+                <div className="flex items-center justify-between gap-2">
+                  <CardTitle>Select Creators</CardTitle>
+                  <span className="text-[11px] text-[#68625B]">
+                    {filteredInfluencers.length} of {totalEligible}
+                  </span>
+                </div>
+                <div className="relative">
+                  <Search className="h-3.5 w-3.5 text-[#68625B] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
                   <Input
+                    aria-label="Search influencers to assign"
                     value={search}
                     onChange={(e) => setSearch(e.target.value)}
-                    placeholder="Filter by name, city, niche..."
-                    className="pl-8 h-9 text-xs"
+                    placeholder="Search name, @handle, email, city, niche..."
+                    className="pl-9 pr-8 h-9 text-xs"
                   />
-                </div>
-              </CardHeader>
-              <CardContent className="p-0 max-h-[420px] overflow-y-auto divide-y divide-[#EFE9DF]">
-                {filteredInfluencers.map((inf) => {
-                  const picked = selected.some((s) => s.influencer.id === inf.id);
-                  return (
+                  {search ? (
                     <button
-                      key={inf.id}
                       type="button"
-                      onClick={() => toggleInfluencer(inf)}
-                      className={
-                        picked
-                          ? "w-full text-left px-4 py-3 bg-[#F7F3EC] flex items-center justify-between gap-2 cursor-pointer"
-                          : "w-full text-left px-4 py-3 hover:bg-[#FAF7F2] flex items-center justify-between gap-2 cursor-pointer"
-                      }
+                      onClick={() => setSearch("")}
+                      aria-label="Clear search"
+                      className="absolute right-2.5 top-1/2 -translate-y-1/2 h-5 w-5 rounded-full inline-flex items-center justify-center text-[#68625B] hover:text-[#111010] hover:bg-[#EFECE7] cursor-pointer"
                     >
-                      <div className="min-w-0">
-                        <div className="text-xs font-medium text-[#0E0C0B] truncate">
-                          {inf.profile.full_name}
-                        </div>
-                        <div className="text-[11px] font-mono text-[#6B5F55] truncate">
-                          {inf.handle_instagram} · {inf.city} ·{" "}
-                          {formatCompactCount(inf.followers_instagram)}
-                        </div>
-                      </div>
-                      <span
+                      <X className="h-3 w-3" />
+                    </button>
+                  ) : null}
+                </div>
+                {availableCities.length > 1 ? (
+                  <Select
+                    aria-label="Filter by city"
+                    value={cityFilter}
+                    onChange={(e) => setCityFilter(e.target.value)}
+                    className="h-8 text-xs"
+                  >
+                    <option value="all">All cities ({totalEligible})</option>
+                    {availableCities.map((city) => (
+                      <option key={city} value={city}>
+                        {city}
+                      </option>
+                    ))}
+                  </Select>
+                ) : null}
+              </CardHeader>
+              <CardContent className="p-0 max-h-[420px] overflow-y-auto divide-y divide-[#F0ECE5]">
+                {filteredInfluencers.length === 0 ? (
+                  <div className="px-4 py-10 text-center text-xs text-[#68625B] space-y-2">
+                    <p>No influencers match your filter.</p>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setSearch("");
+                        setCityFilter("all");
+                      }}
+                      className="text-[#111010] underline underline-offset-2 hover:text-[#9A7B5C] cursor-pointer"
+                    >
+                      Clear filters
+                    </button>
+                  </div>
+                ) : (
+                  filteredInfluencers.map((inf) => {
+                    const picked = selected.some((s) => s.influencer.id === inf.id);
+                    return (
+                      <button
+                        key={inf.id}
+                        type="button"
+                        onClick={() => toggleInfluencer(inf)}
                         className={
                           picked
-                            ? "h-5 w-5 inline-flex items-center justify-center bg-[#0E0C0B] text-[#F7F3EC] rounded-[2px] shrink-0"
-                            : "h-5 w-5 inline-flex items-center justify-center border border-[#DFD7CA] rounded-[2px] shrink-0"
+                            ? "w-full text-left px-4 py-3 bg-[#FAF8F5] flex items-center justify-between gap-2 cursor-pointer transition-colors"
+                            : "w-full text-left px-4 py-3 hover:bg-[#FAF8F5]/75 flex items-center justify-between gap-2 cursor-pointer transition-colors"
                         }
                       >
-                        {picked ? <Check className="h-3 w-3" /> : null}
-                      </span>
-                    </button>
-                  );
-                })}
+                        <div className="min-w-0">
+                          <div className="text-xs font-medium text-[#111010] truncate">
+                            {inf.profile.full_name}
+                          </div>
+                          <div className="text-[11px] text-[#68625B] truncate">
+                            <span className="text-[#9A7B5C]">{inf.handle_instagram}</span> ·{" "}
+                            {inf.city} · {formatCompactCount(inf.followers_instagram)}
+                          </div>
+                        </div>
+                        <span
+                          className={
+                            picked
+                              ? "h-5 w-5 inline-flex items-center justify-center bg-[#111010] text-white rounded-full shrink-0"
+                              : "h-5 w-5 inline-flex items-center justify-center border border-[#D8D1C7] rounded-full shrink-0"
+                          }
+                        >
+                          {picked ? <Check className="h-3 w-3" /> : null}
+                        </span>
+                      </button>
+                    );
+                  })
+                )}
               </CardContent>
             </Card>
 
@@ -510,28 +576,28 @@ export function CampaignWizardClient({
               </CardHeader>
               <CardContent className="space-y-4">
                 {selected.length === 0 ? (
-                  <p className="py-10 text-center text-xs text-[#6B5F55]">
+                  <p className="py-10 text-center text-xs text-[#68625B]">
                     Select one or more creators from the left roster to configure fees and visits.
                   </p>
                 ) : (
                   selected.map((item) => (
                     <div
                       key={item.influencer.id}
-                      className="border border-[#DFD7CA] bg-[#FAF7F2] p-4 rounded-[2px] space-y-3"
+                      className="border border-[#E6E1D9] bg-[#FAF8F5] p-4 rounded-[2px] space-y-3"
                     >
                       <div className="flex items-center justify-between">
                         <div>
-                          <div className="text-sm font-medium text-[#0E0C0B]">
+                          <div className="text-sm font-medium text-[#111010]">
                             {item.influencer.profile.full_name}
                           </div>
-                          <div className="text-[11px] font-mono text-[#6B5F55]">
+                          <div className="text-[11px] font-mono text-[#68625B]">
                             {item.influencer.handle_instagram} · {item.influencer.city}
                           </div>
                         </div>
                         <button
                           type="button"
                           onClick={() => toggleInfluencer(item.influencer)}
-                          className="p-1.5 text-[#6B5F55] hover:text-[#6B3A31] cursor-pointer"
+                          className="p-1.5 text-[#68625B] hover:text-[#703932] cursor-pointer"
                           aria-label="Remove creator"
                         >
                           <Trash2 className="h-4 w-4" />
@@ -593,9 +659,9 @@ export function CampaignWizardClient({
                                   access_pin: randomSixDigitPin(),
                                 })
                               }
-                              className="h-10 w-10 shrink-0 inline-flex items-center justify-center border border-[#DFD7CA] bg-[#FFFFFF] hover:border-[#0E0C0B] rounded-[2px] cursor-pointer"
+                              className="h-10 w-10 shrink-0 inline-flex items-center justify-center border border-[#E6E1D9] bg-[#FFFFFF] hover:border-[#111010] rounded-[2px] cursor-pointer"
                             >
-                              <RefreshCw className="h-3.5 w-3.5 text-[#4E433B]" />
+                              <RefreshCw className="h-3.5 w-3.5 text-[#4A4540]" />
                             </button>
                           </div>
                         </div>
@@ -652,26 +718,26 @@ export function CampaignWizardClient({
           </CardHeader>
           <CardContent className="space-y-5">
             {selected.length > 0 ? (
-              <div className="border border-[#DFD7CA] rounded-[2px] overflow-x-auto">
+              <div className="border border-[#E6E1D9] rounded-[2px] overflow-x-auto">
                 <table className="w-full text-xs">
                   <thead>
-                    <tr className="bg-[#FAF7F2] border-b border-[#DFD7CA] text-left font-mono text-[10px] uppercase text-[#6B5F55]">
+                    <tr className="bg-[#FAF8F5] border-b border-[#E6E1D9] text-left font-mono text-[10px] uppercase text-[#68625B]">
                       <th className="p-2.5">Creator</th>
                       <th className="p-2.5">Login Email</th>
                       <th className="p-2.5">Campaign PIN</th>
                       <th className="p-2.5 text-right">Fee / Visits</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-[#EFE9DF]">
+                  <tbody className="divide-y divide-[#F0ECE5]">
                     {selected.map((s) => (
                       <tr key={s.influencer.id}>
-                        <td className="p-2.5 font-medium text-[#0E0C0B]">
+                        <td className="p-2.5 font-medium text-[#111010]">
                           {s.influencer.profile.full_name}
                         </td>
-                        <td className="p-2.5 font-mono text-[#4E433B]">
+                        <td className="p-2.5 font-mono text-[#4A4540]">
                           {s.influencer.profile.email}
                         </td>
-                        <td className="p-2.5 font-mono font-semibold tracking-[0.18em] text-[#3B2418]">
+                        <td className="p-2.5 font-mono font-semibold tracking-[0.18em] text-[#1D1D1B]">
                           {s.access_pin || "Auto-gen"}
                         </td>
                         <td className="p-2.5 text-right font-mono tabular-nums">
@@ -683,39 +749,39 @@ export function CampaignWizardClient({
                 </table>
               </div>
             ) : null}
-            <div className="grid sm:grid-cols-3 gap-4 border border-[#DFD7CA] bg-[#FAF7F2] p-5 rounded-[2px] text-xs">
+            <div className="grid sm:grid-cols-3 gap-4 border border-[#E6E1D9] bg-[#FAF8F5] p-5 rounded-[2px] text-xs">
               <div>
-                <div className="font-mono uppercase text-[10px] text-[#6B5F55]">Campaign</div>
-                <div className="mt-1 font-medium text-sm text-[#0E0C0B]">{title}</div>
-                <div className="text-[#6B5F55] mt-0.5">
+                <div className="font-mono uppercase text-[10px] text-[#68625B]">Campaign</div>
+                <div className="mt-1 font-medium text-sm text-[#111010]">{title}</div>
+                <div className="text-[#68625B] mt-0.5">
                   {startDate} → {endDate}
                 </div>
               </div>
               <div>
-                <div className="font-mono uppercase text-[10px] text-[#6B5F55]">
+                <div className="font-mono uppercase text-[10px] text-[#68625B]">
                   Budget vs Committed
                 </div>
-                <div className="mt-1 font-mono text-sm font-medium text-[#0E0C0B]">
+                <div className="mt-1 font-mono text-sm font-medium text-[#111010]">
                   {formatINR(committedTotal)} / {formatINR(budgetNum)}
                 </div>
                 {isOverBudget ? (
-                  <div className="text-[#6B3A31] font-medium mt-0.5">Exceeds budget!</div>
+                  <div className="text-[#703932] font-medium mt-0.5">Exceeds budget!</div>
                 ) : (
                   <div className="text-[#344B32] mt-0.5">Within budget</div>
                 )}
               </div>
               <div>
-                <div className="font-mono uppercase text-[10px] text-[#6B5F55]">
+                <div className="font-mono uppercase text-[10px] text-[#68625B]">
                   Visits to Auto-Generate
                 </div>
-                <div className="mt-1 font-mono text-sm font-medium text-[#0E0C0B]">
+                <div className="mt-1 font-mono text-sm font-medium text-[#111010]">
                   {totalGeneratedVisits} visits across {selected.length} creator(s)
                 </div>
-                <div className="text-[#6B5F55] mt-0.5">3 proofs required per visit</div>
+                <div className="text-[#68625B] mt-0.5">3 proofs required per visit</div>
               </div>
             </div>
 
-            <div className="flex items-center justify-between pt-4 border-t border-[#EFE9DF]">
+            <div className="flex items-center justify-between pt-4 border-t border-[#F0ECE5]">
               <Button type="button" variant="outline" onClick={() => setStep(2)}>
                 <ArrowLeft className="h-4 w-4" /> Back to Assignments
               </Button>

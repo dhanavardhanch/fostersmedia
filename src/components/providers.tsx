@@ -13,11 +13,11 @@ export function Providers({ children }: { children: React.ReactNode }) {
         mobileOffset={{ bottom: 76, left: 12, right: 12 }}
         toastOptions={{
           style: {
-            background: "#0E0C0B",
-            color: "#F7F3EC",
-            border: "1px solid #3B2418",
-            borderRadius: "3px",
-            fontFamily: "var(--font-schibsted), Helvetica Neue, Arial, sans-serif",
+            background: "#111010",
+            color: "#FAF8F5",
+            border: "1px solid #2C2926",
+            borderRadius: "4px",
+            fontFamily: "var(--font-manrope), system-ui, sans-serif",
             fontSize: "13px",
           },
         }}

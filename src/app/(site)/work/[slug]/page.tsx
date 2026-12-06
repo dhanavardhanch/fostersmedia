@@ -1,10 +1,10 @@
 import Link from "next/link";
+import Image from "next/image";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight, Check } from "lucide-react";
+import { getCaseStudyPhoto, getEditorialCaseStudy } from "@/content/site";
 import { getSiteContent } from "@/lib/data/repository";
 import {
-  AnimatedCounter,
-  DrawRule,
   Reveal,
   StaggerGroup,
   StaggerItem,
@@ -20,143 +20,119 @@ export default async function CaseStudyDetailPage({
 }) {
   const { slug } = await params;
   const site = await getSiteContent();
-  const study = site.caseStudies.find((c) => c.slug === slug);
-  if (!study) notFound();
-
   const currentIdx = site.caseStudies.findIndex((c) => c.slug === slug);
-  const nextStudy = site.caseStudies[(currentIdx + 1) % site.caseStudies.length];
+  const rawStudy = site.caseStudies[currentIdx];
+  if (!rawStudy) notFound();
+  const study = getEditorialCaseStudy(rawStudy);
+
+  const heroPhoto = getCaseStudyPhoto(study.slug, currentIdx);
+  const rawNext = site.caseStudies[(currentIdx + 1) % site.caseStudies.length];
+  const nextStudy = rawNext ? getEditorialCaseStudy(rawNext) : null;
 
   return (
     <div>
-      <section className="bg-[#0E0C0B] text-[#F7F3EC] border-b border-[#2C241E]">
-        <div className="mx-auto max-w-6xl px-4 sm:px-8 py-12 sm:py-16 lg:py-24">
+      {/* Full-bleed campaign still hero */}
+      <section className="relative min-h-[64vh] sm:min-h-[72vh] bg-[#111010] text-white flex items-end overflow-hidden">
+        <Image
+          src={heroPhoto}
+          alt={`${study.brand} — ${study.title}`}
+          fill
+          sizes="100vw"
+          priority
+          className="object-cover"
+        />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#111010]/92 via-[#111010]/45 to-[#111010]/40" />
+        <div className="relative z-10 mx-auto max-w-6xl w-full px-5 sm:px-8 pt-32 pb-12 sm:pb-16 space-y-5">
           <Reveal immediate distance={8}>
             <Link
               href="/work"
-              className="group inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-[0.14em] text-[#A99D91] hover:text-[#F7F3EC] transition-colors"
+              className="group inline-flex items-center gap-1.5 text-xs uppercase tracking-[0.16em] text-white/75 hover:text-white transition-colors"
             >
-              <ArrowLeft className="h-3.5 w-3.5 transition-transform duration-200 group-hover:-translate-x-1" />{" "}
-              All Case Studies
+              <ArrowLeft className="h-3.5 w-3.5 transition-transform group-hover:-translate-x-1" />
+              Back to lookbook
             </Link>
           </Reveal>
 
           <Reveal immediate delay={0.05} distance={10}>
-            <div className="mt-7 sm:mt-8 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-mono uppercase tracking-[0.14em] text-[#C8B8A6]">
-              <span>{study.brand}</span>
-              <span>·</span>
-              <span>{study.category}</span>
-              <span>·</span>
-              <span>{study.city}</span>
-              <span>·</span>
-              <span>{study.year}</span>
+            <div className="flex flex-wrap items-center gap-2 text-xs text-white/80">
+              <span className="px-3 py-1 rounded-full bg-white/15 backdrop-blur-sm border border-white/20">
+                {study.category}
+              </span>
+              <span className="px-3 py-1 rounded-full bg-black/35 backdrop-blur-sm border border-white/15">
+                {study.brand} · {study.city}
+              </span>
             </div>
           </Reveal>
 
           <TextReveal
             as="h1"
             immediate
-            delay={0.09}
-            italicTailWords={2}
+            delay={0.08}
             text={study.title}
-            className="mt-4 font-display font-medium text-3xl sm:text-5xl lg:text-6xl leading-[1.04] tracking-[-0.035em] max-w-4xl"
+            className="font-display font-light text-3xl sm:text-5xl lg:text-6xl leading-[1.06] tracking-[-0.03em] max-w-4xl"
           />
 
-          <Reveal immediate delay={0.24} distance={14}>
-            <p className="mt-5 sm:mt-6 text-base sm:text-lg text-[#C7BBB0] max-w-2xl leading-relaxed">
+          <Reveal immediate delay={0.2} distance={12}>
+            <p className="text-base sm:text-lg text-white/78 max-w-2xl leading-relaxed">
               {study.summary}
             </p>
           </Reveal>
         </div>
       </section>
 
-      <section className="bg-[#F7F3EC] border-b border-[#DFD7CA]">
-        <div className="mx-auto max-w-6xl px-4 sm:px-8">
-          <div className="grid grid-cols-2 lg:grid-cols-4">
-            {study.results.map((r, idx) => (
-              <Reveal
-                key={r.label}
-                delay={idx * 0.06}
-                distance={14}
-                className="py-6 sm:py-8 odd:pr-4 even:pl-4 odd:border-r lg:odd:border-r-0 lg:border-r lg:last:border-r-0 border-b lg:border-b-0 [&:nth-last-child(-n+2)]:border-b-0 border-[#DFD7CA] lg:px-7 first:lg:pl-0"
-              >
-                <div className="font-editorial text-4xl sm:text-5xl leading-[0.95] text-[#0E0C0B] tabular-nums">
-                  <AnimatedCounter value={r.value} />
-                </div>
-                <div className="mt-1.5 text-[11px] sm:text-xs uppercase tracking-[0.12em] text-[#6B5F55]">
-                  {r.label}
-                </div>
-              </Reveal>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="bg-[#FFFFFF] border-b border-[#DFD7CA]">
-        <div className="mx-auto max-w-6xl px-4 sm:px-8 py-12 sm:py-16 lg:py-24 grid lg:grid-cols-12 gap-10 sm:gap-12">
-          <div className="lg:col-span-7 space-y-10">
-            <Reveal distance={16}>
-              <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#8A5A3C]">
-                The Challenge
+      {/* Clean narrative + creative direction (no inflated metric blocks) */}
+      <section className="bg-[#FAF8F5] text-[#111010]">
+        <div className="mx-auto max-w-6xl px-5 sm:px-8 py-16 sm:py-24 grid lg:grid-cols-12 gap-12">
+          <div className="lg:col-span-7 space-y-12">
+            <Reveal distance={16} className="space-y-3">
+              <p className="text-[11px] uppercase tracking-[0.2em] text-[#9A7B5C] font-medium">
+                The Brief
               </p>
-              <p className="mt-3 text-base text-[#2E2620] leading-relaxed">{study.challenge}</p>
+              <p className="text-base sm:text-[17px] text-[#3A3632] leading-relaxed">
+                {study.challenge}
+              </p>
             </Reveal>
 
-            <div>
+            <div className="space-y-4">
               <Reveal distance={12}>
-                <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#8A5A3C]">
-                  Execution &amp; Proof Strategy
+                <p className="text-[11px] uppercase tracking-[0.2em] text-[#9A7B5C] font-medium">
+                  Creative Approach
                 </p>
               </Reveal>
-              <StaggerGroup stagger={0.07} className="mt-4 space-y-4">
-                {study.approach.map((item, i) => (
+              <StaggerGroup stagger={0.07} className="divide-y divide-[#E6E1D9] border-t border-[#E6E1D9]">
+                {study.approach.map((item) => (
                   <StaggerItem
                     key={item}
                     y={12}
-                    className="flex gap-4 border-t border-[#EFE9DF] pt-4 text-sm text-[#2E2620] leading-relaxed"
+                    className="py-4 text-[15px] text-[#3A3632] leading-relaxed"
                   >
-                    <span className="font-mono text-xs text-[#8E8276]">0{i + 1}</span>
-                    <span>{item}</span>
+                    {item}
                   </StaggerItem>
                 ))}
               </StaggerGroup>
             </div>
-
-            {study.quote ? (
-              <Reveal delay={0.1} direction="right" distance={14}>
-                <div className="border-l-2 border-[#8A5A3C] pl-5 sm:pl-6 py-3 bg-[#FAF7F2]">
-                  <p className="font-display text-lg sm:text-xl text-[#0E0C0B] leading-snug">
-                    &ldquo;{study.quote.text}&rdquo;
-                  </p>
-                  <p className="mt-3 text-xs text-[#6B5F55]">
-                    {study.quote.author} — {study.quote.role}
-                  </p>
-                </div>
-              </Reveal>
-            ) : null}
           </div>
 
-          <Reveal delay={0.12} distance={20} className="lg:col-span-5">
-            <div className="border border-[#DFD7CA] bg-[#FAF7F2] p-6 sm:p-7 rounded-[2px] space-y-6 lg:sticky lg:top-24">
-              <div>
-                <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#6B5F55]">
-                  Headline Impact
+          <Reveal delay={0.1} distance={18} className="lg:col-span-5">
+            <div className="bg-white border border-[#E6E1D9] rounded-[10px] p-6 sm:p-8 space-y-6 lg:sticky lg:top-24">
+              <div className="space-y-1">
+                <p className="text-[11px] uppercase tracking-[0.2em] text-[#9A7B5C] font-medium">
+                  Campaign Focus
                 </p>
-                <div className="mt-2 font-editorial text-5xl sm:text-6xl leading-[0.92] text-[#0E0C0B]">
-                  <AnimatedCounter value={study.headlineMetric} />
-                </div>
-                <p className="mt-1 text-xs text-[#4E433B]">{study.headlineLabel}</p>
+                <p className="font-display text-2xl font-normal text-[#111010]">
+                  {study.brand}
+                </p>
+                <p className="text-xs text-[#68625B]">{study.city}</p>
               </div>
 
-              <DrawRule />
-
-              <div>
-                <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#6B5F55] mb-3">
-                  Verified Deliverables
+              <div className="pt-5 border-t border-[#E6E1D9]">
+                <p className="text-[11px] uppercase tracking-[0.18em] text-[#68625B] mb-3">
+                  Formats &amp; Deliverables
                 </p>
-                <ul className="space-y-2">
+                <ul className="space-y-2.5">
                   {study.deliverables.map((d) => (
-                    <li key={d} className="flex items-center gap-2 text-sm text-[#2E2620]">
-                      <Check className="h-3.5 w-3.5 text-[#8A5A3C] shrink-0" />
+                    <li key={d} className="flex items-start gap-2.5 text-sm text-[#3A3632]">
+                      <Check className="h-4 w-4 text-[#9A7B5C] shrink-0 mt-0.5" />
                       <span>{d}</span>
                     </li>
                   ))}
@@ -165,10 +141,10 @@ export default async function CaseStudyDetailPage({
 
               <Link
                 href="/contact"
-                className="group w-full h-11 inline-flex items-center justify-center gap-2 bg-[#8A5A3C] text-[#FFFFFF] text-sm font-medium rounded-[2px] hover:bg-[#73492F] active:scale-[0.985] transition-all"
+                className="group w-full h-12 inline-flex items-center justify-center gap-2 bg-[#111010] text-white text-sm font-medium rounded-full hover:bg-[#2B2724] transition-all"
               >
-                Plan a similar campaign{" "}
-                <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
+                Create something similar
+                <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
               </Link>
             </div>
           </Reveal>
@@ -176,27 +152,22 @@ export default async function CaseStudyDetailPage({
       </section>
 
       {nextStudy && nextStudy.slug !== study.slug ? (
-        <section className="bg-[#3B2418] text-[#F7F3EC]">
-          <Reveal
-            distance={14}
-            className="mx-auto max-w-6xl px-4 sm:px-8 py-12 sm:py-14 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
-          >
+        <section className="bg-[#111010] text-white border-t border-white/10">
+          <div className="mx-auto max-w-6xl px-5 sm:px-8 py-14 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div>
-              <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#C8B8A6]">
-                Next Case Study
-              </p>
-              <h2 className="mt-1 font-display text-2xl sm:text-3xl tracking-[-0.02em]">
+              <p className="text-[11px] uppercase tracking-[0.2em] text-white/55">Next story</p>
+              <h2 className="mt-1 font-display font-light text-2xl sm:text-3xl">
                 {nextStudy.brand} — {nextStudy.title}
               </h2>
             </div>
             <Link
               href={`/work/${nextStudy.slug}`}
-              className="group inline-flex items-center justify-center gap-2 text-xs font-mono uppercase tracking-[0.14em] text-[#F7F3EC] border border-[#533829] px-5 py-3 hover:border-[#F7F3EC] transition-colors shrink-0"
+              className="group inline-flex items-center justify-center gap-2 text-xs uppercase tracking-[0.14em] font-medium text-white border border-white/25 rounded-full px-6 py-3 hover:bg-white hover:text-[#111010] transition-colors shrink-0"
             >
-              Read Next{" "}
-              <ArrowRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-1" />
+              Read next
+              <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" />
             </Link>
-          </Reveal>
+          </div>
         </section>
       ) : null}
     </div>

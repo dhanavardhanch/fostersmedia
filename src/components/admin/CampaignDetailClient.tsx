@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 import {
   AlertTriangle,
   ArrowLeft,
+  Check,
   Copy,
   Edit3,
   Eye,
@@ -13,7 +14,9 @@ import {
   KeyRound,
   Plus,
   RefreshCw,
+  Search,
   UserPlus,
+  X,
 } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
@@ -21,7 +24,7 @@ import { Badge, formatStatusLabel, statusToBadgeVariant } from "@/components/ui/
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Input, Label, Select, Textarea } from "@/components/ui/input";
 import { Modal } from "@/components/ui/modal";
-import { formatDateIN, formatDateTimeIN, formatINR } from "@/lib/utils";
+import { formatCompactCount, formatDateIN, formatDateTimeIN, formatINR } from "@/lib/utils";
 import type { BudgetSummary } from "@/lib/domain/calculations";
 import type {
   AuditLog,
@@ -76,6 +79,7 @@ export function CampaignDetailClient({
   // Assign modal form
   const assignedSet = new Set(assignments.map((a) => a.influencer_id));
   const unassigned = allInfluencers.filter((i) => !assignedSet.has(i.id) && i.status !== "blocked");
+  const [assignSearch, setAssignSearch] = React.useState("");
   const [pickInfluencerId, setPickInfluencerId] = React.useState(unassigned[0]?.id || "");
   const [pickFee, setPickFee] = React.useState("45000");
   const [pickVisits, setPickVisits] = React.useState("2");
@@ -85,6 +89,23 @@ export function CampaignDetailClient({
   const [pickLocation, setPickLocation] = React.useState("");
   const [pickDeliverables, setPickDeliverables] = React.useState(campaign.deliverables_summary);
   const [saving, setSaving] = React.useState(false);
+
+  const filteredUnassigned = React.useMemo(() => {
+    const q = assignSearch.trim().toLowerCase();
+    if (!q) return unassigned;
+    return unassigned.filter(
+      (inf) =>
+        inf.profile.full_name.toLowerCase().includes(q) ||
+        inf.profile.email.toLowerCase().includes(q) ||
+        inf.handle_instagram.toLowerCase().includes(q) ||
+        inf.city.toLowerCase().includes(q) ||
+        inf.state.toLowerCase().includes(q) ||
+        inf.niche.some((n) => n.toLowerCase().includes(q)) ||
+        inf.language.some((l) => l.toLowerCase().includes(q))
+    );
+  }, [unassigned, assignSearch]);
+
+  const selectedUnassigned = unassigned.find((i) => i.id === pickInfluencerId) ?? null;
 
   const projectedCommitted = budget.committed + (Number(pickFee) || 0);
   const willExceedBudget = projectedCommitted > budget.totalBudget;
@@ -135,6 +156,7 @@ export function CampaignDetailClient({
       setLivePins((prev) => ({ ...prev, [pickInfluencerId]: issuedPin }));
       setRevealedPins((prev) => ({ ...prev, [pickInfluencerId]: true }));
       setPickPin(String(Math.floor(100000 + Math.random() * 900000)));
+      setAssignSearch("");
       setAssignModalOpen(false);
       router.refresh();
     } finally {
@@ -215,20 +237,20 @@ export function CampaignDetailClient({
     <div className="space-y-6">
       <Link
         href="/admin/campaigns"
-        className="inline-flex items-center gap-1.5 text-xs font-mono uppercase tracking-[0.12em] text-[#6B5F55] hover:text-[#0E0C0B]"
+        className="inline-flex items-center gap-1.5 text-xs font-mono uppercase tracking-[0.12em] text-[#68625B] hover:text-[#111010]"
       >
         <ArrowLeft className="h-3.5 w-3.5" /> Back to Campaigns
       </Link>
 
       {/* Header */}
-      <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 pb-4 border-b border-[#DFD7CA]">
+      <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 pb-4 border-b border-[#E6E1D9]">
         <div>
-          <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#8A5A3C]">
+          <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#68625B]">
             {campaign.brand.name} · {formatDateIN(campaign.start_date)} –{" "}
             {formatDateIN(campaign.end_date)}
           </p>
           <div className="mt-1 flex flex-wrap items-center gap-2.5">
-            <h1 className="font-display text-3xl tracking-[-0.03em] text-[#0E0C0B]">
+            <h1 className="font-display text-3xl tracking-[-0.03em] text-[#111010]">
               {campaign.title}
             </h1>
             <Badge variant={statusToBadgeVariant(campaign.status)}>
@@ -265,7 +287,7 @@ export function CampaignDetailClient({
       {budget.isOverBudget ? (
         <div
           role="alert"
-          className="border border-[#6B3A31] bg-[#F2EAE7] px-5 py-3.5 rounded-[2px] flex items-center justify-between gap-4 text-xs text-[#6B3A31]"
+          className="border border-[#703932] bg-[#F4ECEA] px-5 py-3.5 rounded-[2px] flex items-center justify-between gap-4 text-xs text-[#703932]"
         >
           <div className="flex items-center gap-2.5">
             <AlertTriangle className="h-4 w-4 shrink-0" />
@@ -281,7 +303,7 @@ export function CampaignDetailClient({
       ) : null}
 
       {/* Tabs Navigation (horizontally swipeable single row on mobile) */}
-      <div className="flex flex-nowrap overflow-x-auto touch-scroll-x gap-1 border-b border-[#DFD7CA] -mx-4 px-4 sm:mx-0 sm:px-0">
+      <div className="flex flex-nowrap overflow-x-auto touch-scroll-x gap-1 border-b border-[#E6E1D9] -mx-4 px-4 sm:mx-0 sm:px-0">
         {tabs.map((t) => (
           <button
             key={t.key}
@@ -289,8 +311,8 @@ export function CampaignDetailClient({
             onClick={() => setTab(t.key)}
             className={
               tab === t.key
-                ? "px-3.5 sm:px-4 py-2.5 text-xs font-semibold text-[#0E0C0B] border-b-2 border-[#8A5A3C] -mb-px whitespace-nowrap shrink-0 cursor-pointer touch-manipulation"
-                : "px-3.5 sm:px-4 py-2.5 text-xs text-[#6B5F55] hover:text-[#0E0C0B] whitespace-nowrap shrink-0 cursor-pointer touch-manipulation"
+                ? "px-3.5 sm:px-4 py-2.5 text-xs font-semibold text-[#111010] border-b-2 border-[#111010] -mb-px whitespace-nowrap shrink-0 cursor-pointer touch-manipulation"
+                : "px-3.5 sm:px-4 py-2.5 text-xs text-[#68625B] hover:text-[#111010] whitespace-nowrap shrink-0 cursor-pointer touch-manipulation"
             }
           >
             {t.label}
@@ -311,11 +333,11 @@ export function CampaignDetailClient({
                 value: `${visits.filter((v) => v.status === "approved").length} / ${visits.length}`,
               },
             ].map((item) => (
-              <div key={item.label} className="bg-[#FFFFFF] border border-[#DFD7CA] p-3.5 sm:p-4 rounded-[2px] min-w-0">
-                <div className="font-mono text-[10px] uppercase tracking-[0.1em] text-[#6B5F55]">
+              <div key={item.label} className="bg-[#FFFFFF] border border-[#E6E1D9] p-3.5 sm:p-4 rounded-[2px] min-w-0">
+                <div className="font-mono text-[10px] uppercase tracking-[0.1em] text-[#68625B]">
                   {item.label}
                 </div>
-                <div className="mt-1.5 sm:mt-2 font-display text-lg sm:text-2xl tabular-nums text-[#0E0C0B] truncate">
+                <div className="mt-1.5 sm:mt-2 font-display text-lg sm:text-2xl tabular-nums text-[#111010] truncate">
                   {item.value}
                 </div>
               </div>
@@ -328,19 +350,19 @@ export function CampaignDetailClient({
             </CardHeader>
             <CardContent className="space-y-4 text-sm text-[#2E2620]">
               <div>
-                <div className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#6B5F55]">
+                <div className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#68625B]">
                   Objective
                 </div>
                 <p className="mt-1">{campaign.objective || "—"}</p>
               </div>
               <div>
-                <div className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#6B5F55]">
+                <div className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#68625B]">
                   Description
                 </div>
                 <p className="mt-1 leading-relaxed">{campaign.description || "—"}</p>
               </div>
               <div>
-                <div className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#6B5F55]">
+                <div className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#68625B]">
                   Deliverables Summary
                 </div>
                 <p className="mt-1">{campaign.deliverables_summary || "—"}</p>
@@ -362,9 +384,9 @@ export function CampaignDetailClient({
               <Plus className="h-3.5 w-3.5" /> Assign Creator
             </Button>
           </CardHeader>
-          <CardContent className="p-0 divide-y divide-[#EFE9DF]">
+          <CardContent className="p-0 divide-y divide-[#F0ECE5]">
             {assignments.length === 0 ? (
-              <p className="p-6 text-xs text-[#6B5F55]">No influencers assigned yet.</p>
+              <p className="p-6 text-xs text-[#68625B]">No influencers assigned yet.</p>
             ) : (
               assignments.map((a) => {
                 const pinValue = livePins[a.influencer_id] ?? a.plain_pin ?? "";
@@ -378,21 +400,21 @@ export function CampaignDetailClient({
                     <div>
                       <Link
                         href={`/admin/influencers/${a.influencer_id}`}
-                        className="text-sm font-medium text-[#0E0C0B] hover:underline"
+                        className="text-sm font-medium text-[#111010] hover:underline"
                       >
                         {a.influencer?.profile.full_name || "Creator"}
                       </Link>
-                      <div className="text-xs font-mono text-[#6B5F55]">
+                      <div className="text-xs font-mono text-[#68625B]">
                         {a.influencer?.handle_instagram} · {creatorEmail} · {a.influencer?.city}
                       </div>
-                      <p className="text-xs text-[#4E433B] mt-1">{a.deliverables}</p>
+                      <p className="text-xs text-[#4A4540] mt-1">{a.deliverables}</p>
                     </div>
 
                     <div className="flex flex-wrap items-center gap-3 shrink-0">
                       {/* Campaign Access PIN Box */}
-                      <div className="inline-flex items-center gap-1.5 border border-[#DFD7CA] bg-[#FAF7F2] px-2.5 py-1.5 rounded-[2px] text-xs">
-                        <KeyRound className="h-3.5 w-3.5 text-[#8A5A3C]" />
-                        <span className="font-mono tracking-[0.16em] text-[#0E0C0B] min-w-[60px]">
+                      <div className="inline-flex items-center gap-1.5 border border-[#E6E1D9] bg-[#FAF8F5] px-2.5 py-1.5 rounded-[2px] text-xs">
+                        <KeyRound className="h-3.5 w-3.5 text-[#68625B]" />
+                        <span className="font-mono tracking-[0.16em] text-[#111010] min-w-[60px]">
                           {pinValue ? (shown ? pinValue : "••••••") : "No PIN"}
                         </span>
                         {pinValue ? (
@@ -406,7 +428,7 @@ export function CampaignDetailClient({
                                 }))
                               }
                               aria-label={shown ? "Hide PIN" : "Reveal PIN"}
-                              className="p-0.5 text-[#6B5F55] hover:text-[#0E0C0B] cursor-pointer"
+                              className="p-0.5 text-[#68625B] hover:text-[#111010] cursor-pointer"
                             >
                               {shown ? <EyeOff className="h-3.5 w-3.5" /> : <Eye className="h-3.5 w-3.5" />}
                             </button>
@@ -420,7 +442,7 @@ export function CampaignDetailClient({
                               }}
                               aria-label="Copy login email and PIN"
                               title="Copy email + PIN to share"
-                              className="p-0.5 text-[#6B5F55] hover:text-[#0E0C0B] cursor-pointer"
+                              className="p-0.5 text-[#68625B] hover:text-[#111010] cursor-pointer"
                             >
                               <Copy className="h-3.5 w-3.5" />
                             </button>
@@ -438,7 +460,7 @@ export function CampaignDetailClient({
                           }
                           aria-label="Change or regenerate PIN"
                           title="Change or regenerate PIN"
-                          className="p-0.5 text-[#6B5F55] hover:text-[#8A5A3C] cursor-pointer"
+                          className="p-0.5 text-[#68625B] hover:text-[#111010] cursor-pointer"
                         >
                           <RefreshCw className="h-3.5 w-3.5" />
                         </button>
@@ -448,7 +470,7 @@ export function CampaignDetailClient({
                         <div className="font-mono text-sm font-medium tabular-nums">
                           {formatINR(a.agreed_fee)}
                         </div>
-                        <div className="text-[11px] text-[#6B5F55]">{a.assigned_visits} visits</div>
+                        <div className="text-[11px] text-[#68625B]">{a.assigned_visits} visits</div>
                       </div>
                       <Badge variant={statusToBadgeVariant(a.status)}>{a.status}</Badge>
                     </div>
@@ -470,7 +492,7 @@ export function CampaignDetailClient({
           <CardContent className="p-0 overflow-x-auto">
             <table className="w-full text-xs">
               <thead>
-                <tr className="bg-[#FAF7F2] border-b border-[#DFD7CA] text-left font-mono text-[10px] uppercase text-[#6B5F55]">
+                <tr className="bg-[#FAF8F5] border-b border-[#E6E1D9] text-left font-mono text-[10px] uppercase text-[#68625B]">
                   <th className="p-3">Visit</th>
                   <th className="p-3">Creator</th>
                   <th className="p-3">Date &amp; Location</th>
@@ -479,16 +501,16 @@ export function CampaignDetailClient({
                   <th className="p-3"></th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#EFE9DF]">
+              <tbody className="divide-y divide-[#F0ECE5]">
                 {visits.map((v) => (
-                  <tr key={v.id} className="hover:bg-[#FAF7F2]/70">
-                    <td className="p-3 font-medium text-[#0E0C0B]">
+                  <tr key={v.id} className="hover:bg-[#FAF8F5]/70">
+                    <td className="p-3 font-medium text-[#111010]">
                       #{v.visit_number} · {v.title}
                     </td>
                     <td className="p-3">{v.influencer?.profile.full_name || "—"}</td>
                     <td className="p-3">
                       <div className="font-mono">{formatDateIN(v.scheduled_date)}</div>
-                      <div className="text-[#6B5F55]">{v.location}</div>
+                      <div className="text-[#68625B]">{v.location}</div>
                     </td>
                     <td className="p-3 font-mono">
                       {v.proofs.length} / {v.required_proofs}
@@ -502,7 +524,7 @@ export function CampaignDetailClient({
                       <button
                         type="button"
                         onClick={() => setEditingVisit(v)}
-                        className="inline-flex items-center gap-1 text-[#6B5F55] hover:text-[#0E0C0B] cursor-pointer"
+                        className="inline-flex items-center gap-1 text-[#68625B] hover:text-[#111010] cursor-pointer"
                       >
                         <Edit3 className="h-3.5 w-3.5" /> Edit
                       </button>
@@ -519,13 +541,13 @@ export function CampaignDetailClient({
       {tab === "proofs" ? (
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
           {allProofCards.length === 0 ? (
-            <p className="col-span-full py-10 text-center text-xs text-[#6B5F55] bg-[#FFFFFF] border border-[#DFD7CA]">
+            <p className="col-span-full py-10 text-center text-xs text-[#68625B] bg-[#FFFFFF] border border-[#E6E1D9]">
               No proof uploads yet for this campaign.
             </p>
           ) : (
             allProofCards.map((p) => (
-              <div key={p.id} className="bg-[#FFFFFF] border border-[#DFD7CA] rounded-[2px] overflow-hidden">
-                <div className="aspect-[4/3] bg-[#FAF7F2] border-b border-[#EFE9DF] overflow-hidden">
+              <div key={p.id} className="bg-[#FFFFFF] border border-[#E6E1D9] rounded-[2px] overflow-hidden">
+                <div className="aspect-[4/3] bg-[#FAF8F5] border-b border-[#F0ECE5] overflow-hidden">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
                     src={p.file_path}
@@ -535,13 +557,13 @@ export function CampaignDetailClient({
                 </div>
                 <div className="p-4 space-y-1.5 text-xs">
                   <div className="flex items-center justify-between gap-2">
-                    <span className="font-medium text-[#0E0C0B] truncate">{p.creatorName}</span>
+                    <span className="font-medium text-[#111010] truncate">{p.creatorName}</span>
                     <Badge variant={statusToBadgeVariant(p.visitStatus)}>
                       {formatStatusLabel(p.visitStatus)}
                     </Badge>
                   </div>
-                  <div className="text-[#6B5F55]">{p.visitTitle}</div>
-                  <p className="text-[11px] text-[#4E433B] line-clamp-2 pt-1 border-t border-[#EFE9DF]">
+                  <div className="text-[#68625B]">{p.visitTitle}</div>
+                  <p className="text-[11px] text-[#4A4540] line-clamp-2 pt-1 border-t border-[#F0ECE5]">
                     Story log: {p.what_was_kept_in_story}
                   </p>
                 </div>
@@ -561,8 +583,8 @@ export function CampaignDetailClient({
               { label: "Paid", value: formatINR(budget.paid) },
               { label: "Remaining Budget", value: formatINR(budget.remainingBudget) },
             ].map((m) => (
-              <div key={m.label} className="bg-[#FFFFFF] border border-[#DFD7CA] p-4 rounded-[2px]">
-                <div className="font-mono text-[10px] uppercase text-[#6B5F55]">{m.label}</div>
+              <div key={m.label} className="bg-[#FFFFFF] border border-[#E6E1D9] p-4 rounded-[2px]">
+                <div className="font-mono text-[10px] uppercase text-[#68625B]">{m.label}</div>
                 <div className="mt-1.5 font-display text-2xl tabular-nums">{m.value}</div>
               </div>
             ))}
@@ -573,25 +595,25 @@ export function CampaignDetailClient({
               <CardTitle>Campaign Payments ({payments.length})</CardTitle>
               <Link
                 href="/admin/payments"
-                className="text-xs underline underline-offset-4 text-[#0E0C0B]"
+                className="text-xs underline underline-offset-4 text-[#111010]"
               >
                 Manage in Payments Ledger →
               </Link>
             </CardHeader>
-            <CardContent className="p-0 divide-y divide-[#EFE9DF]">
+            <CardContent className="p-0 divide-y divide-[#F0ECE5]">
               {payments.length === 0 ? (
-                <p className="p-5 text-xs text-[#6B5F55]">No payments recorded yet.</p>
+                <p className="p-5 text-xs text-[#68625B]">No payments recorded yet.</p>
               ) : (
                 payments.map((p) => (
                   <div key={p.id} className="p-4 flex items-center justify-between text-xs">
                     <div>
-                      <span className="font-medium text-[#0E0C0B]">
+                      <span className="font-medium text-[#111010]">
                         {p.influencer?.profile.full_name}
                       </span>
-                      <span className="mx-2 text-[#DFD7CA]">·</span>
-                      <span className="capitalize text-[#6B5F55]">{p.type}</span>
+                      <span className="mx-2 text-[#E6E1D9]">·</span>
+                      <span className="capitalize text-[#68625B]">{p.type}</span>
                       {p.reference_no ? (
-                        <span className="ml-2 font-mono text-[11px] text-[#6B5F55]">
+                        <span className="ml-2 font-mono text-[11px] text-[#68625B]">
                           Ref: {p.reference_no}
                         </span>
                       ) : null}
@@ -616,18 +638,18 @@ export function CampaignDetailClient({
           <CardHeader>
             <CardTitle>Campaign Audit Activity</CardTitle>
           </CardHeader>
-          <CardContent className="p-0 divide-y divide-[#EFE9DF]">
+          <CardContent className="p-0 divide-y divide-[#F0ECE5]">
             {activity.length === 0 ? (
-              <p className="p-5 text-xs text-[#6B5F55]">No audit records logged for this campaign yet.</p>
+              <p className="p-5 text-xs text-[#68625B]">No audit records logged for this campaign yet.</p>
             ) : (
               activity.map((log) => (
                 <div key={log.id} className="p-4 flex items-center justify-between text-xs">
                   <div>
-                    <span className="font-mono text-[#8A5A3C]">{log.action}</span>
-                    <span className="mx-2 text-[#DFD7CA]">·</span>
+                    <span className="font-mono text-[#68625B]">{log.action}</span>
+                    <span className="mx-2 text-[#E6E1D9]">·</span>
                     <span>{log.actor_email}</span>
                   </div>
-                  <span className="font-mono text-[#8E8276]">
+                  <span className="font-mono text-[#857E76]">
                     {formatDateTimeIN(log.created_at)}
                   </span>
                 </div>
@@ -646,7 +668,7 @@ export function CampaignDetailClient({
       >
         <form onSubmit={handleAssignSubmit} className="space-y-4">
           {willExceedBudget ? (
-            <div className="border border-[#6B3A31] bg-[#F2EAE7] p-3 text-xs text-[#6B3A31] flex items-center gap-2">
+            <div className="border border-[#703932] bg-[#F4ECEA] p-3 text-xs text-[#703932] flex items-center gap-2">
               <AlertTriangle className="h-4 w-4 shrink-0" />
               <span>
                 Warning: Adding {formatINR(Number(pickFee) || 0)} brings total committed fees to{" "}
@@ -655,19 +677,127 @@ export function CampaignDetailClient({
             </div>
           ) : null}
 
-          <div>
-            <Label>Select Influencer *</Label>
-            <Select
-              value={pickInfluencerId}
-              onChange={(e) => setPickInfluencerId(e.target.value)}
-              required
-            >
-              {unassigned.map((inf) => (
-                <option key={inf.id} value={inf.id}>
-                  {inf.profile.full_name} ({inf.handle_instagram} · {inf.city})
-                </option>
-              ))}
-            </Select>
+          <div className="space-y-2">
+            <div className="flex items-center justify-between gap-2">
+              <Label htmlFor="assign-influencer-search" className="mb-0">
+                Search &amp; Select Influencer *
+              </Label>
+              <span className="text-[11px] text-[#68625B]">
+                {filteredUnassigned.length} of {unassigned.length} available
+              </span>
+            </div>
+
+            {unassigned.length === 0 ? (
+              <div className="rounded-[6px] border border-dashed border-[#E6E1D9] bg-[#FAF8F5] px-4 py-5 text-center text-xs text-[#68625B]">
+                Every active influencer in your roster is already assigned to this campaign.
+              </div>
+            ) : (
+              <>
+                <div className="relative">
+                  <Search
+                    className="h-3.5 w-3.5 text-[#68625B] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"
+                    strokeWidth={1.75}
+                  />
+                  <Input
+                    id="assign-influencer-search"
+                    type="text"
+                    value={assignSearch}
+                    onChange={(e) => setAssignSearch(e.target.value)}
+                    placeholder="Search by name, @handle, email, city, niche, language..."
+                    className="pl-9 pr-8 h-10 text-sm"
+                  />
+                  {assignSearch ? (
+                    <button
+                      type="button"
+                      onClick={() => setAssignSearch("")}
+                      aria-label="Clear influencer search"
+                      className="absolute right-2.5 top-1/2 -translate-y-1/2 h-5 w-5 rounded-full inline-flex items-center justify-center text-[#68625B] hover:text-[#111010] hover:bg-[#EFECE7] cursor-pointer"
+                    >
+                      <X className="h-3 w-3" />
+                    </button>
+                  ) : null}
+                </div>
+
+                <div
+                  role="listbox"
+                  aria-label="Available influencers"
+                  className="max-h-48 overflow-y-auto rounded-[6px] border border-[#E6E1D9] bg-[#FFFFFF] divide-y divide-[#F0ECE5]"
+                >
+                  {filteredUnassigned.length === 0 ? (
+                    <div className="px-4 py-6 text-center text-xs text-[#68625B]">
+                      No influencers matched &ldquo;{assignSearch}&rdquo;.{" "}
+                      <button
+                        type="button"
+                        onClick={() => setAssignSearch("")}
+                        className="text-[#111010] underline underline-offset-2 hover:text-[#9A7B5C] cursor-pointer"
+                      >
+                        Reset search
+                      </button>
+                    </div>
+                  ) : (
+                    filteredUnassigned.map((inf) => {
+                      const isSelected = inf.id === pickInfluencerId;
+                      return (
+                        <button
+                          key={inf.id}
+                          type="button"
+                          role="option"
+                          aria-selected={isSelected}
+                          onClick={() => {
+                            setPickInfluencerId(inf.id);
+                            const defaultRate =
+                              inf.rate_card?.visit_package_inr || inf.rate_card?.post_inr;
+                            if (defaultRate) setPickFee(String(defaultRate));
+                            if (!pickLocation.trim()) {
+                              setPickLocation(`${inf.city} Flagship Outlet`);
+                            }
+                          }}
+                          className={
+                            isSelected
+                              ? "w-full text-left px-3.5 py-2.5 bg-[#FAF8F5] flex items-center justify-between gap-3 cursor-pointer transition-colors"
+                              : "w-full text-left px-3.5 py-2.5 hover:bg-[#FAF8F5]/75 flex items-center justify-between gap-3 cursor-pointer transition-colors"
+                          }
+                        >
+                          <div className="min-w-0 flex-1">
+                            <div className="flex items-center gap-2">
+                              <span className="text-xs font-medium text-[#111010] truncate">
+                                {inf.profile.full_name}
+                              </span>
+                              <span className="text-[10.5px] text-[#9A7B5C] truncate">
+                                {inf.handle_instagram}
+                              </span>
+                            </div>
+                            <div className="mt-0.5 text-[11px] text-[#68625B] truncate">
+                              {inf.city} · {formatCompactCount(inf.followers_instagram)} IG
+                              {inf.niche.length > 0 ? ` · ${inf.niche.slice(0, 2).join(", ")}` : ""}
+                            </div>
+                          </div>
+                          <span
+                            className={
+                              isSelected
+                                ? "h-5 w-5 rounded-full bg-[#111010] text-white inline-flex items-center justify-center shrink-0"
+                                : "h-5 w-5 rounded-full border border-[#D8D1C7] inline-flex items-center justify-center shrink-0"
+                            }
+                          >
+                            {isSelected ? <Check className="h-3 w-3" /> : null}
+                          </span>
+                        </button>
+                      );
+                    })
+                  )}
+                </div>
+
+                {selectedUnassigned ? (
+                  <p className="text-[11px] text-[#68625B]">
+                    Selected:{" "}
+                    <span className="font-medium text-[#111010]">
+                      {selectedUnassigned.profile.full_name}
+                    </span>{" "}
+                    ({selectedUnassigned.handle_instagram} · {selectedUnassigned.profile.email})
+                  </p>
+                ) : null}
+              </>
+            )}
           </div>
           <div className="grid grid-cols-2 gap-3">
             <div>
@@ -714,7 +844,7 @@ export function CampaignDetailClient({
                 <RefreshCw className="h-3.5 w-3.5" /> Random
               </Button>
             </div>
-            <p className="mt-1 text-[11px] text-[#6B5F55]">
+            <p className="mt-1 text-[11px] text-[#68625B]">
               Creator will log in at /login with their email + this PIN to access only this campaign.
             </p>
           </div>
@@ -734,11 +864,15 @@ export function CampaignDetailClient({
               onChange={(e) => setPickDeliverables(e.target.value)}
             />
           </div>
-          <div className="flex justify-end gap-2 pt-3 border-t border-[#EFE9DF]">
+          <div className="flex justify-end gap-2 pt-3 border-t border-[#F0ECE5]">
             <Button type="button" variant="outline" onClick={() => setAssignModalOpen(false)}>
               Cancel
             </Button>
-            <Button type="submit" variant="accent" disabled={saving}>
+            <Button
+              type="submit"
+              variant="accent"
+              disabled={saving || !pickInfluencerId || unassigned.length === 0}
+            >
               {saving ? "Assigning..." : "Assign & Generate Visits"}
             </Button>
           </div>
@@ -792,7 +926,7 @@ export function CampaignDetailClient({
                 </Button>
               </div>
             </div>
-            <div className="flex justify-end gap-2 pt-3 border-t border-[#EFE9DF]">
+            <div className="flex justify-end gap-2 pt-3 border-t border-[#F0ECE5]">
               <Button type="button" variant="outline" onClick={() => setPinModal(null)}>
                 Cancel
               </Button>
@@ -850,7 +984,7 @@ export function CampaignDetailClient({
                 }
               />
             </div>
-            <div className="flex justify-end gap-2 pt-3 border-t border-[#EFE9DF]">
+            <div className="flex justify-end gap-2 pt-3 border-t border-[#F0ECE5]">
               <Button type="button" variant="outline" onClick={() => setEditingVisit(null)}>
                 Cancel
               </Button>

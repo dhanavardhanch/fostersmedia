@@ -68,11 +68,11 @@ export function ProofReviewQueueClient({ items }: { items: ReviewQueueItem[] }) 
 
   return (
     <div className="space-y-6">
-      <div className="pb-3 border-b border-[#DFD7CA]">
-        <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#8A5A3C]">
+      <div className="pb-3 border-b border-[#E6E1D9]">
+        <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#68625B]">
           Compliance Audit
         </p>
-        <h1 className="mt-1 font-display text-3xl tracking-[-0.03em] text-[#0E0C0B]">
+        <h1 className="mt-1 font-display text-3xl tracking-[-0.03em] text-[#111010]">
           Proof Review Queue
         </h1>
       </div>
@@ -94,8 +94,8 @@ export function ProofReviewQueueClient({ items }: { items: ReviewQueueItem[] }) 
             onClick={() => setFilter(tab.key)}
             className={
               filter === tab.key
-                ? "h-8 px-3.5 text-xs font-medium bg-[#0E0C0B] text-[#F7F3EC] rounded-[2px] cursor-pointer"
-                : "h-8 px-3.5 text-xs bg-[#FFFFFF] border border-[#DFD7CA] text-[#4E433B] hover:border-[#0E0C0B] rounded-[2px] cursor-pointer"
+                ? "h-8 px-3.5 text-xs font-medium bg-[#111010] text-[#FAF8F5] rounded-[2px] cursor-pointer"
+                : "h-8 px-3.5 text-xs bg-[#FFFFFF] border border-[#E6E1D9] text-[#4A4540] hover:border-[#111010] rounded-[2px] cursor-pointer"
             }
           >
             {tab.label}
@@ -104,9 +104,9 @@ export function ProofReviewQueueClient({ items }: { items: ReviewQueueItem[] }) 
       </div>
 
       {visible.length === 0 ? (
-        <div className="bg-[#FFFFFF] border border-[#DFD7CA] p-12 text-center rounded-[2px]">
-          <p className="font-display text-xl text-[#0E0C0B]">Queue clear.</p>
-          <p className="mt-1 text-xs text-[#6B5F55]">
+        <div className="bg-[#FFFFFF] border border-[#E6E1D9] p-12 text-center rounded-[2px]">
+          <p className="font-display text-xl text-[#111010]">Queue clear.</p>
+          <p className="mt-1 text-xs text-[#68625B]">
             No visit submissions currently match the selected filter.
           </p>
         </div>
@@ -116,22 +116,22 @@ export function ProofReviewQueueClient({ items }: { items: ReviewQueueItem[] }) 
             <div
               key={visit.id}
               data-visit-id={visit.id}
-              className="bg-[#FFFFFF] border border-[#DFD7CA] rounded-[2px] overflow-hidden"
+              className="bg-[#FFFFFF] border border-[#E6E1D9] rounded-[2px] overflow-hidden"
             >
               {/* Card Header */}
-              <div className="px-4 py-3.5 sm:px-6 sm:py-4 bg-[#FAF7F2] border-b border-[#EFE9DF] flex flex-wrap items-center justify-between gap-2.5 sm:gap-3">
+              <div className="px-4 py-3.5 sm:px-6 sm:py-4 bg-[#FAF8F5] border-b border-[#F0ECE5] flex flex-wrap items-center justify-between gap-2.5 sm:gap-3">
                 <div className="min-w-0">
                   <div className="flex items-center gap-2 text-xs">
-                    <span className="font-mono uppercase text-[10px] tracking-[0.12em] text-[#8A5A3C] break-words">
+                    <span className="font-mono uppercase text-[10px] tracking-[0.12em] text-[#68625B] break-words">
                       {campaign?.brand.name} · {campaign?.title}
                     </span>
                   </div>
-                  <h2 className="mt-0.5 font-display text-lg sm:text-xl text-[#0E0C0B] break-words">
+                  <h2 className="mt-0.5 font-display text-lg sm:text-xl text-[#111010] break-words">
                     {influencer?.profile.full_name} ({influencer?.handle_instagram}) — {visit.title}
                   </h2>
                 </div>
                 <div className="flex flex-wrap items-center gap-2 sm:gap-3">
-                  <span className="font-mono text-[11px] text-[#6B5F55]">
+                  <span className="font-mono text-[11px] text-[#68625B]">
                     Submitted {formatDateTimeIN(visit.submitted_at)}
                   </span>
                   <Badge variant={statusToBadgeVariant(visit.status)}>
@@ -143,7 +143,7 @@ export function ProofReviewQueueClient({ items }: { items: ReviewQueueItem[] }) 
               <div className="p-4 sm:p-6 grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6">
                 {/* Proof Gallery */}
                 <div className="lg:col-span-7 space-y-3">
-                  <div className="flex flex-wrap items-center justify-between gap-1 text-[11px] sm:text-xs font-mono text-[#6B5F55]">
+                  <div className="flex flex-wrap items-center justify-between gap-1 text-[11px] sm:text-xs font-mono text-[#68625B]">
                     <span>UPLOADED PROOFS ({proofs.length})</span>
                     <span>Scheduled: {formatDateIN(visit.scheduled_date)} · {visit.location}</span>
                   </div>
@@ -153,7 +153,7 @@ export function ProofReviewQueueClient({ items }: { items: ReviewQueueItem[] }) 
                         key={proof.id}
                         type="button"
                         onClick={() => setLightboxUrl(proof.file_path)}
-                        className="group relative aspect-[4/5] bg-[#0E0C0B] border border-[#DFD7CA] overflow-hidden rounded-[2px] text-left cursor-pointer"
+                        className="group relative aspect-[4/5] bg-[#111010] border border-[#E6E1D9] overflow-hidden rounded-[2px] text-left cursor-pointer"
                       >
                         {/* eslint-disable-next-line @next/next/no-img-element */}
                         <img
@@ -161,7 +161,7 @@ export function ProofReviewQueueClient({ items }: { items: ReviewQueueItem[] }) 
                           alt={`Proof ${idx + 1}`}
                           className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-200"
                         />
-                        <span className="absolute bottom-0 inset-x-0 bg-[#0E0C0B]/80 text-[#F7F3EC] px-2 py-1 text-[10px] font-mono uppercase flex items-center justify-between">
+                        <span className="absolute bottom-0 inset-x-0 bg-[#111010]/80 text-[#FAF8F5] px-2 py-1 text-[10px] font-mono uppercase flex items-center justify-between">
                           <span>{proof.file_type.replace("_", " ")}</span>
                           <Maximize2 className="h-3 w-3" />
                         </span>
@@ -173,27 +173,27 @@ export function ProofReviewQueueClient({ items }: { items: ReviewQueueItem[] }) 
                 {/* Story Log & Decision Controls */}
                 <div className="lg:col-span-5 flex flex-col justify-between gap-4">
                   <div className="space-y-4">
-                    <div className="border-l-2 border-[#8A5A3C] bg-[#FAF7F2] p-4">
-                      <div className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#6B5F55]">
+                    <div className="border-l-2 border-[#111010] bg-[#FAF8F5] p-4">
+                      <div className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#68625B]">
                         What Creator Kept in Story
                       </div>
-                      <p className="mt-1.5 text-sm text-[#0E0C0B] leading-relaxed">
+                      <p className="mt-1.5 text-sm text-[#111010] leading-relaxed">
                         {visit.story_summary || "No story note provided."}
                       </p>
                       {visit.caption ? (
-                        <p className="mt-2 text-xs text-[#6B5F55]">
+                        <p className="mt-2 text-xs text-[#68625B]">
                           <strong>Caption:</strong> {visit.caption}
                         </p>
                       ) : null}
                     </div>
 
-                    <div className="text-xs text-[#6B5F55]">
-                      <strong className="text-[#0E0C0B]">Brief instructions: </strong>
+                    <div className="text-xs text-[#68625B]">
+                      <strong className="text-[#111010]">Brief instructions: </strong>
                       {visit.instructions}
                     </div>
 
                     <div>
-                      <label className="block font-mono text-[10px] uppercase tracking-[0.12em] text-[#4E433B] mb-1.5">
+                      <label className="block font-mono text-[10px] uppercase tracking-[0.12em] text-[#4A4540] mb-1.5">
                         Producer Review Note (required for Changes / Reject)
                       </label>
                       <Textarea
@@ -207,7 +207,7 @@ export function ProofReviewQueueClient({ items }: { items: ReviewQueueItem[] }) 
                     </div>
                   </div>
 
-                  <div className="flex flex-wrap gap-2 pt-3 border-t border-[#EFE9DF]">
+                  <div className="flex flex-wrap gap-2 pt-3 border-t border-[#F0ECE5]">
                     <Button
                       type="button"
                       size="sm"
@@ -251,7 +251,7 @@ export function ProofReviewQueueClient({ items }: { items: ReviewQueueItem[] }) 
         size="lg"
       >
         {lightboxUrl ? (
-          <div className="flex justify-center bg-[#0E0C0B] p-4 rounded-[2px]">
+          <div className="flex justify-center bg-[#111010] p-4 rounded-[2px]">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src={lightboxUrl}

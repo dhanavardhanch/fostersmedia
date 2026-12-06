@@ -82,12 +82,12 @@ export function CreatorPaymentsClient({
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-3 border-b border-[#DFD7CA]">
+      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-3 border-b border-[#E6E1D9]">
         <div>
-          <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#8A5A3C]">
+          <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#68625B]">
             INR Settlements
           </p>
-          <h1 className="mt-1 font-display text-3xl tracking-[-0.03em] text-[#0E0C0B]">
+          <h1 className="mt-1 font-display text-3xl tracking-[-0.03em] text-[#111010]">
             Payments &amp; Statements
           </h1>
         </div>
@@ -103,11 +103,11 @@ export function CreatorPaymentsClient({
           { label: "Total Paid Out", value: formatINR(paidTotal) },
           { label: "Scheduled & Pending", value: formatINR(pendingTotal) },
         ].map((item) => (
-          <div key={item.label} className="bg-[#FFFFFF] border border-[#DFD7CA] p-5 rounded-[2px]">
-            <div className="font-mono text-[10px] uppercase tracking-[0.12em] text-[#6B5F55]">
+          <div key={item.label} className="bg-[#FFFFFF] border border-[#E6E1D9] p-5 rounded-[2px]">
+            <div className="font-mono text-[10px] uppercase tracking-[0.12em] text-[#68625B]">
               {item.label}
             </div>
-            <div className="mt-2 font-display text-2xl tabular-nums text-[#0E0C0B]">
+            <div className="mt-2 font-display text-2xl tabular-nums text-[#111010]">
               {item.value}
             </div>
           </div>
@@ -124,15 +124,15 @@ export function CreatorPaymentsClient({
           <div className="h-56 w-full">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={monthlyData}>
-                <CartesianGrid strokeDasharray="3 3" stroke="#EFE9DF" />
-                <XAxis dataKey="month" tick={{ fontSize: 11, fill: "#6B5F55" }} />
+                <CartesianGrid strokeDasharray="3 3" stroke="#F0ECE5" />
+                <XAxis dataKey="month" tick={{ fontSize: 11, fill: "#68625B" }} />
                 <YAxis
-                  tick={{ fontSize: 11, fill: "#6B5F55" }}
+                  tick={{ fontSize: 11, fill: "#68625B" }}
                   tickFormatter={(v) => formatINRCompact(Number(v))}
                 />
                 <Tooltip formatter={(v: unknown) => formatINR(Number(v))} />
-                <Bar dataKey="paid" name="Paid" fill="#0E0C0B" barSize={22} isAnimationActive={false} />
-                <Bar dataKey="pending" name="Pending" fill="#8A5A3C" barSize={22} isAnimationActive={false} />
+                <Bar dataKey="paid" name="Paid" fill="#111010" barSize={22} isAnimationActive={false} />
+                <Bar dataKey="pending" name="Pending" fill="#68625B" barSize={22} isAnimationActive={false} />
               </BarChart>
             </ResponsiveContainer>
           </div>
@@ -147,26 +147,26 @@ export function CreatorPaymentsClient({
         </CardHeader>
         <CardContent className="p-0">
           {/* Mobile Payment Cards */}
-          <div className="md:hidden divide-y divide-[#EFE9DF]">
+          <div className="md:hidden divide-y divide-[#F0ECE5]">
             {payments.map((p) => (
               <div key={p.id} className="p-4 space-y-2">
                 <div className="flex items-start justify-between gap-2">
                   <div className="min-w-0">
-                    <div className="font-medium text-sm text-[#0E0C0B] truncate">{p.campaignTitle}</div>
-                    <div className="text-[11px] text-[#6B5F55]">{p.brandName} · <span className="capitalize">{p.type}</span></div>
+                    <div className="font-medium text-sm text-[#111010] truncate">{p.campaignTitle}</div>
+                    <div className="text-[11px] text-[#68625B]">{p.brandName} · <span className="capitalize">{p.type}</span></div>
                   </div>
                   <Badge variant={statusToBadgeVariant(p.status)} className="shrink-0">{p.status}</Badge>
                 </div>
                 <div className="flex items-end justify-between text-xs tabular-nums pt-1">
-                  <div className="text-[#6B5F55] text-[11px]">
+                  <div className="text-[#68625B] text-[11px]">
                     <div>{formatDateIN(p.paid_at || p.due_date)}</div>
-                    <div className="text-[#4E433B] break-all">
+                    <div className="text-[#4A4540] break-all">
                       {p.status === "paid"
                         ? `${(p.method || "bank").toUpperCase()} · ${p.reference_no}`
                         : "Awaiting release"}
                     </div>
                   </div>
-                  <div className="font-display text-lg text-[#0E0C0B] shrink-0">
+                  <div className="font-display text-lg text-[#111010] shrink-0">
                     {formatINR(p.amount)}
                   </div>
                 </div>
@@ -177,7 +177,7 @@ export function CreatorPaymentsClient({
           <div className="hidden md:block overflow-x-auto touch-scroll-x">
           <table className="w-full text-xs">
             <thead>
-              <tr className="bg-[#FAF7F2] border-b border-[#DFD7CA] text-left font-mono text-[10px] uppercase text-[#6B5F55]">
+              <tr className="bg-[#FAF8F5] border-b border-[#E6E1D9] text-left font-mono text-[10px] uppercase text-[#68625B]">
                 <th className="p-3.5">Campaign</th>
                 <th className="p-3.5">Type</th>
                 <th className="p-3.5">Due / Paid Date</th>
@@ -186,18 +186,18 @@ export function CreatorPaymentsClient({
                 <th className="p-3.5 text-right">Amount</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#EFE9DF]">
+            <tbody className="divide-y divide-[#F0ECE5]">
               {payments.map((p) => (
                 <tr key={p.id}>
                   <td className="p-3.5">
-                    <div className="font-medium text-[#0E0C0B]">{p.campaignTitle}</div>
-                    <div className="text-[11px] text-[#6B5F55]">{p.brandName}</div>
+                    <div className="font-medium text-[#111010]">{p.campaignTitle}</div>
+                    <div className="text-[11px] text-[#68625B]">{p.brandName}</div>
                   </td>
                   <td className="p-3.5 capitalize">{p.type}</td>
                   <td className="p-3.5 font-mono tabular-nums">
                     {formatDateIN(p.paid_at || p.due_date)}
                   </td>
-                  <td className="p-3.5 font-mono text-[#4E433B]">
+                  <td className="p-3.5 font-mono text-[#4A4540]">
                     {p.status === "paid"
                       ? `${(p.method || "bank").toUpperCase()} · ${p.reference_no}`
                       : "Awaiting release"}
@@ -205,7 +205,7 @@ export function CreatorPaymentsClient({
                   <td className="p-3.5">
                     <Badge variant={statusToBadgeVariant(p.status)}>{p.status}</Badge>
                   </td>
-                  <td className="p-3.5 text-right font-mono font-medium tabular-nums text-[#0E0C0B]">
+                  <td className="p-3.5 text-right font-mono font-medium tabular-nums text-[#111010]">
                     {formatINR(p.amount)}
                   </td>
                 </tr>

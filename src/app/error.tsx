@@ -12,12 +12,12 @@ export default function GlobalError({
   reset: () => void;
 }) {
   return (
-    <div className="min-h-screen bg-[#F7F3EC] flex items-center justify-center p-6">
-      <div className="max-w-md w-full bg-[#FFFFFF] border border-[#DFD7CA] p-8 rounded-[2px] space-y-4">
+    <div className="min-h-screen bg-[#F4F3EF] flex items-center justify-center p-6">
+      <div className="max-w-md w-full bg-[#FFFFFF] border border-[#DFDDD6] p-8 rounded-[2px] space-y-4">
         <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#6B3A31]">
           Unexpected Error
         </p>
-        <h1 className="font-display text-2xl tracking-[-0.02em] text-[#0E0C0B]">
+        <h1 className="font-display text-2xl tracking-[-0.02em] text-[#0D0D0C]">
           Something went wrong while loading this view.
         </h1>
         <p className="text-xs text-[#6B5F55] leading-relaxed">
@@ -29,7 +29,7 @@ export default function GlobalError({
           </Button>
           <Link
             href="/"
-            className="h-8 px-3 inline-flex items-center text-xs border border-[#DFD7CA] rounded-[2px] hover:bg-[#EFE9DF]"
+            className="h-8 px-3 inline-flex items-center text-xs border border-[#DFDDD6] rounded-[2px] hover:bg-[#EBE9E3]"
           >
             Go home
           </Link>

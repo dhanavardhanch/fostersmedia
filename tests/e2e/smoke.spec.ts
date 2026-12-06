@@ -17,11 +17,17 @@ test.describe("Fosters Media End-to-End Platform Smoke Flow (No MFA/OTP + Multi-
     const pinA = "246810";
     const pinB = "135791";
 
-    // 1. PUBLIC WEBSITE CHECK
+    // 1. PUBLIC WEBSITE CHECK (enter through Three.js O portal if active)
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto("/");
+    await page.waitForTimeout(600);
+    const oHotspot = page.getByRole("button", { name: /zoom into the letter o/i });
+    if (await oHotspot.isVisible().catch(() => false)) {
+      await oHotspot.click();
+      await page.waitForTimeout(1250);
+    }
     await expect(
-      page.getByRole("heading", { name: /people their audience already trusts/i })
+      page.getByRole("heading", { name: /post to instagram/i })
     ).toBeVisible();
 
     // 2. ADMIN DIRECT LOGIN (NO MFA / NO OTP)

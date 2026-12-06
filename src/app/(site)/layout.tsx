@@ -31,7 +31,7 @@ export default async function SiteLayout({
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#F7F3EC] text-[#0E0C0B]">
+    <div className="min-h-screen flex flex-col bg-[#F4F3EF] text-[#0D0D0C]">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(orgSchema) }}

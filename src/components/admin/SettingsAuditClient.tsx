@@ -45,11 +45,11 @@ export function SettingsAuditClient({
 
   return (
     <div className="space-y-6">
-      <div className="pb-3 border-b border-[#DFD7CA]">
-        <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#8A5A3C]">
+      <div className="pb-3 border-b border-[#E6E1D9]">
+        <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#68625B]">
           Governance &amp; Security
         </p>
-        <h1 className="mt-1 font-display text-3xl tracking-[-0.03em] text-[#0E0C0B]">
+        <h1 className="mt-1 font-display text-3xl tracking-[-0.03em] text-[#111010]">
           Settings &amp; Audit Log
         </h1>
       </div>
@@ -63,12 +63,12 @@ export function SettingsAuditClient({
               Admins sign in with email &amp; password at /admin/login; creators access assigned campaigns with Email + Campaign PIN at /login
             </CardDescription>
           </CardHeader>
-          <CardContent className="p-0 divide-y divide-[#EFE9DF]">
+          <CardContent className="p-0 divide-y divide-[#F0ECE5]">
             {admins.map((a) => (
               <div key={a.id} className="px-5 py-3.5 flex items-center justify-between text-xs">
                 <div>
-                  <div className="font-medium text-[#0E0C0B]">{a.full_name}</div>
-                  <div className="font-mono text-[#6B5F55]">{a.email}</div>
+                  <div className="font-medium text-[#111010]">{a.full_name}</div>
+                  <div className="font-mono text-[#68625B]">{a.email}</div>
                 </div>
                 <div className="flex items-center gap-2">
                   <Badge variant="ink">{a.role}</Badge>
@@ -87,13 +87,13 @@ export function SettingsAuditClient({
             <CardDescription>Read from .env.local (never prints or exposes secrets)</CardDescription>
           </CardHeader>
           <CardContent className="space-y-3 text-xs">
-            <div className="flex items-center justify-between py-1.5 border-b border-[#EFE9DF]">
+            <div className="flex items-center justify-between py-1.5 border-b border-[#F0ECE5]">
               <span>Supabase Postgres / Auth / Storage</span>
               <Badge variant={envStatus.supabase ? "ok" : "warn"}>
                 {envStatus.supabase ? "Live Connected" : "Local Preview Store"}
               </Badge>
             </div>
-            <div className="flex items-center justify-between py-1.5 border-b border-[#EFE9DF]">
+            <div className="flex items-center justify-between py-1.5 border-b border-[#F0ECE5]">
               <span>
                 Admin DB Assistant
                 {envStatus.aiConfigured ? ` (${envStatus.aiModel})` : " (Zero API Key)"}
@@ -127,26 +127,26 @@ export function SettingsAuditClient({
               { name: "Visit Reviewed", trigger: "Approved / Changes requested / Rejected" },
               { name: "Payout Settled", trigger: "Payment marked paid with reference no." },
             ].map((t) => (
-              <div key={t.name} className="border border-[#DFD7CA] bg-[#FAF7F2] p-3 rounded-[2px]">
-                <div className="flex items-center gap-1.5 font-medium text-[#0E0C0B]">
-                  <Mail className="h-3.5 w-3.5 text-[#8A5A3C]" /> {t.name}
+              <div key={t.name} className="border border-[#E6E1D9] bg-[#FAF8F5] p-3 rounded-[2px]">
+                <div className="flex items-center gap-1.5 font-medium text-[#111010]">
+                  <Mail className="h-3.5 w-3.5 text-[#68625B]" /> {t.name}
                 </div>
-                <p className="mt-1 text-[11px] text-[#6B5F55]">{t.trigger}</p>
+                <p className="mt-1 text-[11px] text-[#68625B]">{t.trigger}</p>
               </div>
             ))}
           </div>
 
           {emailLog.length > 0 ? (
-            <div className="pt-3 border-t border-[#EFE9DF] space-y-1.5">
-              <div className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#6B5F55]">
+            <div className="pt-3 border-t border-[#F0ECE5] space-y-1.5">
+              <div className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#68625B]">
                 Recent Outbound Emails ({emailLog.length})
               </div>
               {emailLog.slice(0, 6).map((em, i) => (
-                <div key={i} className="flex items-center justify-between py-1.5 border-b border-[#EFE9DF]/60">
+                <div key={i} className="flex items-center justify-between py-1.5 border-b border-[#F0ECE5]/60">
                   <span>
-                    <strong className="text-[#0E0C0B]">{em.to}</strong> — {em.subject}
+                    <strong className="text-[#111010]">{em.to}</strong> — {em.subject}
                   </span>
-                  <span className="font-mono text-[10px] text-[#6B5F55]">
+                  <span className="font-mono text-[10px] text-[#68625B]">
                     {em.provider} · {formatDateTimeIN(em.sentAt)}
                   </span>
                 </div>
@@ -165,7 +165,7 @@ export function SettingsAuditClient({
           </div>
           <div className="flex flex-col sm:flex-row gap-2 w-full sm:w-auto">
             <div className="relative flex-1 sm:flex-none">
-              <Search className="h-3.5 w-3.5 text-[#8E8276] absolute left-3 top-3.5 sm:top-2.5" />
+              <Search className="h-3.5 w-3.5 text-[#857E76] absolute left-3 top-3.5 sm:top-2.5" />
               <Input
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
@@ -190,7 +190,7 @@ export function SettingsAuditClient({
         <CardContent className="p-0 overflow-x-auto touch-scroll-x">
           <table className="w-full min-w-[680px] text-xs">
             <thead>
-              <tr className="bg-[#FAF7F2] border-b border-[#DFD7CA] text-left font-mono text-[10px] uppercase text-[#6B5F55]">
+              <tr className="bg-[#FAF8F5] border-b border-[#E6E1D9] text-left font-mono text-[10px] uppercase text-[#68625B]">
                 <th className="p-3">Timestamp</th>
                 <th className="p-3">Actor</th>
                 <th className="p-3">Action</th>
@@ -198,16 +198,16 @@ export function SettingsAuditClient({
                 <th className="p-3">Diff / Details</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#EFE9DF]">
+            <tbody className="divide-y divide-[#F0ECE5]">
               {filteredLogs.map((log) => (
-                <tr key={log.id} className="hover:bg-[#FAF7F2]/60">
-                  <td className="p-3 font-mono text-[11px] text-[#6B5F55] whitespace-nowrap">
+                <tr key={log.id} className="hover:bg-[#FAF8F5]/60">
+                  <td className="p-3 font-mono text-[11px] text-[#68625B] whitespace-nowrap">
                     {formatDateTimeIN(log.created_at)}
                   </td>
-                  <td className="p-3 font-medium text-[#0E0C0B]">{log.actor_email}</td>
-                  <td className="p-3 font-mono text-[#8A5A3C]">{log.action}</td>
-                  <td className="p-3 font-mono text-[#4E433B]">{log.entity}</td>
-                  <td className="p-3 font-mono text-[11px] text-[#6B5F55] max-w-md truncate">
+                  <td className="p-3 font-medium text-[#111010]">{log.actor_email}</td>
+                  <td className="p-3 font-mono text-[#68625B]">{log.action}</td>
+                  <td className="p-3 font-mono text-[#4A4540]">{log.entity}</td>
+                  <td className="p-3 font-mono text-[11px] text-[#68625B] max-w-md truncate">
                     {JSON.stringify(log.diff)}
                   </td>
                 </tr>

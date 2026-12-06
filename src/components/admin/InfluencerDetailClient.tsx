@@ -126,20 +126,20 @@ export function InfluencerDetailClient({
     <div className="space-y-6">
       <Link
         href="/admin/influencers"
-        className="inline-flex items-center gap-1.5 text-xs font-mono uppercase tracking-[0.12em] text-[#6B5F55] hover:text-[#0E0C0B]"
+        className="inline-flex items-center gap-1.5 text-xs font-mono uppercase tracking-[0.12em] text-[#68625B] hover:text-[#111010]"
       >
         <ArrowLeft className="h-3.5 w-3.5" /> Back to Influencers
       </Link>
 
-      <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 pb-4 border-b border-[#DFD7CA]">
+      <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 pb-4 border-b border-[#E6E1D9]">
         <div>
           <div className="flex items-center gap-2.5">
-            <h1 className="font-display text-3xl tracking-[-0.03em] text-[#0E0C0B]">
+            <h1 className="font-display text-3xl tracking-[-0.03em] text-[#111010]">
               {influencer.profile.full_name}
             </h1>
             <Badge variant={statusToBadgeVariant(status)}>{formatStatusLabel(status)}</Badge>
           </div>
-          <p className="mt-1 text-xs font-mono text-[#6B5F55]">
+          <p className="mt-1 text-xs font-mono text-[#68625B]">
             {influencer.handle_instagram} · {influencer.city}, {influencer.state} ·{" "}
             {influencer.profile.email}
           </p>
@@ -172,11 +172,11 @@ export function InfluencerDetailClient({
           { label: "Committed Earnings", value: formatINR(totalEarned) },
           { label: "Settled / Pending", value: `${formatINR(totalPaid)} / ${formatINR(totalPending)}` },
         ].map((s) => (
-          <div key={s.label} className="bg-[#FFFFFF] border border-[#DFD7CA] p-4 rounded-[2px]">
-            <div className="font-mono text-[10px] uppercase tracking-[0.12em] text-[#6B5F55]">
+          <div key={s.label} className="bg-[#FFFFFF] border border-[#E6E1D9] p-4 rounded-[2px]">
+            <div className="font-mono text-[10px] uppercase tracking-[0.12em] text-[#68625B]">
               {s.label}
             </div>
-            <div className="mt-2 font-display text-xl text-[#0E0C0B] tabular-nums">{s.value}</div>
+            <div className="mt-2 font-display text-xl text-[#111010] tabular-nums">{s.value}</div>
           </div>
         ))}
       </div>
@@ -188,9 +188,9 @@ export function InfluencerDetailClient({
               <CardTitle>Campaign History ({assignments.length})</CardTitle>
               <CardDescription>Agreed INR fees, assigned visits, and deliverables</CardDescription>
             </CardHeader>
-            <CardContent className="p-0 divide-y divide-[#EFE9DF]">
+            <CardContent className="p-0 divide-y divide-[#F0ECE5]">
               {assignments.length === 0 ? (
-                <p className="p-5 text-xs text-[#6B5F55]">No campaigns assigned yet.</p>
+                <p className="p-5 text-xs text-[#68625B]">No campaigns assigned yet.</p>
               ) : (
                 assignments.map((a) => {
                   const pinVal = livePins[a.campaign_id] ?? a.plain_pin ?? "";
@@ -203,15 +203,15 @@ export function InfluencerDetailClient({
                       <div>
                         <Link
                           href={`/admin/campaigns/${a.campaign_id}`}
-                          className="font-medium text-sm text-[#0E0C0B] hover:underline"
+                          className="font-medium text-sm text-[#111010] hover:underline"
                         >
                           {a.campaign?.title || "Campaign"}
                         </Link>
-                        <p className="text-xs text-[#6B5F55] mt-0.5">{a.deliverables}</p>
+                        <p className="text-xs text-[#68625B] mt-0.5">{a.deliverables}</p>
                       </div>
                       <div className="flex flex-wrap items-center gap-3 shrink-0">
-                        <div className="inline-flex items-center gap-1.5 border border-[#DFD7CA] bg-[#FAF7F2] px-2 py-1 rounded-[2px] text-xs">
-                          <KeyRound className="h-3 w-3 text-[#8A5A3C]" />
+                        <div className="inline-flex items-center gap-1.5 border border-[#E6E1D9] bg-[#FAF8F5] px-2 py-1 rounded-[2px] text-xs">
+                          <KeyRound className="h-3 w-3 text-[#68625B]" />
                           <span className="font-mono tracking-[0.14em]">
                             {pinVal ? (shown ? pinVal : "••••••") : "—"}
                           </span>
@@ -226,7 +226,7 @@ export function InfluencerDetailClient({
                                   }))
                                 }
                                 aria-label="Toggle PIN visibility"
-                                className="text-[#6B5F55] hover:text-[#0E0C0B] cursor-pointer"
+                                className="text-[#68625B] hover:text-[#111010] cursor-pointer"
                               >
                                 {shown ? <EyeOff className="h-3 w-3" /> : <Eye className="h-3 w-3" />}
                               </button>
@@ -239,7 +239,7 @@ export function InfluencerDetailClient({
                                   toast.success("Copied email & PIN");
                                 }}
                                 aria-label="Copy PIN"
-                                className="text-[#6B5F55] hover:text-[#0E0C0B] cursor-pointer"
+                                className="text-[#68625B] hover:text-[#111010] cursor-pointer"
                               >
                                 <Copy className="h-3 w-3" />
                               </button>
@@ -251,7 +251,7 @@ export function InfluencerDetailClient({
                             onClick={() => regeneratePin(a.campaign_id)}
                             title="Regenerate PIN"
                             aria-label="Regenerate PIN"
-                            className="text-[#6B5F55] hover:text-[#8A5A3C] cursor-pointer"
+                            className="text-[#68625B] hover:text-[#111010] cursor-pointer"
                           >
                             <RefreshCw className="h-3 w-3" />
                           </button>
@@ -260,7 +260,7 @@ export function InfluencerDetailClient({
                           <div className="font-mono text-xs font-medium tabular-nums">
                             {formatINR(a.agreed_fee)}
                           </div>
-                          <div className="text-[11px] text-[#6B5F55]">
+                          <div className="text-[11px] text-[#68625B]">
                             {a.assigned_visits} visits
                           </div>
                         </div>
@@ -276,24 +276,24 @@ export function InfluencerDetailClient({
             <CardHeader>
               <CardTitle>Payment Ledger ({payments.length})</CardTitle>
             </CardHeader>
-            <CardContent className="p-0 divide-y divide-[#EFE9DF]">
+            <CardContent className="p-0 divide-y divide-[#F0ECE5]">
               {payments.length === 0 ? (
-                <p className="p-5 text-xs text-[#6B5F55]">No payments recorded yet.</p>
+                <p className="p-5 text-xs text-[#68625B]">No payments recorded yet.</p>
               ) : (
                 payments.map((p) => (
                   <div key={p.id} className="px-4 py-3 flex items-center justify-between text-xs">
                     <div>
                       <span className="font-mono font-medium tabular-nums">{formatINR(p.amount)}</span>
-                      <span className="mx-2 text-[#DFD7CA]">·</span>
-                      <span className="capitalize text-[#4E433B]">{p.type}</span>
+                      <span className="mx-2 text-[#E6E1D9]">·</span>
+                      <span className="capitalize text-[#4A4540]">{p.type}</span>
                       {p.reference_no ? (
-                        <span className="ml-2 font-mono text-[11px] text-[#6B5F55]">
+                        <span className="ml-2 font-mono text-[11px] text-[#68625B]">
                           Ref: {p.reference_no}
                         </span>
                       ) : null}
                     </div>
                     <div className="flex items-center gap-3">
-                      <span className="text-[#6B5F55]">{formatDateIN(p.paid_at || p.due_date)}</span>
+                      <span className="text-[#68625B]">{formatDateIN(p.paid_at || p.due_date)}</span>
                       <Badge variant={statusToBadgeVariant(p.status)}>{p.status}</Badge>
                     </div>
                   </div>
@@ -318,29 +318,29 @@ export function InfluencerDetailClient({
             </CardHeader>
             <CardContent className="text-xs space-y-2.5">
               {!payout ? (
-                <p className="text-[#6B5F55]">Creator has not added payout details yet.</p>
+                <p className="text-[#68625B]">Creator has not added payout details yet.</p>
               ) : (
                 <>
                   <div className="flex justify-between">
-                    <span className="text-[#6B5F55]">Account Holder</span>
+                    <span className="text-[#68625B]">Account Holder</span>
                     <span className="font-medium">{payout.account_holder}</span>
                   </div>
                   <div className="flex justify-between">
-                    <span className="text-[#6B5F55]">Bank / IFSC</span>
+                    <span className="text-[#68625B]">Bank / IFSC</span>
                     <span className="font-mono">
                       {payout.bank_name} · {payout.ifsc}
                     </span>
                   </div>
                   <div className="flex justify-between">
-                    <span className="text-[#6B5F55]">Account Number</span>
+                    <span className="text-[#68625B]">Account Number</span>
                     <span className="font-mono">{payout.account_number}</span>
                   </div>
                   <div className="flex justify-between">
-                    <span className="text-[#6B5F55]">UPI ID</span>
+                    <span className="text-[#68625B]">UPI ID</span>
                     <span className="font-mono">{payout.upi_id || "—"}</span>
                   </div>
                   <div className="flex justify-between">
-                    <span className="text-[#6B5F55]">PAN</span>
+                    <span className="text-[#68625B]">PAN</span>
                     <span className="font-mono">{payout.pan}</span>
                   </div>
                 </>
@@ -354,17 +354,17 @@ export function InfluencerDetailClient({
             </CardHeader>
             <CardContent className="space-y-4 text-xs">
               <div>
-                <div className="text-[#6B5F55] uppercase font-mono text-[10px]">Niches &amp; Languages</div>
-                <div className="mt-1 text-[#0E0C0B]">
+                <div className="text-[#68625B] uppercase font-mono text-[10px]">Niches &amp; Languages</div>
+                <div className="mt-1 text-[#111010]">
                   {influencer.niche.join(", ")} · {influencer.language.join(", ")}
                 </div>
               </div>
               <div>
-                <div className="text-[#6B5F55] uppercase font-mono text-[10px]">Bio</div>
+                <div className="text-[#68625B] uppercase font-mono text-[10px]">Bio</div>
                 <p className="mt-1 text-[#2E2620] leading-relaxed">{influencer.bio || "—"}</p>
               </div>
               <div>
-                <div className="text-[#6B5F55] uppercase font-mono text-[10px] mb-1.5">
+                <div className="text-[#68625B] uppercase font-mono text-[10px] mb-1.5">
                   Internal Notes (Admin only)
                 </div>
                 <Textarea
@@ -376,7 +376,7 @@ export function InfluencerDetailClient({
                   <Save className="h-3.5 w-3.5" /> Save Notes
                 </Button>
               </div>
-              <div className="pt-2 border-t border-[#EFE9DF] font-mono text-[11px] text-[#6B5F55]">
+              <div className="pt-2 border-t border-[#F0ECE5] font-mono text-[11px] text-[#68625B]">
                 Total scheduled visits: {visits.length} ({visits.filter((v) => v.status === "approved").length} approved)
               </div>
             </CardContent>

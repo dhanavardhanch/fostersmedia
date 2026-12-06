@@ -81,11 +81,11 @@ export function LeadsInboxClient({
 
   return (
     <div className="space-y-6">
-      <div className="pb-3 border-b border-[#DFD7CA]">
-        <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#8A5A3C]">
+      <div className="pb-3 border-b border-[#E6E1D9]">
+        <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#68625B]">
           Inbound Pipeline
         </p>
-        <h1 className="mt-1 font-display text-3xl tracking-[-0.03em] text-[#0E0C0B]">
+        <h1 className="mt-1 font-display text-3xl tracking-[-0.03em] text-[#111010]">
           Leads &amp; Creator Applications
         </h1>
       </div>
@@ -96,8 +96,8 @@ export function LeadsInboxClient({
           onClick={() => setTab("leads")}
           className={
             tab === "leads"
-              ? "h-9 px-4 text-xs font-medium bg-[#0E0C0B] text-[#F7F3EC] rounded-[2px] cursor-pointer"
-              : "h-9 px-4 text-xs bg-[#FFFFFF] border border-[#DFD7CA] text-[#4E433B] rounded-[2px] cursor-pointer"
+              ? "h-9 px-4 text-xs font-medium bg-[#111010] text-[#FAF8F5] rounded-[2px] cursor-pointer"
+              : "h-9 px-4 text-xs bg-[#FFFFFF] border border-[#E6E1D9] text-[#4A4540] rounded-[2px] cursor-pointer"
           }
         >
           Brand Leads ({leads.length})
@@ -107,8 +107,8 @@ export function LeadsInboxClient({
           onClick={() => setTab("applications")}
           className={
             tab === "applications"
-              ? "h-9 px-4 text-xs font-medium bg-[#0E0C0B] text-[#F7F3EC] rounded-[2px] cursor-pointer"
-              : "h-9 px-4 text-xs bg-[#FFFFFF] border border-[#DFD7CA] text-[#4E433B] rounded-[2px] cursor-pointer"
+              ? "h-9 px-4 text-xs font-medium bg-[#111010] text-[#FAF8F5] rounded-[2px] cursor-pointer"
+              : "h-9 px-4 text-xs bg-[#FFFFFF] border border-[#E6E1D9] text-[#4A4540] rounded-[2px] cursor-pointer"
           }
         >
           Creator Applications ({applications.length})
@@ -120,23 +120,23 @@ export function LeadsInboxClient({
           {leads.map((lead) => (
             <div
               key={lead.id}
-              className="bg-[#FFFFFF] border border-[#DFD7CA] p-5 rounded-[2px] flex flex-col lg:flex-row lg:items-start justify-between gap-4"
+              className="bg-[#FFFFFF] border border-[#E6E1D9] p-5 rounded-[2px] flex flex-col lg:flex-row lg:items-start justify-between gap-4"
             >
               <div className="space-y-1.5 max-w-2xl">
                 <div className="flex flex-wrap items-center gap-2">
-                  <h2 className="font-display text-xl text-[#0E0C0B]">
+                  <h2 className="font-display text-xl text-[#111010]">
                     {lead.company || lead.name}
                   </h2>
                   <Badge variant={statusToBadgeVariant(lead.status)}>
                     {formatStatusLabel(lead.status)}
                   </Badge>
                   {lead.budget_inr ? (
-                    <span className="font-mono text-[11px] bg-[#FAF7F2] border border-[#DFD7CA] px-2 py-0.5">
+                    <span className="font-mono text-[11px] bg-[#FAF8F5] border border-[#E6E1D9] px-2 py-0.5">
                       {lead.budget_inr}
                     </span>
                   ) : null}
                 </div>
-                <p className="text-xs font-mono text-[#6B5F55] break-words">
+                <p className="text-xs font-mono text-[#68625B] break-words">
                   {lead.name} · {lead.email} {lead.phone ? `· ${lead.phone}` : ""} ·{" "}
                   {formatDateIN(lead.created_at)}
                 </p>
@@ -167,21 +167,21 @@ export function LeadsInboxClient({
           {applications.map((app) => (
             <div
               key={app.id}
-              className="bg-[#FFFFFF] border border-[#DFD7CA] p-5 rounded-[2px] flex flex-col lg:flex-row lg:items-start justify-between gap-4"
+              className="bg-[#FFFFFF] border border-[#E6E1D9] p-5 rounded-[2px] flex flex-col lg:flex-row lg:items-start justify-between gap-4"
             >
               <div className="space-y-1.5 max-w-2xl">
                 <div className="flex flex-wrap items-center gap-2">
-                  <h2 className="font-display text-xl text-[#0E0C0B]">{app.full_name}</h2>
-                  <span className="font-mono text-xs text-[#8A5A3C]">{app.instagram_handle}</span>
+                  <h2 className="font-display text-xl text-[#111010]">{app.full_name}</h2>
+                  <span className="font-mono text-xs text-[#68625B]">{app.instagram_handle}</span>
                   <Badge variant={statusToBadgeVariant(app.status)}>
                     {formatStatusLabel(app.status)}
                   </Badge>
                 </div>
-                <p className="text-xs font-mono text-[#6B5F55]">
+                <p className="text-xs font-mono text-[#68625B]">
                   {app.city} · {formatCompactCount(app.instagram_followers)} IG ·{" "}
                   {app.avg_engagement_rate}% ER · Rate {formatINR(app.rate_per_post)} · {app.email}
                 </p>
-                <p className="text-xs text-[#6B5F55]">
+                <p className="text-xs text-[#68625B]">
                   Niches: {app.niche.join(", ")} · Languages: {app.language.join(", ")}
                 </p>
                 <p className="text-sm text-[#2E2620] leading-relaxed pt-1">{app.bio}</p>

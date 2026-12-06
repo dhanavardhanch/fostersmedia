@@ -7,9 +7,9 @@ export const metadata: Metadata = {
 
 export default function TermsPage() {
   return (
-    <div className="bg-[#F7F3EC] py-16 lg:py-24">
-      <div className="mx-auto max-w-3xl px-5 sm:px-8 bg-[#FFFFFF] border border-[#DFD7CA] p-8 sm:p-12 rounded-[2px] space-y-6">
-        <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#8A5A3C]">
+    <div className="bg-[#FAF8F5] pt-28 pb-16 lg:pt-32 lg:pb-24 px-4">
+      <div className="mx-auto max-w-3xl bg-[#FFFFFF] border border-[#E6E1D9] p-7 sm:p-12 rounded-[8px] space-y-6">
+        <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#9A7B5C]">
           Legal · Last updated December 2026
         </p>
         <h1 className="font-display text-3xl sm:text-4xl tracking-[-0.03em] text-[#0E0C0B]">

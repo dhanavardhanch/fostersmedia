@@ -85,13 +85,13 @@ export interface SiteContentConfig {
  */
 export const DEFAULT_SITE_CONTENT: SiteContentConfig = {
   hero: {
-    eyebrow: "INDIA CREATOR CAMPAIGN HOUSE — MUMBAI & BENGALURU",
-    headline: "We put your product in the hands of people their audience already trusts.",
+    eyebrow: "REAL VISITS · PHOTOS & INSTAGRAM STORIES",
+    headline: "Influencers visit your space. Shoot stories. Post to Instagram.",
     subheadline:
-      "Fosters Media casts, contracts, verifies, and settles creator campaigns across 18 Indian cities—backed by mandatory proof audits for every store visit and story.",
+      "We send hand-picked local creators to your cafes, stores, salons, and events to capture authentic photos, Stories, and Reels shared straight on Instagram.",
     primaryCta: "Start a campaign",
-    secondaryCta: "View selected work",
-    mascotCaption: "Sharp instinct. Black-tie execution.",
+    secondaryCta: "Watch story reel",
+    mascotCaption: "Real visits. Authentic Instagram buzz.",
   },
   stats: [
     { label: "Vetted Creators", value: "480+", footnote: "Editable benchmark" },
@@ -103,65 +103,65 @@ export const DEFAULT_SITE_CONTENT: SiteContentConfig = {
     {
       number: "01",
       slug: "creator-casting",
-      title: "Creator Casting & Contracting",
+      title: "Local Influencer Matching",
       summary:
-        "Audience-audited shortlists built from real engagement curves—not vanity follower counts—paired with clear usage rights and deliverables.",
+        "We hand-pick neighbourhood creators whose style, feed aesthetic, and local Instagram followers naturally fit your cafe, store, or brand.",
       deliverables: [
-        "Audience & city-level demographic verification",
-        "Rate negotiation and usage rights contracts",
-        "Briefing packs and brand guardrails",
+        "City & neighbourhood creator shortlists",
+        "Authentic feed & aesthetic check",
+        "Clear fee & visit brief upfront",
       ],
-      typicalTimeline: "5–7 working days",
+      typicalTimeline: "Fast turnaround",
     },
     {
       number: "02",
       slug: "store-visit-campaigns",
-      title: "Store & Event Visit Campaigns",
+      title: "Scheduled Venue Visits",
       summary:
-        "Scheduled on-ground creator footfall for cafes, retail flagships, pop-ups, and hospitality launches—tracked visit by visit.",
+        "Smooth, organised creator drop-ins for cafes, restaurants, boutiques, salons, and gyms—spaced out so your space feels genuinely buzzing.",
       deliverables: [
-        "Slot scheduling across multi-city outlets",
-        "Mandatory 3-proof submission per visit",
-        "Story retention notes and live verification queue",
+        "Slot booking per outlet or location",
+        "Creator arrival & hospitality guidelines",
+        "Dedicated Campaign PIN access",
       ],
-      typicalTimeline: "2–6 weeks",
+      typicalTimeline: "Flexible slots",
     },
     {
       number: "03",
       slug: "always-on-retainers",
-      title: "Always-On Creator Retainers",
+      title: "Instagram Photos, Stories & Reels",
       summary:
-        "Monthly cohorts of category specialists who keep your brand present in everyday conversations without feeling like an ad read.",
+        "Every visiting influencer captures natural on-the-spot photos, tagged Instagram Stories, location stickers, and vertical Reels shared with their audience.",
       deliverables: [
-        "Rolling creator roster refresh every quarter",
-        "Consistent Reels, Shorts, and Story cadence",
-        "Monthly financial settlement and compliance packs",
+        "Tagged Instagram Stories & location pin",
+        "Candid photos & photo-dump frames",
+        "Natural vertical Instagram Reels",
       ],
-      typicalTimeline: "3–12 month retainer",
+      typicalTimeline: "Ongoing",
     },
     {
       number: "04",
       slug: "regional-vernacular-scale",
-      title: "Regional & Vernacular Scale",
+      title: "Pop-Ups & Launch Events",
       summary:
-        "Hindi, Marathi, Tamil, Telugu, Kannada, Malayalam, and Bengali creators who convert Tier-1 and Tier-2 buyers in their own idiom.",
+        "Fill opening days, menu tastings, and weekend pop-ups with lively local creators posting live Stories together straight from your event.",
       deliverables: [
-        "State-wise creator mapping across 18+ cities",
-        "Native language script adaptation",
-        "Regional offer code and footfall tracking",
+        "Curated creator guest lists",
+        "Live evening Instagram Story coverage",
+        "Hindi, English & regional language creators",
       ],
-      typicalTimeline: "3–8 weeks",
+      typicalTimeline: "Event-ready",
     },
     {
       number: "05",
       slug: "proof-audits-settlement",
-      title: "Proof Audits & INR Settlement",
+      title: "Story Proof & Clean Payouts",
       summary:
-        "Zero payment goes out before deliverables are verified. Every visit proof, story mention, and UPI/NEFT settlement sits in one audit trail.",
+        "Creators upload their visit photos and live Instagram Story screenshots right from their phone. Once verified, payouts go out smoothly with zero chasing.",
       deliverables: [
-        "Line-item budget vs. committed tracking in INR",
-        "Proof-gated payout releases with reference logs",
-        "Exportable brand & finance settlement reports",
+        "Live Story & photo proof queue",
+        "Single producer approval workflow",
+        "Direct UPI & bank creator payouts",
       ],
       typicalTimeline: "Continuous",
     },
@@ -170,20 +170,20 @@ export const DEFAULT_SITE_CONTENT: SiteContentConfig = {
     {
       slug: "kora-roasters-monsoon-bar",
       brand: "Kora Roasters",
-      title: "42 Verified Cafe Visits Across Mumbai & Pune in 18 Days",
-      category: "Food & Specialty Coffee",
+      title: "Weekend Cafe Visits & Pour-Over IG Stories",
+      category: "Cafe & Coffee Visit",
       city: "Mumbai · Pune",
       year: "2026",
       headlineMetric: "4.9x",
-      headlineLabel: "Walk-in revenue lift vs. campaign spend",
+      headlineLabel: "Walk-in lift",
       summary:
-        "Launching Kora's single-estate Monsoon Pour-Over menu across six flagship cafes using hyper-local food and design creators.",
+        "Local coffee lovers dropped into Kora's cafes to try the new seasonal pour-over, snap table photos, and share live tagged Instagram Stories.",
       challenge:
-        "Previous ad spend brought one-off discount hunters who did not return. Kora needed neighbourhood regulars who cared about specialty brewing.",
+        "Paid ads rarely get people to walk into a neighbourhood cafe. Kora wanted real locals actually visiting, tasting the menu, and posting it naturally on Instagram.",
       approach: [
-        "Cast 14 specialty-coffee and architectural lifestyle creators within a 6 km radius of each cafe.",
-        "Scheduled 3 staggered visits per creator so tasting notes appeared organically across three weekends.",
-        "Enforced 3-proof verification (bar counter shot, pour-over reel frame, tagged story screenshot) before releasing milestone payouts.",
+        "Matched local food and lifestyle creators who already hang out near each cafe.",
+        "Scheduled relaxed weekend drop-ins so fresh Stories kept showing up organically.",
+        "Collected every bar-counter photo, pour clip, and tagged Instagram Story screenshot in our proof queue.",
       ],
       results: [
         { label: "Verified Visits Completed", value: "42 / 42" },
@@ -192,12 +192,12 @@ export const DEFAULT_SITE_CONTENT: SiteContentConfig = {
         { label: "Campaign Budget (INR)", value: "₹12,50,000" },
       ],
       deliverables: [
-        "42 on-ground tasting visits",
-        "28 Instagram Reels",
-        "126 verified Story frames",
+        "In-person cafe tasting visits",
+        "Tagged Instagram Stories with location pin",
+        "Candid table photos & short Reels",
       ],
       quote: {
-        text: "Every single creator turned up on time, shot clean frames, and we saw the Monsoon menu sell out by Sunday afternoon.",
+        text: "Creators actually turned up excited, took gorgeous photos right at the counter, and our weekend crowd immediately asked about the drinks they saw on Instagram.",
         author: "Rhea Kulkarni",
         role: "Head of Brand, Kora Roasters",
       },
@@ -205,20 +205,20 @@ export const DEFAULT_SITE_CONTENT: SiteContentConfig = {
     {
       slug: "vana-botanics-winter-serum",
       brand: "Vana Botanics",
-      title: "Ingredient-First Skincare Launch with 26 Dermat & Clean Beauty Voices",
-      category: "Skincare & Wellness",
+      title: "Skincare Trial Visits & Honest Morning Stories",
+      category: "Beauty & Wellness",
       city: "Bengaluru · Delhi NCR · Hyderabad",
       year: "2026",
       headlineMetric: "11.2M",
-      headlineLabel: "Verified organic impressions",
+      headlineLabel: "Impressions",
       summary:
-        "A 30-day ingredient diary campaign proving barrier-repair results over unedited morning routines.",
+        "Everyday beauty creators visited stockist counters to try textures in person, shoot candid sunlit photos, and share real first-impression Instagram Stories.",
       challenge:
-        "Skincare shoppers tune out polished studio commercials. Vana needed verifiable 14-day routine check-ins from sceptical reviewers.",
+        "Shoppers scroll straight past polished studio skincare ads. Vana wanted relatable real-skin photos and casual Stories followers trust like a friend.",
       approach: [
-        "Structured two-stage check-in deliverables: Day-1 texture test and Day-14 skin diary.",
-        "Paired bilingual creators in English, Hindi, and Kannada to reach metro and regional shoppers simultaneously.",
-        "Tracked every story link sticker and coupon code inside Fosters' compliance queue.",
+        "Invited creators to drop by in-person try-on booths and pick shades/formulas naturally.",
+        "Asked for unedited phone-shot Stories showing texture notes and honest reactions.",
+        "Kept all tagged Story screenshots and visit proofs organised in one portal.",
       ],
       results: [
         { label: "Verified Impressions", value: "11.2M" },
@@ -227,28 +227,28 @@ export const DEFAULT_SITE_CONTENT: SiteContentConfig = {
         { label: "Return on Spend", value: "4.4x" },
       ],
       deliverables: [
-        "26 unboxing & Day-14 routine Reels",
-        "104 story review sequences",
-        "Paid whitelisting rights for 90 days",
+        "In-store counter trial visits",
+        "Natural morning Instagram Story sequences",
+        "Tagged handle & product link stickers",
       ],
     },
     {
       slug: "daksh-watch-co-heritage-drop",
-      brand: "Daksh Watch Co.",
-      title: "Selling Out a 500-Piece Mechanical Edition Without Paid Meta Ads",
-      category: "Luxury & Horology",
-      city: "Delhi NCR · Mumbai · Jaipur",
+      brand: "Daksh Studio",
+      title: "Boutique Try-On Visits & Launch Day Stories",
+      category: "Fashion & Retail Store",
+      city: "Delhi NCR · Mumbai · Bengaluru",
       year: "2025",
       headlineMetric: "72 hrs",
-      headlineLabel: "Full allocation sold out",
+      headlineLabel: "Launch buzz",
       summary:
-        "Intimate boutique previews for collectors, menswear editors, and industrial designers ahead of the numbered dial release.",
+        "Style creators walked into the flagship boutique ahead of the weekend drop—filming rack picks, mirror try-ons, and close-up product Stories straight to Instagram.",
       challenge:
-        "At ₹48,000 per timepiece, impulse ads do not convert. Daksh needed credibility among discerning collectors.",
+        "Online catalog grids don't show the vibe of a real store. The team wanted stylish local visitors filming the space and tagging the store location on Instagram.",
       approach: [
-        "Curated 9 horology, bespoke tailoring, and design voices—zero mass lifestyle accounts.",
-        "Hosted private 45-minute boutique appointments with macro movement photography and wrist-roll stories.",
-        "Coordinated embargo lift at 11:00 IST on drop morning.",
+        "Hand-picked fashion and lifestyle creators matching the store's clean aesthetic.",
+        "Booked calm afternoon store slots for unhurried browsing, photos, and Stories.",
+        "Timed all creator Stories around the weekend launch to spark real walk-in curiosity.",
       ],
       results: [
         { label: "Waitlist Signups", value: "4,180" },
@@ -257,28 +257,28 @@ export const DEFAULT_SITE_CONTENT: SiteContentConfig = {
         { label: "Campaign Spend (INR)", value: "₹18,00,000" },
       ],
       deliverables: [
-        "9 private boutique sessions",
-        "9 YouTube Shorts + 18 Reels",
-        "Embargo-timed launch stories",
+        "Scheduled in-store browsing visits",
+        "Mirror try-on & shelf detail Stories",
+        "Store location tag & launch Reel",
       ],
     },
     {
       slug: "mitti-kitchen-festive-table",
       brand: "Mitti Kitchen",
-      title: "Regional Culinary Creators Driving Festive Pre-Orders in 6 Cities",
-      category: "Artisanal Home & Dining",
-      city: "Chennai · Kochi · Kolkata · Pune",
+      title: "Dinner Table Visits & Evening Menu Reels",
+      category: "Dining & Hospitality",
+      city: "Chennai · Kochi · Hyderabad · Pune",
       year: "2025",
       headlineMetric: "3.8x",
-      headlineLabel: "Festive hamper pre-order growth",
+      headlineLabel: "Table bookings",
       summary:
-        "Vernacular home-chef tablescapes showcasing handcrafted stoneware across four regional languages.",
+        "Food creators and friends gathered for evening tasting dinners—capturing warm candlelit dishes, toasts, and shareable Instagram photo dumps.",
       challenge:
-        "Stoneware feels abstract in catalog photos. Buyers needed to see real festive meals plated and served at home.",
+        "Nothing fills dinner tables faster than seeing real people enjoying a great meal there the night before.",
       approach: [
-        "Partnered with 18 regional home chefs filming in Tamil, Malayalam, Bengali, and Marathi.",
-        "Shipped numbered dinner sets 10 days ahead with recipe pairing notes instead of rigid scripts.",
-        "Audited every story tag and link placement before releasing final settlements.",
+        "Hosted local foodies and regional creators filming in Tamil, Malayalam, Telugu, and English.",
+        "Focused on natural table shots, candid laughter, and honest dish callouts—zero stiff scripts.",
+        "Verified every visit photo and live Instagram Story screenshot before releasing payouts.",
       ],
       results: [
         { label: "Pre-Order Growth", value: "3.8x YoY" },
@@ -287,9 +287,9 @@ export const DEFAULT_SITE_CONTENT: SiteContentConfig = {
         { label: "Campaign Spend (INR)", value: "₹9,20,000" },
       ],
       deliverables: [
-        "18 regional recipe Reels",
-        "54 story plating sequences",
-        "Festive lookbook stills",
+        "Hosted evening dining visits",
+        "Dish photo dumps & tagged IG Stories",
+        "Warm atmosphere Instagram Reels",
       ],
     },
   ],
@@ -365,7 +365,7 @@ export const DEFAULT_SITE_CONTENT: SiteContentConfig = {
   ],
   testimonial: {
     quote:
-      "Most agencies send a spreadsheet of links two weeks too late. Fosters ran 42 store visits across Mumbai and Pune with proof photos verified the same evening—and zero budget overrun.",
+      "Every single creator showed up with taste, framed real moments worth watching, and turned a quiet launch into something people talked about all weekend.",
     author: "Rhea Kulkarni",
     title: "Head of Brand",
     company: "Kora Roasters",
@@ -391,3 +391,89 @@ export const DEFAULT_SITE_CONTENT: SiteContentConfig = {
     ],
   },
 };
+
+const CASE_PHOTO_BY_INDEX = [
+  "/images/work-coffee.jpg",
+  "/images/work-skincare.jpg",
+  "/images/work-boutique.jpg",
+  "/images/work-dining.jpg",
+  "/images/work-event.jpg",
+];
+
+/** Maps each lookbook story slug to its authentic influencer-visit photograph. */
+export function getCaseStudyPhoto(slug: string, index = 0): string {
+  const s = slug.toLowerCase();
+  if (s.includes("kora") || s.includes("coffee") || s.includes("bar")) return "/images/work-coffee.jpg";
+  if (s.includes("vana") || s.includes("serum") || s.includes("skin")) return "/images/work-skincare.jpg";
+  if (s.includes("daksh") || s.includes("watch") || s.includes("boutique")) return "/images/work-boutique.jpg";
+  if (s.includes("mitti") || s.includes("stoneware") || s.includes("table")) return "/images/work-dining.jpg";
+  return CASE_PHOTO_BY_INDEX[index % CASE_PHOTO_BY_INDEX.length];
+}
+
+const LEGACY_HERO_HEADLINES = new Set([
+  "We put your product in the hands of people their audience already trusts.",
+]);
+
+export function getEditorialHero(hero: SiteContentConfig["hero"]): SiteContentConfig["hero"] {
+  if (!LEGACY_HERO_HEADLINES.has(hero.headline.trim())) return hero;
+  return {
+    ...hero,
+    eyebrow: DEFAULT_SITE_CONTENT.hero.eyebrow,
+    headline: DEFAULT_SITE_CONTENT.hero.headline,
+    subheadline: DEFAULT_SITE_CONTENT.hero.subheadline,
+    secondaryCta: DEFAULT_SITE_CONTENT.hero.secondaryCta,
+  };
+}
+
+const LEGACY_SERVICE_TITLES = new Set([
+  "Creator Casting & Contracting",
+  "Store & Event Visit Campaigns",
+  "Always-On Creator Retainers",
+  "Regional & Vernacular Scale",
+  "Proof Audits & INR Settlement",
+]);
+
+export function getEditorialService(service: ServiceItem): ServiceItem {
+  if (!LEGACY_SERVICE_TITLES.has(service.title.trim())) return service;
+  const fresh = DEFAULT_SITE_CONTENT.services.find((s) => s.slug === service.slug);
+  return fresh ?? service;
+}
+
+const LEGACY_SEEDED_TITLES = new Set([
+  "42 Verified Cafe Visits Across Mumbai & Pune in 18 Days",
+  "Ingredient-First Skincare Launch with 26 Dermat & Clean Beauty Voices",
+  "Selling Out a 500-Piece Mechanical Edition Without Paid Meta Ads",
+  "Regional Culinary Creators Driving Festive Pre-Orders in 6 Cities",
+  "Single-Estate Monsoon Pour-Over Launch",
+  "Morning Rituals for Clean Barrier Skincare",
+  "Private Boutique Previews for Collectors",
+  "Handcrafted Stoneware & Festive Tablescapes",
+]);
+
+/**
+ * Replaces earlier placeholder seed titles with real-world Instagram visit copy,
+ * while preserving any custom copy saved via Admin -> Site Content.
+ */
+export function getEditorialCaseStudy(study: CaseStudy): CaseStudy {
+  if (!LEGACY_SEEDED_TITLES.has(study.title.trim())) return study;
+  const freshDefault = DEFAULT_SITE_CONTENT.caseStudies.find((c) => c.slug === study.slug);
+  if (!freshDefault) return study;
+  return {
+    ...study,
+    brand: freshDefault.brand,
+    category: freshDefault.category,
+    city: freshDefault.city,
+    title: freshDefault.title,
+    summary: freshDefault.summary,
+    challenge: freshDefault.challenge,
+    approach: freshDefault.approach,
+    deliverables: freshDefault.deliverables,
+  };
+}
+
+const LEGACY_QUOTE =
+  "Most agencies send a spreadsheet of links two weeks too late. Fosters ran 42 store visits across Mumbai and Pune with proof photos verified the same evening—and zero budget overrun.";
+
+export function getEditorialTestimonialQuote(quote: string): string {
+  return quote.trim() === LEGACY_QUOTE ? DEFAULT_SITE_CONTENT.testimonial.quote : quote;
+}

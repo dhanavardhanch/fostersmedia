@@ -109,11 +109,11 @@ export function CreatorProfileClient({
 
   return (
     <div className="space-y-6 max-w-4xl">
-      <div className="pb-3 border-b border-[#DFD7CA]">
-        <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#8A5A3C]">
+      <div className="pb-3 border-b border-[#E6E1D9]">
+        <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#68625B]">
           Account &amp; Payouts
         </p>
-        <h1 className="mt-1 font-display text-3xl tracking-[-0.03em] text-[#0E0C0B]">
+        <h1 className="mt-1 font-display text-3xl tracking-[-0.03em] text-[#111010]">
           Profile
         </h1>
       </div>
@@ -217,25 +217,25 @@ export function CreatorProfileClient({
         </CardHeader>
         <CardContent>
           {!editingPayout ? (
-            <div className="border border-[#DFD7CA] bg-[#FAF7F2] p-4 rounded-[2px] text-xs space-y-1.5">
+            <div className="border border-[#E6E1D9] bg-[#FAF8F5] p-4 rounded-[2px] text-xs space-y-1.5">
               <div className="flex justify-between">
-                <span className="text-[#6B5F55]">Bank</span>
+                <span className="text-[#68625B]">Bank</span>
                 <span className="font-mono">{payoutForm.bank_name || "Not set"}</span>
               </div>
               <div className="flex justify-between">
-                <span className="text-[#6B5F55]">Account Number</span>
+                <span className="text-[#68625B]">Account Number</span>
                 <span className="font-mono">{maskAccountNumber(payoutForm.account_number)}</span>
               </div>
               <div className="flex justify-between">
-                <span className="text-[#6B5F55]">IFSC</span>
+                <span className="text-[#68625B]">IFSC</span>
                 <span className="font-mono">{payoutForm.ifsc || "Not set"}</span>
               </div>
               <div className="flex justify-between">
-                <span className="text-[#6B5F55]">UPI ID</span>
+                <span className="text-[#68625B]">UPI ID</span>
                 <span className="font-mono">{payoutForm.upi_id || "Not set"}</span>
               </div>
               <div className="flex justify-between">
-                <span className="text-[#6B5F55]">PAN</span>
+                <span className="text-[#68625B]">PAN</span>
                 <span className="font-mono">{maskPan(payoutForm.pan)}</span>
               </div>
             </div>

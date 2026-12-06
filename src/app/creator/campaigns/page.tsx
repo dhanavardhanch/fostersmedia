@@ -26,20 +26,20 @@ export default async function CreatorCampaignsPage() {
 
   return (
     <div className="space-y-6">
-      <div className="pb-3 border-b border-[#DFD7CA]">
-        <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#8A5A3C]">
+      <div className="pb-3 border-b border-[#E6E1D9]">
+        <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#68625B]">
           Unlocked Briefs
         </p>
-        <h1 className="mt-1 font-display text-3xl tracking-[-0.03em] text-[#0E0C0B]">
+        <h1 className="mt-1 font-display text-3xl tracking-[-0.03em] text-[#111010]">
           Assigned Campaigns ({items.length})
         </h1>
-        <p className="mt-1 text-xs text-[#6B5F55]">
+        <p className="mt-1 text-xs text-[#68625B]">
           Only your active PIN-unlocked campaigns are displayed. Have a PIN for another campaign? Click &ldquo;+ Campaign PIN&rdquo; in the top bar.
         </p>
       </div>
 
       {items.length === 0 ? (
-        <div className="bg-[#FFFFFF] border border-[#DFD7CA] p-10 text-center text-sm text-[#6B5F55]">
+        <div className="bg-[#FFFFFF] border border-[#E6E1D9] p-10 text-center text-sm text-[#68625B]">
           No unlocked active campaign assignments yet.
         </div>
       ) : (
@@ -53,39 +53,39 @@ export default async function CreatorCampaignsPage() {
               <Link
                 key={assignment.id}
                 href={`/creator/campaigns/${campaign!.id}`}
-                className="group bg-[#FFFFFF] border border-[#DFD7CA] hover:border-[#0E0C0B] p-6 rounded-[2px] transition-colors flex flex-col justify-between gap-4"
+                className="group bg-[#FFFFFF] border border-[#E6E1D9] hover:border-[#111010] p-6 rounded-[2px] transition-colors flex flex-col justify-between gap-4"
               >
                 <div>
                   <div className="flex items-start justify-between gap-2">
-                    <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#8A5A3C]">
+                    <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#68625B]">
                       {campaign!.brand.name}
                     </span>
                     <Badge variant={statusToBadgeVariant(assignment.status)}>
                       {formatStatusLabel(assignment.status)}
                     </Badge>
                   </div>
-                  <h2 className="mt-1.5 font-display text-2xl tracking-[-0.02em] text-[#0E0C0B] group-hover:underline underline-offset-4">
+                  <h2 className="mt-1.5 font-display text-2xl tracking-[-0.02em] text-[#111010] group-hover:underline underline-offset-4">
                     {campaign!.title}
                   </h2>
-                  <p className="mt-2 text-xs text-[#4E433B] leading-relaxed line-clamp-2">
+                  <p className="mt-2 text-xs text-[#4A4540] leading-relaxed line-clamp-2">
                     {campaign!.description || assignment.deliverables}
                   </p>
                 </div>
 
-                <div className="space-y-3 pt-3 border-t border-[#EFE9DF]">
+                <div className="space-y-3 pt-3 border-t border-[#F0ECE5]">
                   <div className="flex items-center justify-between text-xs">
-                    <span className="text-[#6B5F55]">
+                    <span className="text-[#68625B]">
                       {approved} of {total} visits completed
                     </span>
-                    <span className="font-mono font-medium text-[#0E0C0B] tabular-nums">
+                    <span className="font-mono font-medium text-[#111010] tabular-nums">
                       Fee: {formatINR(assignment.agreed_fee)}
                     </span>
                   </div>
-                  <div className="flex items-center justify-between text-[11px] font-mono text-[#6B5F55]">
+                  <div className="flex items-center justify-between text-[11px] font-mono text-[#68625B]">
                     <span>
                       {formatDateIN(campaign!.start_date)} – {formatDateIN(campaign!.end_date)}
                     </span>
-                    <span className="inline-flex items-center gap-1 text-[#0E0C0B]">
+                    <span className="inline-flex items-center gap-1 text-[#111010]">
                       View visits <ArrowUpRight className="h-3.5 w-3.5" />
                     </span>
                   </div>

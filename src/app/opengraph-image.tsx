@@ -13,8 +13,8 @@ export default function OpenGraphImage() {
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          backgroundColor: "#0E0C0B",
-          color: "#F7F3EC",
+          backgroundColor: "#0D0D0C",
+          color: "#F4F3EF",
           padding: "72px 80px",
           fontFamily: "system-ui, -apple-system, sans-serif",
         }}
@@ -24,7 +24,7 @@ export default function OpenGraphImage() {
             display: "flex",
             justifyContent: "space-between",
             alignItems: "center",
-            borderBottom: "1px solid #3B2418",
+            borderBottom: "1px solid #1D1D1B",
             paddingBottom: "28px",
           }}
         >
@@ -53,7 +53,7 @@ export default function OpenGraphImage() {
             display: "flex",
             justifyContent: "space-between",
             alignItems: "center",
-            borderTop: "1px solid #3B2418",
+            borderTop: "1px solid #1D1D1B",
             paddingTop: "24px",
             fontFamily: "sans-serif",
             fontSize: 18,
@@ -61,7 +61,7 @@ export default function OpenGraphImage() {
           }}
         >
           <span>Verified Visits · Proof Audits · Clean INR Settlement</span>
-          <span style={{ color: "#8A5A3C" }}>MUMBAI · BENGALURU</span>
+          <span style={{ color: "#66655F" }}>MUMBAI · BENGALURU</span>
         </div>
       </div>
     ),

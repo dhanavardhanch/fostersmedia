@@ -163,11 +163,11 @@ export function InfluencersClient({ initialData }: { initialData: InfluencerRowD
           <div>
             <Link
               href={`/admin/influencers/${row.original.id}`}
-              className="font-medium text-[#0E0C0B] hover:underline underline-offset-4"
+              className="font-medium text-[#111010] hover:underline underline-offset-4"
             >
               {row.original.profile.full_name}
             </Link>
-            <div className="text-[11px] font-mono text-[#6B5F55]">
+            <div className="text-[11px] font-mono text-[#68625B]">
               {row.original.handle_instagram} · {row.original.profile.email}
             </div>
           </div>
@@ -179,7 +179,7 @@ export function InfluencersClient({ initialData }: { initialData: InfluencerRowD
         cell: ({ row }) => (
           <div className="text-xs">
             <div>{row.original.city}</div>
-            <div className="text-[11px] text-[#8E8276]">{row.original.state}</div>
+            <div className="text-[11px] text-[#857E76]">{row.original.state}</div>
           </div>
         ),
       },
@@ -191,7 +191,7 @@ export function InfluencersClient({ initialData }: { initialData: InfluencerRowD
             {row.original.niche.slice(0, 2).map((n) => (
               <span
                 key={n}
-                className="text-[10px] px-1.5 py-0.5 bg-[#FAF7F2] border border-[#DFD7CA] text-[#4E433B]"
+                className="text-[10px] px-1.5 py-0.5 bg-[#FAF8F5] border border-[#E6E1D9] text-[#4A4540]"
               >
                 {n}
               </span>
@@ -205,7 +205,7 @@ export function InfluencersClient({ initialData }: { initialData: InfluencerRowD
         cell: ({ row }) => (
           <div className="tabular-nums text-xs font-mono">
             <div>{formatCompactCount(row.original.followers_instagram)}</div>
-            <div className="text-[10px] text-[#6B5F55]">
+            <div className="text-[10px] text-[#68625B]">
               {row.original.avg_engagement_rate}% ER
             </div>
           </div>
@@ -227,7 +227,7 @@ export function InfluencersClient({ initialData }: { initialData: InfluencerRowD
         header: "Committed / Paid",
         cell: ({ row }) => (
           <div className="tabular-nums text-xs font-mono">
-            <div className="text-[#0E0C0B]">{formatINR(row.original.earnings.earned)}</div>
+            <div className="text-[#111010]">{formatINR(row.original.earnings.earned)}</div>
             <div className="text-[10px] text-[#344B32]">
               Paid: {formatINR(row.original.earnings.paid)}
             </div>
@@ -249,7 +249,7 @@ export function InfluencersClient({ initialData }: { initialData: InfluencerRowD
         cell: ({ row }) => (
           <Link
             href={`/admin/influencers/${row.original.id}`}
-            className="inline-flex items-center gap-1 text-xs text-[#6B5F55] hover:text-[#0E0C0B]"
+            className="inline-flex items-center gap-1 text-xs text-[#68625B] hover:text-[#111010]"
           >
             View <ExternalLink className="h-3 w-3" />
           </Link>
@@ -461,12 +461,12 @@ export function InfluencersClient({ initialData }: { initialData: InfluencerRowD
   return (
     <div className="space-y-6">
       {/* Header + 3 Onboarding Actions */}
-      <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 pb-3 border-b border-[#DFD7CA]">
+      <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 pb-3 border-b border-[#E6E1D9]">
         <div>
-          <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#8A5A3C]">
+          <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#68625B]">
             Creator Roster
           </p>
-          <h1 className="mt-1 font-display text-3xl tracking-[-0.03em] text-[#0E0C0B]">
+          <h1 className="mt-1 font-display text-3xl tracking-[-0.03em] text-[#111010]">
             Influencers ({rows.length})
           </h1>
         </div>
@@ -474,13 +474,13 @@ export function InfluencersClient({ initialData }: { initialData: InfluencerRowD
         <div className="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2">
           <a
             href="/api/admin/influencers/template?format=xlsx"
-            className="h-10 sm:h-9 px-3 inline-flex items-center justify-center gap-1.5 border border-[#DFD7CA] bg-[#FFFFFF] text-xs font-medium rounded-[2px] hover:border-[#0E0C0B]"
+            className="h-10 sm:h-9 px-3 inline-flex items-center justify-center gap-1.5 border border-[#E6E1D9] bg-[#FFFFFF] text-xs font-medium rounded-[2px] hover:border-[#111010]"
           >
             <FileSpreadsheet className="h-3.5 w-3.5 shrink-0" /> Template (.xlsx)
           </a>
           <a
             href="/api/admin/influencers/template?format=csv"
-            className="h-10 sm:h-9 px-3 inline-flex items-center justify-center gap-1.5 border border-[#DFD7CA] bg-[#FFFFFF] text-xs font-medium rounded-[2px] hover:border-[#0E0C0B]"
+            className="h-10 sm:h-9 px-3 inline-flex items-center justify-center gap-1.5 border border-[#E6E1D9] bg-[#FFFFFF] text-xs font-medium rounded-[2px] hover:border-[#111010]"
           >
             <Download className="h-3.5 w-3.5 shrink-0" /> Template (.csv)
           </a>
@@ -510,10 +510,10 @@ export function InfluencersClient({ initialData }: { initialData: InfluencerRowD
       </div>
 
       {/* Filters & Bulk Actions Bar */}
-      <div className="bg-[#FFFFFF] border border-[#DFD7CA] p-3.5 sm:p-4 rounded-[2px] flex flex-col lg:flex-row gap-3 items-stretch lg:items-center justify-between">
+      <div className="bg-[#FFFFFF] border border-[#E6E1D9] p-3.5 sm:p-4 rounded-[2px] flex flex-col lg:flex-row gap-3 items-stretch lg:items-center justify-between">
         <div className="grid grid-cols-2 sm:flex sm:flex-1 sm:flex-wrap gap-2 items-center">
           <div className="relative col-span-2 sm:flex-1 sm:min-w-[200px] sm:max-w-xs">
-            <Search className="h-3.5 w-3.5 text-[#8E8276] absolute left-3 top-3.5 sm:top-2.5" />
+            <Search className="h-3.5 w-3.5 text-[#857E76] absolute left-3 top-3.5 sm:top-2.5" />
             <Input
               value={search}
               onChange={(e) => setSearch(e.target.value)}
@@ -560,7 +560,7 @@ export function InfluencersClient({ initialData }: { initialData: InfluencerRowD
         <div className="flex items-center gap-2">
           {selectedCount > 0 ? (
             <>
-              <span className="text-xs font-mono text-[#6B5F55]">{selectedCount} selected</span>
+              <span className="text-xs font-mono text-[#68625B]">{selectedCount} selected</span>
               <Button size="sm" variant="outline" onClick={() => handleBulkStatus("active")}>
                 Activate
               </Button>
@@ -576,10 +576,10 @@ export function InfluencersClient({ initialData }: { initialData: InfluencerRowD
       </div>
 
       {/* Mobile Creator Cards + Desktop TanStack Table */}
-      <div className="bg-[#FFFFFF] border border-[#DFD7CA] rounded-[2px] overflow-hidden">
-        <div className="md:hidden divide-y divide-[#EFE9DF]">
+      <div className="bg-[#FFFFFF] border border-[#E6E1D9] rounded-[2px] overflow-hidden">
+        <div className="md:hidden divide-y divide-[#F0ECE5]">
           {table.getRowModel().rows.length === 0 ? (
-            <div className="px-4 py-12 text-center text-xs text-[#6B5F55]">
+            <div className="px-4 py-12 text-center text-xs text-[#68625B]">
               No influencers match your filters.
             </div>
           ) : (
@@ -601,11 +601,11 @@ export function InfluencersClient({ initialData }: { initialData: InfluencerRowD
                       <div className="min-w-0">
                         <Link
                           href={`/admin/influencers/${inf.id}`}
-                          className="font-display text-base text-[#0E0C0B] hover:underline block truncate"
+                          className="font-display text-base text-[#111010] hover:underline block truncate"
                         >
                           {inf.profile.full_name}
                         </Link>
-                        <div className="text-xs font-mono text-[#6B5F55] truncate">
+                        <div className="text-xs font-mono text-[#68625B] truncate">
                           {inf.handle_instagram} · {inf.city}
                         </div>
                       </div>
@@ -615,21 +615,21 @@ export function InfluencersClient({ initialData }: { initialData: InfluencerRowD
                     </Badge>
                   </div>
 
-                  <div className="grid grid-cols-3 gap-2 pt-2 border-t border-[#EFE9DF] text-[11px] tabular-nums">
+                  <div className="grid grid-cols-3 gap-2 pt-2 border-t border-[#F0ECE5] text-[11px] tabular-nums">
                     <div>
-                      <div className="text-[#8E8276] uppercase text-[9px] tracking-wider">Reach</div>
-                      <div className="font-semibold text-[#0E0C0B]">
+                      <div className="text-[#857E76] uppercase text-[9px] tracking-wider">Reach</div>
+                      <div className="font-semibold text-[#111010]">
                         {formatCompactCount(inf.followers_instagram)} · {inf.avg_engagement_rate}%
                       </div>
                     </div>
                     <div>
-                      <div className="text-[#8E8276] uppercase text-[9px] tracking-wider">Post Rate</div>
-                      <div className="font-semibold text-[#0E0C0B]">
+                      <div className="text-[#857E76] uppercase text-[9px] tracking-wider">Post Rate</div>
+                      <div className="font-semibold text-[#111010]">
                         {formatINR(inf.rate_card?.post_inr || 0)}
                       </div>
                     </div>
                     <div className="text-right">
-                      <div className="text-[#8E8276] uppercase text-[9px] tracking-wider">Paid</div>
+                      <div className="text-[#857E76] uppercase text-[9px] tracking-wider">Paid</div>
                       <div className="font-semibold text-[#344B32]">
                         {formatINR(inf.earnings.paid)}
                       </div>
@@ -641,7 +641,7 @@ export function InfluencersClient({ initialData }: { initialData: InfluencerRowD
                       {inf.niche.slice(0, 2).map((n) => (
                         <span
                           key={n}
-                          className="text-[10px] px-1.5 py-0.5 bg-[#FAF7F2] border border-[#DFD7CA] text-[#4E433B]"
+                          className="text-[10px] px-1.5 py-0.5 bg-[#FAF8F5] border border-[#E6E1D9] text-[#4A4540]"
                         >
                           {n}
                         </span>
@@ -649,7 +649,7 @@ export function InfluencersClient({ initialData }: { initialData: InfluencerRowD
                     </div>
                     <Link
                       href={`/admin/influencers/${inf.id}`}
-                      className="inline-flex items-center gap-1 text-xs font-medium text-[#0E0C0B] border border-[#DFD7CA] bg-[#FAF7F2] px-2.5 py-1.5 rounded-[2px] shrink-0"
+                      className="inline-flex items-center gap-1 text-xs font-medium text-[#111010] border border-[#E6E1D9] bg-[#FAF8F5] px-2.5 py-1.5 rounded-[2px] shrink-0"
                     >
                       Open <ExternalLink className="h-3 w-3" />
                     </Link>
@@ -664,12 +664,12 @@ export function InfluencersClient({ initialData }: { initialData: InfluencerRowD
           <table className="w-full text-sm">
             <thead>
               {table.getHeaderGroups().map((hg) => (
-                <tr key={hg.id} className="border-b border-[#DFD7CA] bg-[#FAF7F2] text-left">
+                <tr key={hg.id} className="border-b border-[#E6E1D9] bg-[#FAF8F5] text-left">
                   {hg.headers.map((header) => (
                     <th
                       key={header.id}
                       onClick={header.column.getToggleSortingHandler()}
-                      className="px-4 py-3 font-mono text-[10px] uppercase tracking-[0.12em] text-[#6B5F55] select-none cursor-pointer whitespace-nowrap"
+                      className="px-4 py-3 font-mono text-[10px] uppercase tracking-[0.12em] text-[#68625B] select-none cursor-pointer whitespace-nowrap"
                     >
                       <span className="inline-flex items-center gap-1">
                         {flexRender(header.column.columnDef.header, header.getContext())}
@@ -682,16 +682,16 @@ export function InfluencersClient({ initialData }: { initialData: InfluencerRowD
                 </tr>
               ))}
             </thead>
-            <tbody className="divide-y divide-[#EFE9DF]">
+            <tbody className="divide-y divide-[#F0ECE5]">
               {table.getRowModel().rows.length === 0 ? (
                 <tr>
-                  <td colSpan={columns.length} className="px-4 py-12 text-center text-xs text-[#6B5F55]">
+                  <td colSpan={columns.length} className="px-4 py-12 text-center text-xs text-[#68625B]">
                     No influencers match your filters.
                   </td>
                 </tr>
               ) : (
                 table.getRowModel().rows.map((row) => (
-                  <tr key={row.id} className="hover:bg-[#FAF7F2]/70 transition-colors">
+                  <tr key={row.id} className="hover:bg-[#FAF8F5]/70 transition-colors">
                     {row.getVisibleCells().map((cell) => (
                       <td key={cell.id} className="px-4 py-3 align-middle">
                         {flexRender(cell.column.columnDef.cell, cell.getContext())}
@@ -705,7 +705,7 @@ export function InfluencersClient({ initialData }: { initialData: InfluencerRowD
         </div>
 
         {/* Pagination */}
-        <div className="px-4 py-3 border-t border-[#EFE9DF] flex items-center justify-between text-xs text-[#6B5F55]">
+        <div className="px-4 py-3 border-t border-[#F0ECE5] flex items-center justify-between text-xs text-[#68625B]">
           <span className="font-mono">
             Page {table.getState().pagination.pageIndex + 1} of {Math.max(1, table.getPageCount())} ·{" "}
             {filtered.length} creator(s)
@@ -859,7 +859,7 @@ export function InfluencersClient({ initialData }: { initialData: InfluencerRowD
               />
             </div>
             <div className="flex items-end">
-              <div className="w-full border border-[#DFD7CA] bg-[#FAF7F2] px-3 py-2 rounded-[2px] text-[11px] text-[#4E433B]">
+              <div className="w-full border border-[#E6E1D9] bg-[#FAF8F5] px-3 py-2 rounded-[2px] text-[11px] text-[#4A4540]">
                 Login uses this email + the Campaign PIN generated when you assign a campaign.
               </div>
             </div>
@@ -882,7 +882,7 @@ export function InfluencersClient({ initialData }: { initialData: InfluencerRowD
             />
           </div>
 
-          <div className="flex justify-end gap-2 pt-3 border-t border-[#EFE9DF]">
+          <div className="flex justify-end gap-2 pt-3 border-t border-[#F0ECE5]">
             <Button type="button" variant="outline" onClick={() => setManualOpen(false)}>
               Cancel
             </Button>
@@ -903,7 +903,7 @@ export function InfluencersClient({ initialData }: { initialData: InfluencerRowD
       >
         <div className="space-y-5">
           {importSummary ? (
-            <div className="border border-[#DFD7CA] bg-[#FAF7F2] p-5 rounded-[2px] space-y-3">
+            <div className="border border-[#E6E1D9] bg-[#FAF8F5] p-5 rounded-[2px] space-y-3">
               <div className="flex items-center gap-2 text-sm font-medium text-[#344B32]">
                 <CheckCircle2 className="h-4 w-4" />
                 <span>
@@ -919,12 +919,12 @@ export function InfluencersClient({ initialData }: { initialData: InfluencerRowD
             </div>
           ) : null}
 
-          <label className="block border border-dashed border-[#B6A998] bg-[#FAF7F2] hover:border-[#0E0C0B] p-8 text-center rounded-[2px] cursor-pointer transition-colors">
-            <Upload className="h-6 w-6 mx-auto text-[#8A5A3C]" strokeWidth={1.5} />
-            <p className="mt-2 text-sm font-medium text-[#0E0C0B]">
+          <label className="block border border-dashed border-[#B6A998] bg-[#FAF8F5] hover:border-[#111010] p-8 text-center rounded-[2px] cursor-pointer transition-colors">
+            <Upload className="h-6 w-6 mx-auto text-[#68625B]" strokeWidth={1.5} />
+            <p className="mt-2 text-sm font-medium text-[#111010]">
               Drop a .xlsx or .csv file here, or click to select
             </p>
-            <p className="mt-1 text-xs text-[#6B5F55]">
+            <p className="mt-1 text-xs text-[#68625B]">
               Expected columns: full_name, email, instagram_handle, city, followers, niche, rate_per_post...
             </p>
             <input
@@ -949,15 +949,15 @@ export function InfluencersClient({ initialData }: { initialData: InfluencerRowD
                     {previewRows.filter((r) => !r.valid).length} errors
                   </Badge>
                 </div>
-                <span className="text-[11px] text-[#6B5F55]">
+                <span className="text-[11px] text-[#68625B]">
                   No OTP emails sent — creators log in with Email + Campaign PIN once assigned.
                 </span>
               </div>
 
-              <div className="border border-[#DFD7CA] overflow-x-auto max-h-72">
+              <div className="border border-[#E6E1D9] overflow-x-auto max-h-72">
                 <table className="w-full text-xs">
                   <thead>
-                    <tr className="bg-[#FAF7F2] border-b border-[#DFD7CA] text-left font-mono text-[10px] uppercase">
+                    <tr className="bg-[#FAF8F5] border-b border-[#E6E1D9] text-left font-mono text-[10px] uppercase">
                       <th className="p-2">Row</th>
                       <th className="p-2">Name</th>
                       <th className="p-2">Email</th>
@@ -967,30 +967,30 @@ export function InfluencersClient({ initialData }: { initialData: InfluencerRowD
                       <th className="p-2">Skip</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-[#EFE9DF]">
+                  <tbody className="divide-y divide-[#F0ECE5]">
                     {previewRows.map((row, idx) => (
                       <tr
                         key={row.rowNumber}
-                        className={row.valid ? "bg-white" : "bg-[#F2EAE7]/60"}
+                        className={row.valid ? "bg-white" : "bg-[#F4ECEA]/60"}
                       >
                         <td className="p-2 font-mono">{row.rowNumber}</td>
                         <td className="p-2">
                           <input
-                            className="border border-[#DFD7CA] px-2 py-1 w-32 bg-white text-xs"
+                            className="border border-[#E6E1D9] px-2 py-1 w-32 bg-white text-xs"
                             value={String(row.raw.full_name || "")}
                             onChange={(e) => updatePreviewCell(idx, "full_name", e.target.value)}
                           />
                         </td>
                         <td className="p-2">
                           <input
-                            className="border border-[#DFD7CA] px-2 py-1 w-44 bg-white text-xs"
+                            className="border border-[#E6E1D9] px-2 py-1 w-44 bg-white text-xs"
                             value={String(row.raw.email || "")}
                             onChange={(e) => updatePreviewCell(idx, "email", e.target.value)}
                           />
                         </td>
                         <td className="p-2">
                           <input
-                            className="border border-[#DFD7CA] px-2 py-1 w-28 bg-white text-xs"
+                            className="border border-[#E6E1D9] px-2 py-1 w-28 bg-white text-xs"
                             value={String(row.raw.instagram_handle || "")}
                             onChange={(e) =>
                               updatePreviewCell(idx, "instagram_handle", e.target.value)
@@ -999,7 +999,7 @@ export function InfluencersClient({ initialData }: { initialData: InfluencerRowD
                         </td>
                         <td className="p-2">
                           <input
-                            className="border border-[#DFD7CA] px-2 py-1 w-24 bg-white text-xs"
+                            className="border border-[#E6E1D9] px-2 py-1 w-24 bg-white text-xs"
                             value={String(row.raw.city || "")}
                             onChange={(e) => updatePreviewCell(idx, "city", e.target.value)}
                           />
@@ -1010,7 +1010,7 @@ export function InfluencersClient({ initialData }: { initialData: InfluencerRowD
                               <CheckCircle2 className="h-3.5 w-3.5" /> Valid
                             </span>
                           ) : (
-                            <span className="text-[#6B3A31] inline-flex items-start gap-1">
+                            <span className="text-[#703932] inline-flex items-start gap-1">
                               <AlertCircle className="h-3.5 w-3.5 shrink-0 mt-0.5" />
                               <span>{row.errors.join("; ")}</span>
                             </span>

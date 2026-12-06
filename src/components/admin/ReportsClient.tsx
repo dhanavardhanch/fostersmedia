@@ -176,12 +176,12 @@ export function ReportsClient({
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-3 border-b border-[#DFD7CA]">
+      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-3 border-b border-[#E6E1D9]">
         <div>
-          <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#8A5A3C]">
+          <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#68625B]">
             Analytics &amp; Reconciliation
           </p>
-          <h1 className="mt-1 font-display text-3xl tracking-[-0.03em] text-[#0E0C0B]">
+          <h1 className="mt-1 font-display text-3xl tracking-[-0.03em] text-[#111010]">
             Reports
           </h1>
         </div>
@@ -196,7 +196,7 @@ export function ReportsClient({
       </div>
 
       {/* Report Selector + Date Filters */}
-      <div className="bg-[#FFFFFF] border border-[#DFD7CA] p-3.5 sm:p-4 rounded-[2px] flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+      <div className="bg-[#FFFFFF] border border-[#E6E1D9] p-3.5 sm:p-4 rounded-[2px] flex flex-col lg:flex-row lg:items-end justify-between gap-4">
         <div className="grid grid-cols-2 sm:flex sm:flex-wrap gap-2">
           {(
             [
@@ -212,8 +212,8 @@ export function ReportsClient({
               onClick={() => setReport(item.key)}
               className={
                 report === item.key
-                  ? "min-h-[38px] px-3 py-1.5 text-xs font-medium bg-[#0E0C0B] text-[#F7F3EC] rounded-[2px] cursor-pointer text-center touch-manipulation"
-                  : "min-h-[38px] px-3 py-1.5 text-xs bg-[#FAF7F2] border border-[#DFD7CA] text-[#4E433B] hover:border-[#0E0C0B] rounded-[2px] cursor-pointer text-center touch-manipulation"
+                  ? "min-h-[38px] px-3 py-1.5 text-xs font-medium bg-[#111010] text-[#FAF8F5] rounded-[2px] cursor-pointer text-center touch-manipulation"
+                  : "min-h-[38px] px-3 py-1.5 text-xs bg-[#FAF8F5] border border-[#E6E1D9] text-[#4A4540] hover:border-[#111010] rounded-[2px] cursor-pointer text-center touch-manipulation"
               }
             >
               {item.label}
@@ -253,7 +253,7 @@ export function ReportsClient({
         <CardContent className="p-0 overflow-x-auto">
           <table className="w-full text-xs">
             <thead>
-              <tr className="bg-[#FAF7F2] border-b border-[#DFD7CA] text-left font-mono text-[10px] uppercase text-[#6B5F55]">
+              <tr className="bg-[#FAF8F5] border-b border-[#E6E1D9] text-left font-mono text-[10px] uppercase text-[#68625B]">
                 {activeTable.headers.map((h) => (
                   <th key={h} className="p-3.5 whitespace-nowrap">
                     {h}
@@ -261,11 +261,11 @@ export function ReportsClient({
                 ))}
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#EFE9DF]">
+            <tbody className="divide-y divide-[#F0ECE5]">
               {activeTable.rows.map((row, idx) => (
-                <tr key={idx} className="hover:bg-[#FAF7F2]/60">
+                <tr key={idx} className="hover:bg-[#FAF8F5]/60">
                   {row.map((cell, ci) => (
-                    <td key={ci} className="p-3.5 tabular-nums text-[#0E0C0B] whitespace-nowrap">
+                    <td key={ci} className="p-3.5 tabular-nums text-[#111010] whitespace-nowrap">
                       {cell}
                     </td>
                   ))}

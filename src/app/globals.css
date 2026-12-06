@@ -1,39 +1,39 @@
 @import "tailwindcss";
 
 :root {
-  --ink: #0E0C0B;
-  --ink-soft: #26211D;
-  --cocoa: #3B2418;
-  --cocoa-light: #4F3324;
-  --caramel: #8A5A3C;
-  --caramel-hover: #73492F;
-  --cream: #F7F3EC;
-  --cream-subtle: #EFE9DF;
-  --cream-border: #DDD4C6;
-  --dark-border: #2A221C;
-  --cocoa-border: #533829;
+  --ink: #111010;
+  --ink-soft: #1B1918;
+  --cocoa: #1F1C19;
+  --cocoa-light: #2E2925;
+  --caramel: #9A7B5C;
+  --caramel-hover: #82664B;
+  --cream: #FAF8F5;
+  --cream-subtle: #F2EFEA;
+  --cream-border: #E6E1D9;
+  --dark-border: #292623;
+  --cocoa-border: #38332E;
   --white: #FFFFFF;
-  --muted: #65594F;
-  --muted-dark: #A99D91;
+  --muted: #68625B;
+  --muted-dark: #A9A29A;
 
-  /* Muted desaturated admin status tokens (never saturated orange/red/blue/purple) */
-  --status-ok-bg: #EBF0EA;
-  --status-ok-fg: #344B32;
-  --status-ok-border: #CBD6C9;
+  /* Muted desaturated admin status tokens */
+  --status-ok-bg: #EBF1EC;
+  --status-ok-fg: #2D4A34;
+  --status-ok-border: #C9D8CC;
 
-  --status-warn-bg: #F4EFE4;
-  --status-warn-fg: #6E5329;
-  --status-warn-border: #DDD2BC;
+  --status-warn-bg: #F5F0E6;
+  --status-warn-fg: #6E552C;
+  --status-warn-border: #E1D5BE;
 
-  --status-danger-bg: #F2EAE7;
-  --status-danger-fg: #6B3A31;
-  --status-danger-border: #DAC6C0;
+  --status-danger-bg: #F4ECEA;
+  --status-danger-fg: #703932;
+  --status-danger-border: #DFC9C4;
 
-  --status-neutral-bg: #ECE7DF;
-  --status-neutral-fg: #4B413A;
-  --status-neutral-border: #D7CFC3;
+  --status-neutral-bg: #EFECE7;
+  --status-neutral-fg: #4B4641;
+  --status-neutral-border: #DDD8D0;
 
-  --radius: 3px;
+  --radius: 4px;
 }
 
 @theme inline {
@@ -52,14 +52,14 @@
   --color-muted-dark: var(--muted-dark);
 
   /*
-   * 2-font bespoke studio system:
-   * - Schibsted Grotesk: razor-sharp Swiss neo-grotesk for UI, dashboards, tight architectural headlines & tabular figures
-   * - Instrument Serif: high-contrast editorial italic & display accent for public agency storytelling
+   * Refined modern 2-font studio pairing:
+   * - Outfit: sculptural, balanced geometric display (light/regular/medium for effortless luxury)
+   * - Manrope: silky contemporary humanist-geometric body & dashboard UI (clean commas & ₹ numerals)
    */
-  --font-display: var(--font-schibsted), "Helvetica Neue", Arial, sans-serif;
-  --font-sans: var(--font-schibsted), "Helvetica Neue", Arial, sans-serif;
-  --font-mono: var(--font-schibsted), "Helvetica Neue", Arial, sans-serif;
-  --font-editorial: var(--font-instrument-serif), Georgia, serif;
+  --font-display: var(--font-outfit), system-ui, -apple-system, sans-serif;
+  --font-sans: var(--font-manrope), system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-manrope), system-ui, -apple-system, sans-serif;
+  --font-editorial: var(--font-outfit), system-ui, -apple-system, sans-serif;
 }
 
 @layer base {
@@ -80,45 +80,40 @@ body {
   background-color: var(--cream);
   color: var(--ink);
   font-family: var(--font-sans);
-  font-feature-settings: "ss01" 1, "cv01" 1;
   overflow-x: clip;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   -webkit-tap-highlight-color: transparent;
 }
 
-/* Crisp Swiss architectural display weight — never chunky or bubbly */
 .font-display {
   font-family: var(--font-display);
-  font-weight: 500;
-  letter-spacing: -0.03em;
+  font-weight: 400;
+  letter-spacing: -0.025em;
   text-wrap: balance;
 }
 
-/* Tall luxury magazine serif used intentionally for italic emphasis, folio numbers & pull-quotes */
 .font-editorial {
-  font-family: var(--font-editorial);
-  font-weight: 400;
-  letter-spacing: -0.015em;
+  font-family: var(--font-display);
+  font-weight: 300;
+  letter-spacing: -0.03em;
 }
 
-/* Clean tabular metadata — avoids cliché developer typewriter look on eyebrows & INR values */
 .font-mono {
-  font-family: var(--font-mono);
-  font-variant-numeric: tabular-nums;
+  font-family: var(--font-sans);
   font-weight: 500;
+  letter-spacing: 0.01em;
 }
 
 code,
 pre,
 kbd {
   font-variant-numeric: tabular-nums;
-  letter-spacing: 0.02em;
 }
 
 ::selection {
-  background-color: var(--cocoa);
-  color: var(--cream);
+  background-color: #111010;
+  color: #FAF8F5;
 }
 
 .tabular-nums {
@@ -127,20 +122,6 @@ kbd {
 
 .editorial-rule {
   border-top: 1px solid var(--cream-border);
-}
-
-/* Subtle archival print paper grain — pure inline SVG, zero image request, zero layout cost */
-.paper-grain {
-  position: relative;
-}
-.paper-grain::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  opacity: 0.032;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  background-size: 180px 180px;
 }
 
 /* Smooth horizontal swipe strips (mobile tabs & tables) */
@@ -168,7 +149,7 @@ kbd {
 .animate-marquee {
   display: flex;
   width: max-content;
-  animation: marquee 36s linear infinite;
+  animation: marquee 38s linear infinite;
 }
 
 .animate-marquee:hover {
@@ -190,14 +171,41 @@ kbd {
   animation: subtleEnter 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
+@keyframes reelProgress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.animate-reel-progress {
+  transform-origin: left;
+  animation: reelProgress 5.5s linear forwards;
+}
+
+@keyframes kenBurns {
+  from {
+    transform: scale(1.0);
+  }
+  to {
+    transform: scale(1.075);
+  }
+}
+
+.animate-ken-burns {
+  animation: kenBurns 6.2s ease-out forwards;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
-  .animate-marquee {
-    animation: none;
-  }
-  .animate-enter {
+  .animate-marquee,
+  .animate-enter,
+  .animate-reel-progress,
+  .animate-ken-burns {
     animation: none;
   }
 }

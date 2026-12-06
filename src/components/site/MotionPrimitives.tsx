@@ -2,6 +2,7 @@
 
 import * as React from "react";
 import Link from "next/link";
+import Image from "next/image";
 import {
   motion,
   useInView,
@@ -11,17 +12,22 @@ import {
   useTransform,
 } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
-import type { CaseStudy } from "@/content/site";
+import {
+  getCaseStudyPhoto,
+  getEditorialCaseStudy,
+  type CaseStudy,
+} from "@/content/site";
 import { cn } from "@/lib/utils";
 
-/** Shared editorial easing — fast decisive entry, silky slow settle, zero bounce. */
+export { getCaseStudyPhoto };
+
+/** Smooth luxury easing — confident start, silky settle, zero bounce. */
 export const EDITORIAL_EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
-const VIEWPORT_ONCE = { once: true, amount: 0.12 as const };
+const VIEWPORT_ONCE = { once: true, amount: "some" as const };
 
 /**
- * Razor-thin 2px scroll reading progress line pinned under the sticky header.
- * Runs purely on GPU transform (scaleX) via Framer Motion scroll bindings.
+ * Subtle 2px top reading progress bar.
  */
 export function ScrollProgressBar() {
   const { scrollYProgress } = useScroll();
@@ -35,25 +41,21 @@ export function ScrollProgressBar() {
     <motion.div
       aria-hidden="true"
       style={{ scaleX }}
-      className="fixed top-[68px] sm:top-[76px] left-0 right-0 h-[2px] bg-[#8A5A3C] origin-left z-40 pointer-events-none"
+      className="fixed top-0 left-0 right-0 h-[2px] bg-[#9A7B5C] origin-left z-50 pointer-events-none"
     />
   );
 }
 
 /**
- * Masked word-by-word editorial text reveal.
- * Optionally italicizes the trailing N words in Instrument Serif (`italicTailWords`)
- * for bespoke mixed-type studio headlines while keeping real selectable inline spaces.
+ * Clean masked word reveal observed on the unclipped outer heading so headings never get stuck hidden.
  */
 export function TextReveal({
   text,
   as = "h2",
   className,
   delay = 0,
-  stagger = 0.028,
+  stagger = 0.025,
   immediate = false,
-  italicTailWords = 0,
-  italicClassName = "font-editorial italic font-normal tracking-[-0.005em] text-[1.09em]",
 }: {
   text: string;
   as?: "h1" | "h2" | "h3" | "p" | "blockquote";
@@ -65,32 +67,22 @@ export function TextReveal({
   italicClassName?: string;
 }) {
   const ref = React.useRef<HTMLElement | null>(null);
-  const inView = useInView(ref, { once: true, amount: "some" });
+  const inView = useInView(ref, VIEWPORT_ONCE);
   const prefersReduced = useReducedMotion();
   const words = React.useMemo(() => text.split(/\s+/).filter(Boolean), [text]);
-  const italicStart =
-    italicTailWords > 0 ? Math.max(0, words.length - italicTailWords) : words.length;
   const shouldShow = immediate || inView;
 
   const content = prefersReduced
-    ? words.map((word, idx) => (
-        <React.Fragment key={`${word}-${idx}`}>
-          <span className={idx >= italicStart ? italicClassName : undefined}>{word}</span>
-          {idx < words.length - 1 ? " " : ""}
-        </React.Fragment>
-      ))
+    ? text
     : words.map((word, idx) => (
         <React.Fragment key={`${word}-${idx}`}>
-          <span className="inline-block overflow-hidden align-bottom pb-[0.12em] -mb-[0.12em] pr-[0.05em] -mr-[0.05em]">
+          <span className="inline-block overflow-hidden align-bottom pb-[0.09em] -mb-[0.09em]">
             <motion.span
-              className={cn(
-                "inline-block will-change-transform",
-                idx >= italicStart ? italicClassName : undefined
-              )}
-              initial={{ y: "85%", opacity: 0.001 }}
-              animate={shouldShow ? { y: "0%", opacity: 1 } : { y: "85%", opacity: 0.001 }}
+              className="inline-block will-change-transform"
+              initial={{ y: "75%", opacity: 0.001 }}
+              animate={shouldShow ? { y: "0%", opacity: 1 } : { y: "75%", opacity: 0.001 }}
               transition={{
-                duration: 0.54,
+                duration: 0.55,
                 delay: shouldShow ? delay + idx * stagger : 0,
                 ease: EDITORIAL_EASE,
               }}
@@ -106,12 +98,12 @@ export function TextReveal({
 }
 
 /**
- * Smooth directional element reveal (supports immediate mount or scroll-triggered).
+ * Smooth directional reveal.
  */
 export function Reveal({
   children,
   delay = 0,
-  duration = 0.56,
+  duration = 0.58,
   direction = "up",
   distance = 18,
   immediate = false,
@@ -152,12 +144,9 @@ export function Reveal({
   );
 }
 
-/**
- * Minimal 1px editorial divider that sweeps smoothly from left to right on scroll.
- */
 export function DrawRule({
   className,
-  colorClass = "bg-[#DDD4C6]",
+  colorClass = "bg-[#E6E1D9]",
   delay = 0,
 }: {
   className?: string;
@@ -171,20 +160,17 @@ export function DrawRule({
         initial={prefersReduced ? { scaleX: 1 } : { scaleX: 0 }}
         whileInView={{ scaleX: 1 }}
         viewport={VIEWPORT_ONCE}
-        transition={{ duration: 0.75, delay, ease: EDITORIAL_EASE }}
+        transition={{ duration: 0.72, delay, ease: EDITORIAL_EASE }}
         className={cn("h-full w-full origin-left", colorClass)}
       />
     </div>
   );
 }
 
-/**
- * Staggered container & child pair for rows, grids, cards, and deliverable lists.
- */
 export function StaggerGroup({
   children,
   className,
-  stagger = 0.06,
+  stagger = 0.065,
   delay = 0,
 }: {
   children: React.ReactNode;
@@ -240,85 +226,6 @@ export function StaggerItem({
   );
 }
 
-/**
- * Smooth editorial numeric count-up for stats & case study metrics.
- * Renders exact final value during SSR and when reduced motion is preferred.
- */
-export function AnimatedCounter({
-  value,
-  className,
-  durationMs = 900,
-}: {
-  value: string;
-  className?: string;
-  durationMs?: number;
-}) {
-  const ref = React.useRef<HTMLSpanElement | null>(null);
-  const inView = useInView(ref, { once: true, amount: 0.25 });
-  const prefersReduced = useReducedMotion();
-  const [display, setDisplay] = React.useState(value);
-
-  const parsed = React.useMemo(() => {
-    const match = value.match(/^([^\d-]*)(-?\d[\d,]*(?:\.\d+)?)(.*)$/);
-    if (!match) return null;
-    const rawNum = match[2].replace(/,/g, "");
-    const target = Number(rawNum);
-    if (!Number.isFinite(target)) return null;
-    const decimals = rawNum.includes(".") ? rawNum.split(".")[1].length : 0;
-    const hasComma = match[2].includes(",");
-    return {
-      prefix: match[1] || "",
-      target,
-      decimals,
-      hasComma,
-      suffix: match[3] || "",
-    };
-  }, [value]);
-
-  React.useEffect(() => {
-    if (!inView || !parsed || prefersReduced) {
-      setDisplay(value);
-      return;
-    }
-
-    let rafId = 0;
-    const start = performance.now();
-
-    const step = (now: number) => {
-      const progress = Math.min(1, (now - start) / durationMs);
-      const eased = 1 - Math.pow(1 - progress, 3);
-      const current = parsed.target * eased;
-      const formatted = parsed.hasComma
-        ? current.toLocaleString("en-IN", {
-            minimumFractionDigits: parsed.decimals,
-            maximumFractionDigits: parsed.decimals,
-          })
-        : current.toFixed(parsed.decimals);
-
-      setDisplay(
-        `${parsed.prefix}${progress >= 1 ? value.match(/-?\d[\d,]*(?:\.\d+)?/)?.[0] || formatted : formatted}${parsed.suffix}`
-      );
-      if (progress < 1) {
-        rafId = requestAnimationFrame(step);
-      } else {
-        setDisplay(value);
-      }
-    };
-
-    rafId = requestAnimationFrame(step);
-    return () => cancelAnimationFrame(rafId);
-  }, [inView, parsed, prefersReduced, value, durationMs]);
-
-  return (
-    <span ref={ref} className={cn("tabular-nums", className)}>
-      {display}
-    </span>
-  );
-}
-
-/**
- * Archival hero artwork wrapper with gentle entrance & subtle scroll parallax.
- */
 export function HeroPlate({
   children,
   className,
@@ -337,9 +244,9 @@ export function HeroPlate({
   return (
     <motion.div
       ref={ref}
-      initial={prefersReduced ? { opacity: 1 } : { opacity: 0, y: 18, scale: 0.975 }}
-      animate={{ opacity: 1, y: 0, scale: 1 }}
-      transition={{ duration: 0.72, delay: 0.12, ease: EDITORIAL_EASE }}
+      initial={prefersReduced ? { opacity: 1 } : { opacity: 0, y: 16 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.68, ease: EDITORIAL_EASE }}
       style={prefersReduced ? undefined : { y }}
       className={className}
     >
@@ -349,62 +256,41 @@ export function HeroPlate({
 }
 
 /**
- * Editorial case study dossier card — supports surface variations (`cocoa`, `ink`, `cream`)
- * and `wide` horizontal magazine spread layout for real visual variety.
+ * Full-bleed photography-first editorial showcase card — zero fake metric clutter.
  */
 export function CaseStudyCard({
   study,
   index,
-  featured = false,
-  tone = "cocoa",
-  layout = "default",
+  aspect = "landscape",
 }: {
   study: CaseStudy;
   index: number;
   featured?: boolean;
   tone?: "cocoa" | "ink" | "cream";
   layout?: "default" | "wide";
+  aspect?: "wide" | "landscape" | "portrait";
 }) {
   const prefersReduced = useReducedMotion();
+  const displayStudy = getEditorialCaseStudy(study);
+  const photo = getCaseStudyPhoto(displayStudy.slug, index);
   const [cursor, setCursor] = React.useState<{ x: number; y: number; visible: boolean }>({
     x: 0,
     y: 0,
     visible: false,
   });
 
-  const toneStyles = {
-    cocoa: {
-      card: "bg-[#3B2418] text-[#F7F3EC] border-[#533829] hover:bg-[#311D13] hover:border-[#8A5A3C]",
-      meta: "text-[#D4C3B2]",
-      muted: "text-[#B8A491]",
-      rule: "border-[#533829]",
-      chip: "border-[#5E4130] text-[#E6DACD] bg-[#2D1B12]/60",
-      pill: "bg-[#F7F3EC] text-[#0E0C0B]",
-    },
-    ink: {
-      card: "bg-[#0E0C0B] text-[#F7F3EC] border-[#2A221C] hover:bg-[#161210] hover:border-[#8A5A3C]",
-      meta: "text-[#C8B8A6]",
-      muted: "text-[#9C9084]",
-      rule: "border-[#2A221C]",
-      chip: "border-[#322923] text-[#D8CEC3] bg-[#181412]",
-      pill: "bg-[#F7F3EC] text-[#0E0C0B]",
-    },
-    cream: {
-      card: "bg-[#F7F3EC] text-[#0E0C0B] border-[#DDD4C6] hover:bg-[#EFE9DF] hover:border-[#0E0C0B]",
-      meta: "text-[#65594F]",
-      muted: "text-[#65594F]",
-      rule: "border-[#DDD4C6]",
-      chip: "border-[#D2C7B7] text-[#3B2418] bg-[#FFFFFF]/75",
-      pill: "bg-[#0E0C0B] text-[#F7F3EC]",
-    },
-  }[tone];
+  const ratioClass = {
+    wide: "aspect-[4/3] sm:aspect-[16/9] lg:aspect-[21/9]",
+    landscape: "aspect-[4/3] sm:aspect-[16/11]",
+    portrait: "aspect-[4/5] sm:aspect-[4/4.6]",
+  }[aspect];
 
   return (
     <motion.div
-      initial={prefersReduced ? { opacity: 1 } : { opacity: 0, y: 22 }}
+      initial={prefersReduced ? { opacity: 1 } : { opacity: 0, y: 20 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={VIEWPORT_ONCE}
-      transition={{ duration: 0.58, delay: (index % 2) * 0.08, ease: EDITORIAL_EASE }}
+      transition={{ duration: 0.6, delay: (index % 2) * 0.08, ease: EDITORIAL_EASE }}
       className="h-full"
     >
       <Link
@@ -418,158 +304,62 @@ export function CaseStudyCard({
           });
         }}
         onMouseLeave={() => setCursor((c) => ({ ...c, visible: false }))}
-        className={cn(
-          "group relative block h-full overflow-hidden border rounded-[3px] transition-[background-color,border-color,transform] duration-300 ease-out hover:-translate-y-0.5",
-          layout === "wide"
-            ? "p-6 sm:p-10 lg:p-12"
-            : cn(
-                "p-5 sm:p-8 lg:p-9",
-                featured ? "min-h-[260px] sm:min-h-[360px]" : "min-h-[250px] sm:min-h-[340px]"
-              ),
-          toneStyles.card
-        )}
+        className="group block h-full"
       >
-        {/* Sweeping top accent hairline */}
-        <span
-          aria-hidden="true"
-          className="absolute top-0 left-0 right-0 h-[2px] bg-[#8A5A3C] scale-x-0 group-hover:scale-x-100 origin-left transition-transform duration-500 ease-out"
-        />
-
-        {/* Floating desktop cursor pill */}
-        <span
-          aria-hidden="true"
-          style={{
-            transform: `translate(${cursor.x - 52}px, ${cursor.y - 18}px)`,
-            opacity: cursor.visible ? 1 : 0,
-          }}
+        <div
           className={cn(
-            "pointer-events-none hidden lg:inline-flex items-center gap-1 absolute top-0 left-0 z-20 px-3.5 py-1.5 text-[11px] font-medium uppercase tracking-[0.12em] rounded-full transition-opacity duration-150",
-            toneStyles.pill
+            "relative w-full overflow-hidden rounded-[8px] bg-[#1A1817]",
+            ratioClass
           )}
         >
-          Open Case <ArrowUpRight className="h-3 w-3" />
-        </span>
+          <Image
+            src={photo}
+            alt={`${displayStudy.brand} — ${displayStudy.title}`}
+            fill
+            sizes={aspect === "wide" ? "100vw" : "(max-width: 1024px) 100vw, 50vw"}
+            className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.045]"
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#111010]/78 via-[#111010]/12 to-transparent transition-opacity duration-300 group-hover:from-[#111010]/85" />
 
-        {layout === "wide" ? (
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-end">
-            <div className="lg:col-span-7 space-y-5">
-              <div className="flex flex-wrap items-center gap-3 text-[11px] uppercase tracking-[0.16em]">
-                <span className="font-editorial italic text-lg normal-case tracking-normal text-[#8A5A3C]">
-                  0{index + 1}
-                </span>
-                <span className={toneStyles.meta}>{study.brand}</span>
-                <span className={toneStyles.muted}>/</span>
-                <span className={toneStyles.muted}>{study.category}</span>
-                <span className={toneStyles.muted}>· {study.city}</span>
-              </div>
+          {/* Floating desktop cursor badge */}
+          <span
+            aria-hidden="true"
+            style={{
+              transform: `translate(${cursor.x - 52}px, ${cursor.y - 18}px)`,
+              opacity: cursor.visible ? 1 : 0,
+            }}
+            className="pointer-events-none hidden lg:inline-flex items-center gap-1 absolute top-0 left-0 z-20 px-4 py-1.5 text-[11px] font-medium tracking-[0.06em] rounded-full bg-white text-[#111010] shadow-md transition-opacity duration-150"
+          >
+            View story <ArrowUpRight className="h-3.5 w-3.5" />
+          </span>
 
-              <h3 className="font-display text-2xl sm:text-4xl lg:text-[42px] font-medium leading-[1.08] tracking-[-0.03em] group-hover:underline decoration-[#8A5A3C] decoration-1 underline-offset-8">
-                {study.title}
-              </h3>
-
-              <p className={cn("text-sm sm:text-[15px] leading-relaxed max-w-xl", toneStyles.meta)}>
-                {study.summary}
-              </p>
-
-              <div className="flex flex-wrap gap-2 pt-1">
-                {study.deliverables.slice(0, 3).map((d) => (
-                  <span
-                    key={d}
-                    className={cn("text-[11px] border px-2.5 py-1 rounded-[2px]", toneStyles.chip)}
-                  >
-                    {d}
-                  </span>
-                ))}
-              </div>
-            </div>
-
-            <div
-              className={cn(
-                "lg:col-span-5 pt-6 lg:pt-0 lg:pl-10 border-t lg:border-t-0 lg:border-l flex flex-col justify-between gap-6",
-                toneStyles.rule
-              )}
-            >
-              <div>
-                <div className={cn("text-[10px] uppercase tracking-[0.18em]", toneStyles.muted)}>
-                  Verified Headline Outcome · {study.year}
-                </div>
-                <AnimatedCounter
-                  value={study.headlineMetric}
-                  className="block mt-2 font-editorial text-6xl sm:text-7xl lg:text-[84px] leading-[0.92] tracking-[-0.02em]"
-                />
-                <p className={cn("mt-2 text-xs sm:text-sm", toneStyles.meta)}>
-                  {study.headlineLabel}
-                </p>
-              </div>
-
-              <div
-                className={cn(
-                  "pt-4 border-t flex items-center justify-between text-xs uppercase tracking-[0.14em] font-medium",
-                  toneStyles.rule
-                )}
-              >
-                <span>Read full dossier</span>
-                <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1" />
-              </div>
-            </div>
+          {/* Top-left refined glass category pill */}
+          <div className="absolute top-4 left-4 right-4 flex items-center justify-between gap-2">
+            <span className="px-3 py-1 rounded-full bg-black/38 backdrop-blur-md border border-white/15 text-[10.5px] tracking-[0.08em] text-white/95">
+              {displayStudy.category}
+            </span>
+            <span className="h-9 w-9 rounded-full bg-white/15 backdrop-blur-md border border-white/20 text-white inline-flex items-center justify-center transition-all duration-300 group-hover:bg-white group-hover:text-[#111010] lg:opacity-0 lg:group-hover:opacity-100">
+              <ArrowUpRight className="h-4 w-4" />
+            </span>
           </div>
-        ) : (
-          <div className="flex flex-col justify-between h-full gap-8 sm:gap-10">
-            <div className="flex items-start justify-between gap-4">
-              <div className="space-y-1">
-                <div className="flex items-center gap-2.5 text-[11px] uppercase tracking-[0.15em]">
-                  <span className="font-editorial italic text-lg normal-case tracking-normal text-[#8A5A3C]">
-                    0{index + 1}
-                  </span>
-                  <span className={toneStyles.meta}>{study.category}</span>
-                </div>
-                <p className={cn("text-xs", toneStyles.muted)}>{study.city}</p>
-              </div>
-              <span
-                className={cn(
-                  "text-[11px] tabular-nums border px-2 py-0.5 rounded-[2px]",
-                  toneStyles.rule,
-                  toneStyles.meta
-                )}
-              >
-                {study.year}
-              </span>
-            </div>
 
-            <div className="space-y-4">
-              <div className="flex flex-wrap items-baseline gap-x-3.5 gap-y-1">
-                <AnimatedCounter
-                  value={study.headlineMetric}
-                  className="font-editorial text-5xl sm:text-6xl leading-[0.95] tracking-[-0.02em]"
-                />
-                <span className={cn("text-xs max-w-[190px] leading-snug", toneStyles.meta)}>
-                  {study.headlineLabel}
-                </span>
-              </div>
-              <h3 className="font-display text-xl sm:text-[26px] font-medium leading-[1.16] tracking-[-0.025em] group-hover:underline decoration-[#8A5A3C] decoration-1 underline-offset-4">
-                {study.brand} — {study.title}
-              </h3>
-              <p className={cn("text-sm leading-relaxed", toneStyles.meta)}>{study.summary}</p>
-            </div>
-
-            <div
-              className={cn(
-                "pt-4 border-t flex items-center justify-between text-xs uppercase tracking-[0.12em] font-medium",
-                toneStyles.rule
-              )}
-            >
-              <span>Read case study</span>
-              <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1" />
-            </div>
+          {/* Bottom title overlay */}
+          <div className="absolute inset-x-0 bottom-0 p-5 sm:p-8 text-white">
+            <p className="text-[11px] uppercase tracking-[0.18em] text-white/75">
+              {displayStudy.brand} · {displayStudy.city}
+            </p>
+            <h3 className="mt-1.5 font-display font-light text-2xl sm:text-3xl lg:text-[34px] leading-[1.12] tracking-[-0.02em] max-w-2xl">
+              {displayStudy.title}
+            </h3>
           </div>
-        )}
+        </div>
       </Link>
     </motion.div>
   );
 }
 
 /**
- * Seamless slow editorial marquee with feathered edge fades.
+ * Subtle category / focus marquee strip.
  */
 export function EditorialMarquee({
   items,
@@ -582,59 +372,47 @@ export function EditorialMarquee({
   const isDark = theme === "dark";
 
   return (
-    <Reveal
-      direction="none"
-      duration={0.5}
+    <div
       className={cn(
-        "relative overflow-hidden border-y py-5 sm:py-6",
+        "relative overflow-hidden border-y py-5",
         isDark
-          ? "bg-[#0E0C0B] border-[#2A221C] text-[#E6DDD2]"
-          : "bg-[#F7F3EC] border-[#DDD4C6] text-[#3B2418]"
+          ? "bg-[#111010] border-[#272422] text-white/75"
+          : "bg-[#FAF8F5] border-[#E6E1D9] text-[#4E4944]"
       )}
     >
       <div
         aria-hidden="true"
         className={cn(
-          "pointer-events-none absolute inset-y-0 left-0 w-10 sm:w-24 z-10 bg-gradient-to-r to-transparent",
-          isDark ? "from-[#0E0C0B]" : "from-[#F7F3EC]"
+          "pointer-events-none absolute inset-y-0 left-0 w-12 sm:w-28 z-10 bg-gradient-to-r to-transparent",
+          isDark ? "from-[#111010]" : "from-[#FAF8F5]"
         )}
       />
       <div
         aria-hidden="true"
         className={cn(
-          "pointer-events-none absolute inset-y-0 right-0 w-10 sm:w-24 z-10 bg-gradient-to-l to-transparent",
-          isDark ? "from-[#0E0C0B]" : "from-[#F7F3EC]"
+          "pointer-events-none absolute inset-y-0 right-0 w-12 sm:w-28 z-10 bg-gradient-to-l to-transparent",
+          isDark ? "from-[#111010]" : "from-[#FAF8F5]"
         )}
       />
       <div className="animate-marquee flex items-center">
-        {repeated.map((logo, idx) => (
-          <div
-            key={`${logo}-${idx}`}
-            className="flex items-center shrink-0 px-7 sm:px-11"
-          >
-            <span
-              className={cn(
-                "font-editorial text-2xl sm:text-[28px] tracking-[0.02em] transition-colors duration-200 whitespace-nowrap",
-                isDark
-                  ? "text-[#D9CFC3]/85 hover:text-[#FFFFFF]"
-                  : "text-[#3B2418]/85 hover:text-[#0E0C0B]"
-              )}
-            >
-              {logo}
+        {repeated.map((label, idx) => (
+          <div key={`${label}-${idx}`} className="flex items-center shrink-0 px-7 sm:px-11">
+            <span className="font-display font-light text-lg sm:text-2xl tracking-[-0.01em] whitespace-nowrap">
+              {label}
             </span>
             <span
-              className="ml-7 sm:ml-11 h-1.5 w-1.5 rotate-45 bg-[#8A5A3C] inline-block"
+              className="ml-7 sm:ml-11 h-1 w-1 rounded-full bg-[#9A7B5C] inline-block"
               aria-hidden="true"
             />
           </div>
         ))}
       </div>
-    </Reveal>
+    </div>
   );
 }
 
 /**
- * Fast, lightweight route entrance transition for public pages (no blocking exit).
+ * Instant-paint lightweight route transition (never blanks first frame on mobile).
  */
 export function PageTransition({ children }: { children: React.ReactNode }) {
   const prefersReduced = useReducedMotion();
@@ -642,9 +420,9 @@ export function PageTransition({ children }: { children: React.ReactNode }) {
 
   return (
     <motion.div
-      initial={{ y: 8 }}
+      initial={{ y: 6 }}
       animate={{ y: 0 }}
-      transition={{ duration: 0.28, ease: EDITORIAL_EASE }}
+      transition={{ duration: 0.25, ease: EDITORIAL_EASE }}
     >
       {children}
     </motion.div>

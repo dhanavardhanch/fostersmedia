@@ -10,7 +10,7 @@ export const Input = React.forwardRef<
       type={type}
       ref={ref}
       className={cn(
-        "flex h-11 sm:h-10 w-full rounded-[2px] border border-[#DFD7CA] bg-[#FFFFFF] px-3 py-2 text-[16px] sm:text-sm text-[#0E0C0B] placeholder:text-[#8E8276] transition-colors focus-visible:outline-none focus-visible:border-[#0E0C0B] focus-visible:ring-1 focus-visible:ring-[#8A5A3C]/40 disabled:cursor-not-allowed disabled:opacity-50",
+        "flex h-11 sm:h-10 w-full rounded-[6px] border border-[#E6E1D9] bg-[#FFFFFF] px-3 py-2 text-[16px] sm:text-sm text-[#111010] placeholder:text-[#857E76] transition-colors focus-visible:outline-none focus-visible:border-[#9A7B5C] focus-visible:ring-1 focus-visible:ring-[#9A7B5C]/30 disabled:cursor-not-allowed disabled:opacity-50",
         className
       )}
       {...props}
@@ -27,7 +27,7 @@ export const Textarea = React.forwardRef<
     <textarea
       ref={ref}
       className={cn(
-        "flex min-h-[96px] sm:min-h-[88px] w-full rounded-[2px] border border-[#DFD7CA] bg-[#FFFFFF] px-3 py-2.5 sm:py-2 text-[16px] sm:text-sm text-[#0E0C0B] placeholder:text-[#8E8276] transition-colors focus-visible:outline-none focus-visible:border-[#0E0C0B] focus-visible:ring-1 focus-visible:ring-[#8A5A3C]/40 disabled:cursor-not-allowed disabled:opacity-50",
+        "flex min-h-[96px] sm:min-h-[88px] w-full rounded-[6px] border border-[#E6E1D9] bg-[#FFFFFF] px-3 py-2.5 sm:py-2 text-[16px] sm:text-sm text-[#111010] placeholder:text-[#857E76] transition-colors focus-visible:outline-none focus-visible:border-[#9A7B5C] focus-visible:ring-1 focus-visible:ring-[#9A7B5C]/30 disabled:cursor-not-allowed disabled:opacity-50",
         className
       )}
       {...props}
@@ -44,7 +44,7 @@ export const Select = React.forwardRef<
     <select
       ref={ref}
       className={cn(
-        "flex h-11 sm:h-10 w-full rounded-[2px] border border-[#DFD7CA] bg-[#FFFFFF] px-3 py-2 text-[16px] sm:text-sm text-[#0E0C0B] transition-colors focus-visible:outline-none focus-visible:border-[#0E0C0B] focus-visible:ring-1 focus-visible:ring-[#8A5A3C]/40 disabled:cursor-not-allowed disabled:opacity-50",
+        "flex h-11 sm:h-10 w-full rounded-[6px] border border-[#E6E1D9] bg-[#FFFFFF] px-3 py-2 text-[16px] sm:text-sm text-[#111010] transition-colors focus-visible:outline-none focus-visible:border-[#9A7B5C] focus-visible:ring-1 focus-visible:ring-[#9A7B5C]/30 disabled:cursor-not-allowed disabled:opacity-50",
         className
       )}
       {...props}
@@ -62,7 +62,7 @@ export const Label = React.forwardRef<
   <label
     ref={ref}
     className={cn(
-      "block text-[11px] font-semibold uppercase tracking-[0.08em] text-[#4E433B] mb-1.5",
+      "block text-[11px] font-medium uppercase tracking-[0.1em] text-[#4A4540] mb-1.5",
       className
     )}
     {...props}

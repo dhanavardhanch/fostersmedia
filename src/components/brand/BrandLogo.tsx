@@ -4,7 +4,6 @@ import Image from "next/image";
 import { cn } from "@/lib/utils";
 
 interface BrandLogoProps {
-  /** "image" / "monochrome" kept backwards-compatible; always displays the real wolf-in-tuxedo TV mark clearly */
   variant?: "image" | "monochrome" | "lockup";
   theme?: "light" | "dark";
   href?: string;
@@ -14,10 +13,9 @@ interface BrandLogoProps {
 }
 
 /**
- * Displays the authentic Fosters Media wolf-in-tuxedo retro TV emblem (/public/brand/logo.png)
- * cropped tightly so the mascot is unmistakable at every size.
- * - On light/cream surfaces: uses `mix-blend-multiply` so the logo sits directly on warm paper with zero white box.
- * - On dark surfaces: frames the emblem inside a crisp warm-ivory `#FFFFFF` tile for razor-sharp contrast.
+ * Clean, high-clarity Fosters Media logo using the official wolf-in-tuxedo retro TV mark
+ * (/public/brand/logo.png). Tightly cropped so the mascot icon stands out clearly beside
+ * the modern `fosters media` wordmark without tiny duplicate text at the bottom edge.
  */
 export function BrandLogo({
   variant = "image",
@@ -28,12 +26,12 @@ export function BrandLogo({
   className,
 }: BrandLogoProps) {
   if (variant === "lockup") {
-    const dim = size === "lg" ? 180 : size === "sm" ? 96 : 132;
+    const dim = size === "lg" ? 200 : size === "sm" ? 104 : 144;
     const lockup = (
       <span
         className={cn(
-          "inline-flex items-center justify-center overflow-hidden rounded-[3px]",
-          theme === "dark" ? "bg-[#F7F3EC] p-2.5 border border-[#3E332B]" : "",
+          "inline-flex items-center justify-center overflow-hidden rounded-[6px]",
+          theme === "dark" ? "bg-[#FFFFFF] p-3 shadow-sm" : "",
           className
         )}
       >
@@ -42,10 +40,7 @@ export function BrandLogo({
           alt="Fosters Media"
           width={dim}
           height={dim}
-          className={cn(
-            "object-contain select-none",
-            theme === "light" ? "mix-blend-multiply" : "mix-blend-multiply"
-          )}
+          className="object-contain select-none mix-blend-multiply"
           priority
         />
       </span>
@@ -59,26 +54,25 @@ export function BrandLogo({
   }
 
   const boxDims = {
-    sm: "h-10 w-10",
-    md: "h-12 w-12",
-    lg: "h-14 w-14",
+    sm: "h-9 w-9",
+    md: "h-11 w-11",
+    lg: "h-13 w-13",
   };
   const imgPx = { sm: 64, md: 80, lg: 96 };
   const wordmarkSize = {
-    sm: "text-[17px]",
-    md: "text-[20px]",
-    lg: "text-[24px]",
+    sm: "text-[16px]",
+    md: "text-[19px]",
+    lg: "text-[23px]",
   };
 
   const inner = (
     <span className={cn("inline-flex items-center gap-2.5 sm:gap-3 group", className)}>
-      {/* Tight crop centered on the retro TV + wolf in tuxedo (top 72% of logo.png) */}
       <span
         className={cn(
           "relative inline-flex items-center justify-center overflow-hidden shrink-0 transition-transform duration-300 group-hover:scale-[1.04]",
           boxDims[size],
           theme === "dark"
-            ? "bg-[#F7F3EC] rounded-[3px] ring-1 ring-[#F7F3EC]/20 shadow-[0_1px_4px_rgba(0,0,0,0.4)]"
+            ? "bg-[#FFFFFF] rounded-[6px] ring-1 ring-white/15 shadow-[0_2px_10px_rgba(0,0,0,0.35)]"
             : "bg-transparent"
         )}
       >
@@ -95,9 +89,9 @@ export function BrandLogo({
       <span className="flex flex-col leading-none min-w-0">
         <span
           className={cn(
-            "font-display font-semibold tracking-[-0.035em] leading-none truncate",
+            "font-display font-medium tracking-[-0.025em] leading-none truncate",
             wordmarkSize[size],
-            theme === "dark" ? "text-[#F7F3EC]" : "text-[#0E0C0B]"
+            theme === "dark" ? "text-[#FFFFFF]" : "text-[#111010]"
           )}
         >
           fosters media
@@ -106,10 +100,10 @@ export function BrandLogo({
           <span
             className={cn(
               "text-[9.5px] uppercase tracking-[0.2em] mt-1 font-medium",
-              theme === "dark" ? "text-[#B6AA9C]" : "text-[#65594F]"
+              theme === "dark" ? "text-white/60" : "text-[#68625B]"
             )}
           >
-            Creator House · IN
+            Creator Campaigns
           </span>
         ) : null}
       </span>
@@ -120,7 +114,7 @@ export function BrandLogo({
   return (
     <Link
       href={href}
-      className="inline-flex items-center focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#8A5A3C] rounded-[3px]"
+      className="inline-flex items-center focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#9A7B5C] rounded-[4px]"
     >
       {inner}
     </Link>

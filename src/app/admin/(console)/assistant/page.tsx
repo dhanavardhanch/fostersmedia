@@ -13,12 +13,12 @@ export default async function AdminAssistantPage() {
 
   return (
     <div className="space-y-4">
-      <div className="flex flex-wrap items-end justify-between gap-3 pb-3 border-b border-[#DFD7CA]">
+      <div className="flex flex-wrap items-end justify-between gap-3 pb-3 border-b border-[#E6E1D9]">
         <div>
-          <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#8A5A3C]">
+          <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#68625B]">
             Strict Database-Only Assistant
           </p>
-          <h1 className="mt-1 font-display text-3xl tracking-[-0.03em] text-[#0E0C0B]">
+          <h1 className="mt-1 font-display text-3xl tracking-[-0.03em] text-[#111010]">
             Fosters DB Assistant
           </h1>
         </div>
@@ -32,7 +32,7 @@ export default async function AdminAssistantPage() {
         </div>
       </div>
 
-      <div className="border border-[#DFD7CA] rounded-[2px] h-[calc(100dvh-250px)] sm:h-[calc(100dvh-235px)] lg:h-[calc(100dvh-195px)] min-h-[420px] overflow-hidden">
+      <div className="border border-[#E6E1D9] rounded-[2px] h-[calc(100dvh-250px)] sm:h-[calc(100dvh-235px)] lg:h-[calc(100dvh-195px)] min-h-[420px] overflow-hidden">
         <AiAssistantPanel initialConversations={conversations} />
       </div>
     </div>

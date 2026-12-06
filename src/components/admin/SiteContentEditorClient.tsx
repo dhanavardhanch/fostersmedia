@@ -48,12 +48,12 @@ export function SiteContentEditorClient({
 
   return (
     <form onSubmit={handleSave} className="space-y-6 max-w-5xl">
-      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-3 border-b border-[#DFD7CA]">
+      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-3 border-b border-[#E6E1D9]">
         <div>
-          <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#8A5A3C]">
+          <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#68625B]">
             Public Website CMS
           </p>
-          <h1 className="mt-1 font-display text-3xl tracking-[-0.03em] text-[#0E0C0B]">
+          <h1 className="mt-1 font-display text-3xl tracking-[-0.03em] text-[#111010]">
             Site Content Editor
           </h1>
         </div>
@@ -62,7 +62,7 @@ export function SiteContentEditorClient({
             href="/"
             target="_blank"
             rel="noreferrer"
-            className="h-9 px-3.5 inline-flex items-center gap-1.5 border border-[#DFD7CA] bg-white text-xs rounded-[2px] hover:border-[#0E0C0B]"
+            className="h-9 px-3.5 inline-flex items-center gap-1.5 border border-[#E6E1D9] bg-white text-xs rounded-[2px] hover:border-[#111010]"
           >
             Preview Site <ExternalLink className="h-3.5 w-3.5" />
           </a>
@@ -147,7 +147,7 @@ export function SiteContentEditorClient({
         </CardHeader>
         <CardContent className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
           {content.stats.map((st, idx) => (
-            <div key={idx} className="border border-[#DFD7CA] bg-[#FAF7F2] p-3.5 space-y-2">
+            <div key={idx} className="border border-[#E6E1D9] bg-[#FAF8F5] p-3.5 space-y-2">
               <div>
                 <Label>Value</Label>
                 <Input
@@ -194,7 +194,7 @@ export function SiteContentEditorClient({
         </CardHeader>
         <CardContent className="space-y-4">
           {content.caseStudies.map((cs, idx) => (
-            <div key={cs.slug} className="border border-[#DFD7CA] p-4 rounded-[2px] grid sm:grid-cols-12 gap-3">
+            <div key={cs.slug} className="border border-[#E6E1D9] p-4 rounded-[2px] grid sm:grid-cols-12 gap-3">
               <div className="sm:col-span-3">
                 <Label>Brand</Label>
                 <Input

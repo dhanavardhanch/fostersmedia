@@ -70,50 +70,50 @@ export function CommandPalette({
 
   return (
     <div
-      className="fixed inset-0 z-50 bg-[#0E0C0B]/60 flex items-start justify-center pt-[12vh] px-4"
+      className="fixed inset-0 z-50 bg-[#111010]/60 flex items-start justify-center pt-[12vh] px-4"
       onMouseDown={(e) => {
         if (e.target === e.currentTarget) onOpenChange(false);
       }}
     >
       <Command
         shouldFilter={false}
-        className="w-full max-w-xl bg-[#FFFFFF] border border-[#DFD7CA] rounded-[2px] overflow-hidden"
+        className="w-full max-w-xl bg-[#FFFFFF] border border-[#E6E1D9] rounded-[2px] overflow-hidden"
       >
-        <div className="flex items-center gap-2.5 border-b border-[#EFE9DF] px-4 py-3">
-          <Search className="h-4 w-4 text-[#8E8276]" strokeWidth={1.5} />
+        <div className="flex items-center gap-2.5 border-b border-[#F0ECE5] px-4 py-3">
+          <Search className="h-4 w-4 text-[#857E76]" strokeWidth={1.5} />
           <Command.Input
             value={query}
             onValueChange={setQuery}
             autoFocus
             placeholder="Search influencers, campaigns, brands, or jump to a section..."
-            className="w-full bg-transparent text-sm text-[#0E0C0B] placeholder:text-[#8E8276] focus:outline-none"
+            className="w-full bg-transparent text-sm text-[#111010] placeholder:text-[#857E76] focus:outline-none"
           />
-          <kbd className="font-mono text-[10px] border border-[#DFD7CA] px-1.5 py-0.5 text-[#6B5F55]">
+          <kbd className="font-mono text-[10px] border border-[#E6E1D9] px-1.5 py-0.5 text-[#68625B]">
             ESC
           </kbd>
         </div>
 
         <Command.List className="max-h-[380px] overflow-y-auto p-2 space-y-2">
-          <Command.Empty className="py-8 text-center text-xs text-[#6B5F55]">
+          <Command.Empty className="py-8 text-center text-xs text-[#68625B]">
             No matching influencers, campaigns, or brands found.
           </Command.Empty>
 
           {results.campaigns.length > 0 ? (
             <Command.Group
               heading="Campaigns"
-              className="[&_[cmdk-group-heading]]:px-2 [&_[cmdk-group-heading]]:py-1.5 [&_[cmdk-group-heading]]:font-mono [&_[cmdk-group-heading]]:text-[10px] [&_[cmdk-group-heading]]:uppercase [&_[cmdk-group-heading]]:tracking-[0.14em] [&_[cmdk-group-heading]]:text-[#8E8276]"
+              className="[&_[cmdk-group-heading]]:px-2 [&_[cmdk-group-heading]]:py-1.5 [&_[cmdk-group-heading]]:font-mono [&_[cmdk-group-heading]]:text-[10px] [&_[cmdk-group-heading]]:uppercase [&_[cmdk-group-heading]]:tracking-[0.14em] [&_[cmdk-group-heading]]:text-[#857E76]"
             >
               {results.campaigns.map((c) => (
                 <Command.Item
                   key={c.id}
                   onSelect={() => go(c.href)}
-                  className="flex items-center justify-between gap-3 px-2.5 py-2 rounded-[2px] text-sm cursor-pointer aria-selected:bg-[#F7F3EC]"
+                  className="flex items-center justify-between gap-3 px-2.5 py-2 rounded-[2px] text-sm cursor-pointer aria-selected:bg-[#FAF8F5]"
                 >
                   <div className="flex items-center gap-2.5 min-w-0">
-                    <Briefcase className="h-3.5 w-3.5 text-[#8A5A3C] shrink-0" strokeWidth={1.5} />
-                    <span className="truncate font-medium text-[#0E0C0B]">{c.title}</span>
+                    <Briefcase className="h-3.5 w-3.5 text-[#68625B] shrink-0" strokeWidth={1.5} />
+                    <span className="truncate font-medium text-[#111010]">{c.title}</span>
                   </div>
-                  <span className="text-xs text-[#6B5F55] shrink-0">{c.subtitle}</span>
+                  <span className="text-xs text-[#68625B] shrink-0">{c.subtitle}</span>
                 </Command.Item>
               ))}
             </Command.Group>
@@ -122,19 +122,19 @@ export function CommandPalette({
           {results.influencers.length > 0 ? (
             <Command.Group
               heading="Influencers"
-              className="[&_[cmdk-group-heading]]:px-2 [&_[cmdk-group-heading]]:py-1.5 [&_[cmdk-group-heading]]:font-mono [&_[cmdk-group-heading]]:text-[10px] [&_[cmdk-group-heading]]:uppercase [&_[cmdk-group-heading]]:tracking-[0.14em] [&_[cmdk-group-heading]]:text-[#8E8276]"
+              className="[&_[cmdk-group-heading]]:px-2 [&_[cmdk-group-heading]]:py-1.5 [&_[cmdk-group-heading]]:font-mono [&_[cmdk-group-heading]]:text-[10px] [&_[cmdk-group-heading]]:uppercase [&_[cmdk-group-heading]]:tracking-[0.14em] [&_[cmdk-group-heading]]:text-[#857E76]"
             >
               {results.influencers.map((inf) => (
                 <Command.Item
                   key={inf.id}
                   onSelect={() => go(inf.href)}
-                  className="flex items-center justify-between gap-3 px-2.5 py-2 rounded-[2px] text-sm cursor-pointer aria-selected:bg-[#F7F3EC]"
+                  className="flex items-center justify-between gap-3 px-2.5 py-2 rounded-[2px] text-sm cursor-pointer aria-selected:bg-[#FAF8F5]"
                 >
                   <div className="flex items-center gap-2.5 min-w-0">
-                    <Users className="h-3.5 w-3.5 text-[#3B2418] shrink-0" strokeWidth={1.5} />
-                    <span className="truncate font-medium text-[#0E0C0B]">{inf.title}</span>
+                    <Users className="h-3.5 w-3.5 text-[#1D1D1B] shrink-0" strokeWidth={1.5} />
+                    <span className="truncate font-medium text-[#111010]">{inf.title}</span>
                   </div>
-                  <span className="text-xs text-[#6B5F55] shrink-0">{inf.subtitle}</span>
+                  <span className="text-xs text-[#68625B] shrink-0">{inf.subtitle}</span>
                 </Command.Item>
               ))}
             </Command.Group>
@@ -143,19 +143,19 @@ export function CommandPalette({
           {results.brands.length > 0 ? (
             <Command.Group
               heading="Brands"
-              className="[&_[cmdk-group-heading]]:px-2 [&_[cmdk-group-heading]]:py-1.5 [&_[cmdk-group-heading]]:font-mono [&_[cmdk-group-heading]]:text-[10px] [&_[cmdk-group-heading]]:uppercase [&_[cmdk-group-heading]]:tracking-[0.14em] [&_[cmdk-group-heading]]:text-[#8E8276]"
+              className="[&_[cmdk-group-heading]]:px-2 [&_[cmdk-group-heading]]:py-1.5 [&_[cmdk-group-heading]]:font-mono [&_[cmdk-group-heading]]:text-[10px] [&_[cmdk-group-heading]]:uppercase [&_[cmdk-group-heading]]:tracking-[0.14em] [&_[cmdk-group-heading]]:text-[#857E76]"
             >
               {results.brands.map((b) => (
                 <Command.Item
                   key={b.id}
                   onSelect={() => go(b.href)}
-                  className="flex items-center justify-between gap-3 px-2.5 py-2 rounded-[2px] text-sm cursor-pointer aria-selected:bg-[#F7F3EC]"
+                  className="flex items-center justify-between gap-3 px-2.5 py-2 rounded-[2px] text-sm cursor-pointer aria-selected:bg-[#FAF8F5]"
                 >
                   <div className="flex items-center gap-2.5 min-w-0">
-                    <Building2 className="h-3.5 w-3.5 text-[#6B5F55] shrink-0" strokeWidth={1.5} />
-                    <span className="truncate font-medium text-[#0E0C0B]">{b.title}</span>
+                    <Building2 className="h-3.5 w-3.5 text-[#68625B] shrink-0" strokeWidth={1.5} />
+                    <span className="truncate font-medium text-[#111010]">{b.title}</span>
                   </div>
-                  <span className="text-xs text-[#6B5F55] shrink-0">{b.subtitle}</span>
+                  <span className="text-xs text-[#68625B] shrink-0">{b.subtitle}</span>
                 </Command.Item>
               ))}
             </Command.Group>
@@ -163,7 +163,7 @@ export function CommandPalette({
 
           <Command.Group
             heading="Quick Actions"
-            className="[&_[cmdk-group-heading]]:px-2 [&_[cmdk-group-heading]]:py-1.5 [&_[cmdk-group-heading]]:font-mono [&_[cmdk-group-heading]]:text-[10px] [&_[cmdk-group-heading]]:uppercase [&_[cmdk-group-heading]]:tracking-[0.14em] [&_[cmdk-group-heading]]:text-[#8E8276]"
+            className="[&_[cmdk-group-heading]]:px-2 [&_[cmdk-group-heading]]:py-1.5 [&_[cmdk-group-heading]]:font-mono [&_[cmdk-group-heading]]:text-[10px] [&_[cmdk-group-heading]]:uppercase [&_[cmdk-group-heading]]:tracking-[0.14em] [&_[cmdk-group-heading]]:text-[#857E76]"
           >
             {[
               { label: "New Campaign Wizard", href: "/admin/campaigns/new" },
@@ -174,10 +174,10 @@ export function CommandPalette({
               <Command.Item
                 key={act.href}
                 onSelect={() => go(act.href)}
-                className="flex items-center justify-between px-2.5 py-2 rounded-[2px] text-sm cursor-pointer aria-selected:bg-[#F7F3EC]"
+                className="flex items-center justify-between px-2.5 py-2 rounded-[2px] text-sm cursor-pointer aria-selected:bg-[#FAF8F5]"
               >
                 <span>{act.label}</span>
-                <ArrowRight className="h-3.5 w-3.5 text-[#8E8276]" />
+                <ArrowRight className="h-3.5 w-3.5 text-[#857E76]" />
               </Command.Item>
             ))}
           </Command.Group>

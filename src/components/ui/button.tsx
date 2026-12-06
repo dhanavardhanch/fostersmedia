@@ -3,26 +3,26 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 
 const buttonVariants = cva(
-  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-[2px] text-sm font-medium touch-manipulation transition-[color,background-color,border-color,transform] duration-100 active:scale-[0.985] focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#8A5A3C] focus-visible:ring-offset-1 disabled:pointer-events-none disabled:opacity-45 cursor-pointer select-none",
+  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-[6px] text-sm font-medium touch-manipulation transition-[color,background-color,border-color,transform] duration-100 active:scale-[0.985] focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#9A7B5C] focus-visible:ring-offset-1 disabled:pointer-events-none disabled:opacity-45 cursor-pointer select-none",
   {
     variants: {
       variant: {
         primary:
-          "bg-[#0E0C0B] text-[#F7F3EC] hover:bg-[#3B2418] border border-[#0E0C0B]",
+          "bg-[#111010] text-[#FFFFFF] hover:bg-[#2A2724] border border-[#111010]",
         accent:
-          "bg-[#8A5A3C] text-[#FFFFFF] hover:bg-[#73492F] border border-[#8A5A3C]",
+          "bg-[#9A7B5C] text-[#FFFFFF] hover:bg-[#82664B] border border-[#9A7B5C]",
         outline:
-          "bg-transparent text-[#0E0C0B] border border-[#DFD7CA] hover:border-[#0E0C0B] hover:bg-[#EFE9DF]",
+          "bg-transparent text-[#111010] border border-[#E6E1D9] hover:border-[#111010] hover:bg-[#F2EFEA]",
         outlineDark:
-          "bg-transparent text-[#F7F3EC] border border-[#4A3D34] hover:border-[#F7F3EC] hover:bg-[#1E1916]",
+          "bg-transparent text-[#FAF8F5] border border-[#38332E] hover:border-[#FAF8F5] hover:bg-[#252220]",
         ghost:
-          "bg-transparent text-[#0E0C0B] hover:bg-[#EFE9DF] border border-transparent",
+          "bg-transparent text-[#111010] hover:bg-[#EFECE7] border border-transparent",
         ghostDark:
-          "bg-transparent text-[#F7F3EC] hover:bg-[#241E1A] border border-transparent",
+          "bg-transparent text-[#FAF8F5] hover:bg-[#252220] border border-transparent",
         subtle:
-          "bg-[#EFE9DF] text-[#0E0C0B] border border-[#DFD7CA] hover:bg-[#E5DDD0]",
+          "bg-[#EFECE7] text-[#111010] border border-[#E6E1D9] hover:bg-[#E6E1D9]",
         danger:
-          "bg-[#6B3A31] text-[#FFFFFF] hover:bg-[#572E26] border border-[#6B3A31]",
+          "bg-[#703932] text-[#FFFFFF] hover:bg-[#5C2E28] border border-[#703932]",
       },
       size: {
         sm: "h-9 sm:h-8 px-3 text-xs tracking-wide",

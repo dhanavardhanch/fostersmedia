@@ -64,19 +64,19 @@ export default async function CreatorDashboardPage() {
   return (
     <div className="space-y-7">
       {/* Greeting Header */}
-      <div className="pb-4 border-b border-[#DFD7CA] flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+      <div className="pb-4 border-b border-[#E6E1D9] flex flex-col sm:flex-row sm:items-end justify-between gap-4">
         <div>
-          <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#8A5A3C]">
+          <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#68625B]">
             Creator Portal · {influencer.handle_instagram} · {activeAssignments.length} unlocked{" "}
             {activeAssignments.length === 1 ? "campaign" : "campaigns"}
           </p>
-          <h1 className="mt-1 font-display text-3xl sm:text-4xl tracking-[-0.03em] text-[#0E0C0B]">
+          <h1 className="mt-1 font-display text-3xl sm:text-4xl tracking-[-0.03em] text-[#111010]">
             {greeting}, {firstName}.
           </h1>
         </div>
         <Link
           href="/creator/campaigns"
-          className="h-9 px-4 inline-flex items-center gap-1.5 bg-[#0E0C0B] text-[#F7F3EC] text-xs font-medium rounded-[2px] hover:bg-[#3B2418] self-start sm:self-auto"
+          className="h-9 px-4 inline-flex items-center gap-1.5 bg-[#111010] text-[#FAF8F5] text-xs font-medium rounded-[2px] hover:bg-[#1D1D1B] self-start sm:self-auto"
         >
           Assigned Campaigns <ArrowRight className="h-3.5 w-3.5" />
         </Link>
@@ -94,14 +94,14 @@ export default async function CreatorDashboardPage() {
             sub: nextPayout ? formatINR(nextPayout.amount) : "No upcoming payouts",
           },
         ].map((card) => (
-          <div key={card.label} className="bg-[#FFFFFF] border border-[#DFD7CA] p-5 rounded-[2px]">
-            <div className="font-mono text-[10px] uppercase tracking-[0.12em] text-[#6B5F55]">
+          <div key={card.label} className="bg-[#FFFFFF] border border-[#E6E1D9] p-5 rounded-[2px]">
+            <div className="font-mono text-[10px] uppercase tracking-[0.12em] text-[#68625B]">
               {card.label}
             </div>
-            <div className="mt-2 font-display text-2xl tracking-[-0.02em] text-[#0E0C0B] tabular-nums">
+            <div className="mt-2 font-display text-2xl tracking-[-0.02em] text-[#111010] tabular-nums">
               {card.value}
             </div>
-            <div className="mt-1 text-[11px] text-[#6B5F55] tabular-nums">{card.sub}</div>
+            <div className="mt-1 text-[11px] text-[#68625B] tabular-nums">{card.sub}</div>
           </div>
         ))}
       </div>
@@ -117,7 +117,7 @@ export default async function CreatorDashboardPage() {
           </CardHeader>
           <CardContent className="space-y-4">
             {activeAssignments.length === 0 ? (
-              <p className="py-6 text-xs text-[#6B5F55]">
+              <p className="py-6 text-xs text-[#68625B]">
                 No unlocked active campaigns found.
               </p>
             ) : (
@@ -132,37 +132,37 @@ export default async function CreatorDashboardPage() {
                   <Link
                     key={a.id}
                     href={`/creator/campaigns/${camp.id}`}
-                    className="block border border-[#DFD7CA] bg-[#FAF7F2] hover:border-[#0E0C0B] p-4 rounded-[2px] transition-colors space-y-3"
+                    className="block border border-[#E6E1D9] bg-[#FAF8F5] hover:border-[#111010] p-4 rounded-[2px] transition-colors space-y-3"
                   >
                     <div className="flex items-start justify-between gap-3">
                       <div>
-                        <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#8A5A3C]">
+                        <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#68625B]">
                           {camp.brand.name}
                         </span>
-                        <h3 className="font-display text-lg text-[#0E0C0B]">{camp.title}</h3>
+                        <h3 className="font-display text-lg text-[#111010]">{camp.title}</h3>
                       </div>
-                      <span className="font-mono text-xs font-medium text-[#0E0C0B] tabular-nums">
+                      <span className="font-mono text-xs font-medium text-[#111010] tabular-nums">
                         {formatINR(a.agreed_fee)}
                       </span>
                     </div>
 
                     <div className="space-y-1.5">
-                      <div className="flex justify-between text-xs text-[#4E433B]">
+                      <div className="flex justify-between text-xs text-[#4A4540]">
                         <span>
                           {approvedCount} of {totalCount} visits approved
                         </span>
                         <span className="font-mono tabular-nums">{pct}%</span>
                       </div>
-                      <div className="h-2 bg-[#DFD7CA] w-full">
-                        <div className="h-full bg-[#0E0C0B]" style={{ width: `${pct}%` }} />
+                      <div className="h-2 bg-[#E6E1D9] w-full">
+                        <div className="h-full bg-[#111010]" style={{ width: `${pct}%` }} />
                       </div>
                     </div>
 
-                    <div className="flex items-center justify-between text-[11px] text-[#6B5F55] font-mono">
+                    <div className="flex items-center justify-between text-[11px] text-[#68625B] font-mono">
                       <span>
                         {formatDateIN(camp.start_date)} – {formatDateIN(camp.end_date)}
                       </span>
-                      <span className="text-[#0E0C0B]">Open brief →</span>
+                      <span className="text-[#111010]">Open brief →</span>
                     </div>
                   </Link>
                 );
@@ -179,7 +179,7 @@ export default async function CreatorDashboardPage() {
           </CardHeader>
           <CardContent className="space-y-3">
             {actionsNeeded.length === 0 ? (
-              <p className="py-6 text-xs text-[#6B5F55]">
+              <p className="py-6 text-xs text-[#68625B]">
                 All scheduled visits have been submitted or approved.
               </p>
             ) : (
@@ -192,30 +192,30 @@ export default async function CreatorDashboardPage() {
                     href={`/creator/visits/${v.id}`}
                     className={
                       needsFix
-                        ? "block border border-[#DAC6C0] bg-[#F2EAE7] p-4 rounded-[2px] space-y-2 hover:border-[#6B3A31]"
-                        : "block border border-[#DFD7CA] bg-[#FFFFFF] p-4 rounded-[2px] space-y-2 hover:border-[#0E0C0B]"
+                        ? "block border border-[#DAC6C0] bg-[#F4ECEA] p-4 rounded-[2px] space-y-2 hover:border-[#703932]"
+                        : "block border border-[#E6E1D9] bg-[#FFFFFF] p-4 rounded-[2px] space-y-2 hover:border-[#111010]"
                     }
                   >
                     <div className="flex items-start justify-between gap-2">
-                      <div className="text-xs font-medium text-[#0E0C0B]">{v.title}</div>
+                      <div className="text-xs font-medium text-[#111010]">{v.title}</div>
                       <Badge variant={statusToBadgeVariant(v.status)}>
                         {formatStatusLabel(v.status)}
                       </Badge>
                     </div>
-                    <div className="text-[11px] text-[#6B5F55]">
+                    <div className="text-[11px] text-[#68625B]">
                       {camp?.brand.name} · {v.location}
                     </div>
                     {needsFix && v.review_note ? (
-                      <div className="flex gap-1.5 text-[11px] text-[#6B3A31] pt-1">
+                      <div className="flex gap-1.5 text-[11px] text-[#703932] pt-1">
                         <AlertCircle className="h-3.5 w-3.5 shrink-0 mt-0.5" />
                         <span>{v.review_note}</span>
                       </div>
                     ) : null}
                     <div className="pt-1 flex items-center justify-between text-[11px] font-mono">
-                      <span className="inline-flex items-center gap-1 text-[#6B5F55]">
+                      <span className="inline-flex items-center gap-1 text-[#68625B]">
                         <Calendar className="h-3 w-3" /> {formatDateIN(v.scheduled_date)}
                       </span>
-                      <span className="inline-flex items-center gap-1 text-[#8A5A3C] font-medium">
+                      <span className="inline-flex items-center gap-1 text-[#68625B] font-medium">
                         <Upload className="h-3 w-3" />{" "}
                         {needsFix ? "Re-upload proofs" : "Upload 3+ proofs"}
                       </span>

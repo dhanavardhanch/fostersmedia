@@ -164,36 +164,36 @@ export function VisitSubmissionClient({
     <div className="space-y-6 max-w-4xl">
       <Link
         href={`/creator/campaigns/${campaign.id}`}
-        className="inline-flex items-center gap-1.5 text-xs font-mono uppercase tracking-[0.12em] text-[#6B5F55] hover:text-[#0E0C0B]"
+        className="inline-flex items-center gap-1.5 text-xs font-mono uppercase tracking-[0.12em] text-[#68625B] hover:text-[#111010]"
       >
         <ArrowLeft className="h-3.5 w-3.5" /> Back to {campaign.title}
       </Link>
 
       {/* Visit Header */}
-      <div className="bg-[#FFFFFF] border border-[#DFD7CA] p-4 sm:p-6 rounded-[2px] space-y-3">
+      <div className="bg-[#FFFFFF] border border-[#E6E1D9] p-4 sm:p-6 rounded-[2px] space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <span className="font-mono text-[11px] uppercase tracking-[0.12em] text-[#8A5A3C]">
+          <span className="font-mono text-[11px] uppercase tracking-[0.12em] text-[#68625B]">
             {campaign.brand.name} · Visit #{visit.visit_number}
           </span>
           <Badge variant={statusToBadgeVariant(visit.status)}>
             {formatStatusLabel(visit.status)}
           </Badge>
         </div>
-        <h1 className="font-display text-xl sm:text-3xl tracking-[-0.02em] text-[#0E0C0B] break-words">
+        <h1 className="font-display text-xl sm:text-3xl tracking-[-0.02em] text-[#111010] break-words">
           {visit.title}
         </h1>
-        <p className="text-xs font-mono text-[#6B5F55] break-words">
+        <p className="text-xs font-mono text-[#68625B] break-words">
           Scheduled: {formatDateIN(visit.scheduled_date)} · Location: {visit.location}
         </p>
-        <div className="pt-3 border-t border-[#EFE9DF] text-sm text-[#2E2620] leading-relaxed">
-          <strong className="font-medium text-[#0E0C0B]">Brief instructions: </strong>
+        <div className="pt-3 border-t border-[#F0ECE5] text-sm text-[#2E2620] leading-relaxed">
+          <strong className="font-medium text-[#111010]">Brief instructions: </strong>
           {visit.instructions}
         </div>
 
         {visit.status === "needs_changes" && visit.review_note ? (
           <div
             role="alert"
-            className="border border-[#6B3A31] bg-[#F2EAE7] p-4 rounded-[2px] flex gap-2.5 text-xs text-[#6B3A31]"
+            className="border border-[#703932] bg-[#F4ECEA] p-4 rounded-[2px] flex gap-2.5 text-xs text-[#703932]"
           >
             <AlertCircle className="h-4 w-4 shrink-0 mt-0.5" />
             <div>
@@ -245,24 +245,24 @@ export function VisitSubmissionClient({
                 }}
                 className={
                   dragActive
-                    ? "block border-2 border-dashed border-[#8A5A3C] bg-[#FAF7F2] p-8 text-center rounded-[2px] cursor-pointer"
-                    : "block border border-dashed border-[#B6A998] bg-[#FAF7F2] hover:border-[#0E0C0B] p-8 text-center rounded-[2px] cursor-pointer transition-colors"
+                    ? "block border-2 border-dashed border-[#111010] bg-[#FAF8F5] p-8 text-center rounded-[2px] cursor-pointer"
+                    : "block border border-dashed border-[#B6A998] bg-[#FAF8F5] hover:border-[#111010] p-8 text-center rounded-[2px] cursor-pointer transition-colors"
                 }
               >
                 {uploading ? (
                   <div className="space-y-2">
-                    <Loader2 className="h-6 w-6 mx-auto animate-spin text-[#8A5A3C]" />
-                    <p className="text-xs font-mono text-[#0E0C0B]">
+                    <Loader2 className="h-6 w-6 mx-auto animate-spin text-[#68625B]" />
+                    <p className="text-xs font-mono text-[#111010]">
                       Uploading proofs... {uploadProgress}%
                     </p>
                   </div>
                 ) : (
                   <>
-                    <Upload className="h-6 w-6 mx-auto text-[#8A5A3C]" strokeWidth={1.5} />
-                    <p className="mt-2 text-sm font-medium text-[#0E0C0B]">
+                    <Upload className="h-6 w-6 mx-auto text-[#68625B]" strokeWidth={1.5} />
+                    <p className="mt-2 text-sm font-medium text-[#111010]">
                       Drag and drop at least {minRequired} proof files, or click to select
                     </p>
-                    <p className="mt-1 text-xs text-[#6B5F55]">
+                    <p className="mt-1 text-xs text-[#68625B]">
                       Select multiple files at once · JPG, PNG, WEBP, HEIC, MP4 (max 10 MB)
                     </p>
                   </>
@@ -287,11 +287,11 @@ export function VisitSubmissionClient({
                 {proofs.map((proof, index) => (
                   <div
                     key={proof.id}
-                    className="border border-[#DFD7CA] bg-[#FFFFFF] rounded-[2px] overflow-hidden flex flex-col"
+                    className="border border-[#E6E1D9] bg-[#FFFFFF] rounded-[2px] overflow-hidden flex flex-col"
                   >
-                    <div className="aspect-[4/3] bg-[#0E0C0B] relative overflow-hidden flex items-center justify-center">
+                    <div className="aspect-[4/3] bg-[#111010] relative overflow-hidden flex items-center justify-center">
                       {proof.mime_type.startsWith("video/") ? (
-                        <div className="text-[#F7F3EC] flex flex-col items-center gap-1 text-xs font-mono">
+                        <div className="text-[#FAF8F5] flex flex-col items-center gap-1 text-xs font-mono">
                           <Film className="h-6 w-6" />
                           <span>Video Clip</span>
                         </div>
@@ -310,7 +310,7 @@ export function VisitSubmissionClient({
                             setProofs((prev) => prev.filter((p) => p.id !== proof.id))
                           }
                           aria-label={`Remove proof ${index + 1}`}
-                          className="absolute top-2 right-2 p-1.5 bg-[#0E0C0B]/80 text-[#F7F3EC] hover:bg-[#6B3A31] rounded-[2px] cursor-pointer"
+                          className="absolute top-2 right-2 p-1.5 bg-[#111010]/80 text-[#FAF8F5] hover:bg-[#703932] rounded-[2px] cursor-pointer"
                         >
                           <Trash2 className="h-3.5 w-3.5" />
                         </button>
@@ -342,7 +342,7 @@ export function VisitSubmissionClient({
             ) : null}
 
             {/* Required Story Field */}
-            <div className="space-y-4 pt-3 border-t border-[#EFE9DF]">
+            <div className="space-y-4 pt-3 border-t border-[#F0ECE5]">
               <div>
                 <Label htmlFor="story-summary">
                   What did you put in your story? * (Required)
@@ -371,8 +371,8 @@ export function VisitSubmissionClient({
             </div>
 
             {canEdit ? (
-              <div className="pt-4 border-t border-[#EFE9DF] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                <p className="text-xs text-[#6B5F55]">
+              <div className="pt-4 border-t border-[#F0ECE5] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <p className="text-xs text-[#68625B]">
                   {!hasEnoughProofs
                     ? `Upload ${minRequired - proofs.length} more valid file(s) to unlock submission.`
                     : !hasStoryText

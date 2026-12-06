@@ -214,12 +214,12 @@ export function PaymentsLedgerClient({
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-3 border-b border-[#DFD7CA]">
+      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-3 border-b border-[#E6E1D9]">
         <div>
-          <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#8A5A3C]">
+          <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#68625B]">
             Finance &amp; Settlements (INR)
           </p>
-          <h1 className="mt-1 font-display text-3xl tracking-[-0.03em] text-[#0E0C0B]">
+          <h1 className="mt-1 font-display text-3xl tracking-[-0.03em] text-[#111010]">
             Payments Ledger
           </h1>
         </div>
@@ -241,12 +241,12 @@ export function PaymentsLedgerClient({
       {/* Per-Campaign Payout Summary */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
         {financials.slice(0, 4).map((f) => (
-          <div key={f.campaign_id} className="bg-[#FFFFFF] border border-[#DFD7CA] p-4 rounded-[2px]">
-            <div className="font-mono text-[10px] uppercase tracking-[0.12em] text-[#8A5A3C] truncate">
+          <div key={f.campaign_id} className="bg-[#FFFFFF] border border-[#E6E1D9] p-4 rounded-[2px]">
+            <div className="font-mono text-[10px] uppercase tracking-[0.12em] text-[#68625B] truncate">
               {f.brand_name}
             </div>
-            <div className="mt-0.5 text-sm font-medium text-[#0E0C0B] truncate">{f.title}</div>
-            <div className="mt-3 pt-2.5 border-t border-[#EFE9DF] flex justify-between text-xs font-mono tabular-nums">
+            <div className="mt-0.5 text-sm font-medium text-[#111010] truncate">{f.title}</div>
+            <div className="mt-3 pt-2.5 border-t border-[#F0ECE5] flex justify-between text-xs font-mono tabular-nums">
               <span className="text-[#344B32]">Paid: {formatINR(f.paid)}</span>
               <span className="text-[#6E5329]">Pend: {formatINR(f.pending_amount)}</span>
             </div>
@@ -255,7 +255,7 @@ export function PaymentsLedgerClient({
       </div>
 
       {/* Filters */}
-      <div className="bg-[#FFFFFF] border border-[#DFD7CA] p-3.5 sm:p-4 rounded-[2px] flex flex-col sm:flex-row sm:flex-wrap gap-2.5 sm:gap-3 sm:items-center">
+      <div className="bg-[#FFFFFF] border border-[#E6E1D9] p-3.5 sm:p-4 rounded-[2px] flex flex-col sm:flex-row sm:flex-wrap gap-2.5 sm:gap-3 sm:items-center">
         <Select
           value={campaignFilter}
           onChange={(e) => setCampaignFilter(e.target.value)}
@@ -279,9 +279,9 @@ export function PaymentsLedgerClient({
           <option value="paid">Paid</option>
           <option value="failed">Failed</option>
         </Select>
-        <span className="text-xs font-mono text-[#6B5F55] sm:ml-auto tabular-nums">
+        <span className="text-xs font-mono text-[#68625B] sm:ml-auto tabular-nums">
           {filtered.length} entries · Total{" "}
-          <strong className="text-[#0E0C0B]">
+          <strong className="text-[#111010]">
             {formatINR(filtered.reduce((s, p) => s + p.amount, 0))}
           </strong>
         </span>
@@ -292,7 +292,7 @@ export function PaymentsLedgerClient({
         {filtered.map((p) => (
           <div
             key={p.id}
-            className="bg-[#FFFFFF] border border-[#DFD7CA] p-4 rounded-[2px] space-y-3"
+            className="bg-[#FFFFFF] border border-[#E6E1D9] p-4 rounded-[2px] space-y-3"
           >
             <div className="flex items-start justify-between gap-2">
               <div className="flex items-start gap-2.5 min-w-0">
@@ -308,10 +308,10 @@ export function PaymentsLedgerClient({
                   />
                 ) : null}
                 <div className="min-w-0">
-                  <div className="font-semibold text-sm text-[#0E0C0B] truncate">
+                  <div className="font-semibold text-sm text-[#111010] truncate">
                     {p.influencerName}
                   </div>
-                  <div className="text-xs text-[#6B5F55] truncate">
+                  <div className="text-xs text-[#68625B] truncate">
                     {p.brandName} · {p.campaignTitle}
                   </div>
                 </div>
@@ -320,16 +320,16 @@ export function PaymentsLedgerClient({
                 {p.status}
               </Badge>
             </div>
-            <div className="flex items-center justify-between pt-2 border-t border-[#EFE9DF] text-xs tabular-nums">
-              <div className="text-[#6B5F55]">
+            <div className="flex items-center justify-between pt-2 border-t border-[#F0ECE5] text-xs tabular-nums">
+              <div className="text-[#68625B]">
                 <span className="capitalize">{p.type}</span> · {formatDateIN(p.paid_at || p.due_date)}
                 {p.status === "paid" ? (
-                  <div className="text-[11px] font-mono text-[#4E433B] mt-0.5 break-all">
+                  <div className="text-[11px] font-mono text-[#4A4540] mt-0.5 break-all">
                     {(p.method || "").toUpperCase()} · {p.reference_no}
                   </div>
                 ) : null}
               </div>
-              <div className="font-display text-lg text-[#0E0C0B] shrink-0">
+              <div className="font-display text-lg text-[#111010] shrink-0">
                 {formatINR(p.amount)}
               </div>
             </div>
@@ -355,10 +355,10 @@ export function PaymentsLedgerClient({
       </div>
 
       {/* Desktop Ledger Table */}
-      <div className="hidden md:block bg-[#FFFFFF] border border-[#DFD7CA] rounded-[2px] overflow-x-auto touch-scroll-x">
+      <div className="hidden md:block bg-[#FFFFFF] border border-[#E6E1D9] rounded-[2px] overflow-x-auto touch-scroll-x">
         <table className="w-full text-xs">
           <thead>
-            <tr className="bg-[#FAF7F2] border-b border-[#DFD7CA] text-left font-mono text-[10px] uppercase text-[#6B5F55]">
+            <tr className="bg-[#FAF8F5] border-b border-[#E6E1D9] text-left font-mono text-[10px] uppercase text-[#68625B]">
               <th className="p-3.5 w-8"></th>
               <th className="p-3.5">Creator</th>
               <th className="p-3.5">Campaign</th>
@@ -370,9 +370,9 @@ export function PaymentsLedgerClient({
               <th className="p-3.5 text-right">Action</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-[#EFE9DF]">
+          <tbody className="divide-y divide-[#F0ECE5]">
             {filtered.map((p) => (
-              <tr key={p.id} className="hover:bg-[#FAF7F2]/60">
+              <tr key={p.id} className="hover:bg-[#FAF8F5]/60">
                 <td className="p-3.5">
                   {p.status !== "paid" ? (
                     <input
@@ -385,29 +385,29 @@ export function PaymentsLedgerClient({
                   ) : null}
                 </td>
                 <td className="p-3.5">
-                  <div className="font-medium text-[#0E0C0B]">{p.influencerName}</div>
-                  <div className="font-mono text-[10px] text-[#6B5F55]">{p.influencerHandle}</div>
+                  <div className="font-medium text-[#111010]">{p.influencerName}</div>
+                  <div className="font-mono text-[10px] text-[#68625B]">{p.influencerHandle}</div>
                 </td>
                 <td className="p-3.5">
-                  <div className="text-[#0E0C0B]">{p.campaignTitle}</div>
-                  <div className="text-[10px] text-[#6B5F55]">{p.brandName}</div>
+                  <div className="text-[#111010]">{p.campaignTitle}</div>
+                  <div className="text-[10px] text-[#68625B]">{p.brandName}</div>
                 </td>
                 <td className="p-3.5 capitalize">{p.type}</td>
                 <td className="p-3.5 font-mono tabular-nums">
                   {formatDateIN(p.paid_at || p.due_date)}
                 </td>
-                <td className="p-3.5 font-mono text-[#4E433B]">
+                <td className="p-3.5 font-mono text-[#4A4540]">
                   {p.status === "paid"
                     ? `${(p.method || "").toUpperCase()} · ${p.reference_no}`
                     : "—"}
                   {p.override_unapproved ? (
-                    <span className="ml-1.5 text-[10px] text-[#6B3A31]">(override)</span>
+                    <span className="ml-1.5 text-[10px] text-[#703932]">(override)</span>
                   ) : null}
                 </td>
                 <td className="p-3.5">
                   <Badge variant={statusToBadgeVariant(p.status)}>{p.status}</Badge>
                 </td>
-                <td className="p-3.5 text-right font-mono font-medium tabular-nums text-[#0E0C0B]">
+                <td className="p-3.5 text-right font-mono font-medium tabular-nums text-[#111010]">
                   {formatINR(p.amount)}
                 </td>
                 <td className="p-3.5 text-right">
@@ -499,7 +499,7 @@ export function PaymentsLedgerClient({
             <Label>Notes</Label>
             <Textarea rows={2} value={newNotes} onChange={(e) => setNewNotes(e.target.value)} />
           </div>
-          <div className="flex justify-end gap-2 pt-3 border-t border-[#EFE9DF]">
+          <div className="flex justify-end gap-2 pt-3 border-t border-[#F0ECE5]">
             <Button type="button" variant="outline" onClick={() => setAddOpen(false)}>
               Cancel
             </Button>
@@ -525,7 +525,7 @@ export function PaymentsLedgerClient({
           {overrideWarning ? (
             <div
               role="alert"
-              className="border border-[#6B3A31] bg-[#F2EAE7] p-4 rounded-[2px] space-y-3 text-xs text-[#6B3A31]"
+              className="border border-[#703932] bg-[#F4ECEA] p-4 rounded-[2px] space-y-3 text-xs text-[#703932]"
             >
               <div className="flex gap-2">
                 <AlertTriangle className="h-4 w-4 shrink-0 mt-0.5" />
@@ -545,7 +545,7 @@ export function PaymentsLedgerClient({
                   placeholder="Mandatory audit reason for override..."
                   value={overrideReason}
                   onChange={(e) => setOverrideReason(e.target.value)}
-                  className="bg-white text-[#0E0C0B]"
+                  className="bg-white text-[#111010]"
                 />
               ) : null}
             </div>
@@ -572,7 +572,7 @@ export function PaymentsLedgerClient({
               onChange={(e) => setPayRef(e.target.value)}
             />
           </div>
-          <div className="flex justify-end gap-2 pt-3 border-t border-[#EFE9DF]">
+          <div className="flex justify-end gap-2 pt-3 border-t border-[#F0ECE5]">
             <Button type="button" variant="outline" onClick={() => setMarkTarget(null)}>
               Cancel
             </Button>
@@ -610,7 +610,7 @@ export function PaymentsLedgerClient({
               onChange={(e) => setBulkPrefix(e.target.value)}
             />
           </div>
-          <div className="flex justify-end gap-2 pt-3 border-t border-[#EFE9DF]">
+          <div className="flex justify-end gap-2 pt-3 border-t border-[#F0ECE5]">
             <Button type="button" variant="outline" onClick={() => setBulkOpen(false)}>
               Cancel
             </Button>

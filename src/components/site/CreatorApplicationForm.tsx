@@ -60,9 +60,9 @@ export function CreatorApplicationForm() {
 
   if (submitted) {
     return (
-      <div className="border border-[#DFD7CA] bg-[#FFFFFF] p-8 sm:p-10 rounded-[2px] space-y-4">
+      <div className="border border-[#DFDDD6] bg-[#FFFFFF] p-8 sm:p-10 rounded-[2px] space-y-4">
         <CheckCircle2 className="h-7 w-7 text-[#344B32]" strokeWidth={1.5} />
-        <h3 className="font-display text-2xl tracking-[-0.02em] text-[#0E0C0B]">
+        <h3 className="font-display text-2xl tracking-[-0.02em] text-[#0D0D0C]">
           Application logged with our casting desk.
         </h3>
         <p className="text-sm text-[#4E433B] leading-relaxed">
@@ -77,7 +77,7 @@ export function CreatorApplicationForm() {
   return (
     <form
       onSubmit={handleSubmit}
-      className="border border-[#DFD7CA] bg-[#FFFFFF] p-7 sm:p-10 rounded-[2px] space-y-5"
+      className="border border-[#DFDDD6] bg-[#FFFFFF] p-7 sm:p-10 rounded-[2px] space-y-5"
     >
       {/* Hidden honeypot field */}
       <input

@@ -56,7 +56,7 @@ function renderRichLines(text: string) {
         {tokens.map((tok, ti) => {
           if (tok.startsWith("**") && tok.endsWith("**")) {
             return (
-              <strong key={ti} className="font-semibold text-[#0E0C0B]">
+              <strong key={ti} className="font-semibold text-[#111010]">
                 {tok.slice(2, -2)}
               </strong>
             );
@@ -65,7 +65,7 @@ function renderRichLines(text: string) {
             return (
               <code
                 key={ti}
-                className="font-mono text-[11px] bg-[#EFE9DF] px-1 py-0.5 rounded-[2px] text-[#3B2418]"
+                className="font-mono text-[11px] bg-[#F0ECE5] px-1 py-0.5 rounded-[2px] text-[#1D1D1B]"
               >
                 {tok.slice(1, -1)}
               </code>
@@ -73,7 +73,7 @@ function renderRichLines(text: string) {
           }
           if (tok.startsWith("*") && tok.endsWith("*") && tok.length > 2) {
             return (
-              <em key={ti} className="text-[#6B5F55]">
+              <em key={ti} className="text-[#68625B]">
                 {tok.slice(1, -1)}
               </em>
             );
@@ -272,8 +272,8 @@ export function AiAssistantPanel({
     <div className="flex h-full bg-[#FFFFFF]">
       {/* Conversation Sidebar on full-page view */}
       {!compact ? (
-        <div className="hidden md:flex w-64 flex-col border-r border-[#DFD7CA] bg-[#FAF7F2] shrink-0">
-          <div className="p-3 border-b border-[#DFD7CA]">
+        <div className="hidden md:flex w-64 flex-col border-r border-[#E6E1D9] bg-[#FAF8F5] shrink-0">
+          <div className="p-3 border-b border-[#E6E1D9]">
             <Button
               variant="primary"
               size="sm"
@@ -286,9 +286,9 @@ export function AiAssistantPanel({
               <Plus className="h-3.5 w-3.5" /> New Thread
             </Button>
           </div>
-          <div className="flex-1 overflow-y-auto divide-y divide-[#EFE9DF]">
+          <div className="flex-1 overflow-y-auto divide-y divide-[#F0ECE5]">
             {conversations.length === 0 ? (
-              <p className="p-4 text-xs text-[#6B5F55]">
+              <p className="p-4 text-xs text-[#68625B]">
                 Your DB assistant threads appear here.
               </p>
             ) : (
@@ -298,14 +298,14 @@ export function AiAssistantPanel({
                   type="button"
                   onClick={() => loadConversation(conv.id)}
                   className={cn(
-                    "w-full text-left px-3.5 py-3 text-xs hover:bg-[#EFE9DF] cursor-pointer",
+                    "w-full text-left px-3.5 py-3 text-xs hover:bg-[#F0ECE5] cursor-pointer",
                     activeConvId === conv.id
-                      ? "bg-[#EFE9DF] font-medium text-[#0E0C0B]"
-                      : "text-[#4E433B]"
+                      ? "bg-[#F0ECE5] font-medium text-[#111010]"
+                      : "text-[#4A4540]"
                   )}
                 >
                   <div className="truncate">{conv.title}</div>
-                  <div className="mt-0.5 font-mono text-[10px] text-[#8E8276]">
+                  <div className="mt-0.5 font-mono text-[10px] text-[#857E76]">
                     {conv.model}
                   </div>
                 </button>
@@ -318,7 +318,7 @@ export function AiAssistantPanel({
       {/* Main Chat Pane */}
       <div className="flex-1 flex flex-col min-w-0 h-full">
         {!compact ? (
-          <div className="md:hidden px-3 py-2 border-b border-[#DFD7CA] bg-[#FAF7F2] flex items-center gap-2 shrink-0">
+          <div className="md:hidden px-3 py-2 border-b border-[#E6E1D9] bg-[#FAF8F5] flex items-center gap-2 shrink-0">
             <select
               aria-label="Switch assistant thread"
               value={activeConvId || ""}
@@ -330,7 +330,7 @@ export function AiAssistantPanel({
                   loadConversation(e.target.value);
                 }
               }}
-              className="flex-1 min-w-0 h-9 bg-[#FFFFFF] border border-[#DFD7CA] px-2.5 text-xs rounded-[2px]"
+              className="flex-1 min-w-0 h-9 bg-[#FFFFFF] border border-[#E6E1D9] px-2.5 text-xs rounded-[2px]"
             >
               <option value="">New conversation thread</option>
               {conversations.map((c) => (
@@ -357,13 +357,13 @@ export function AiAssistantPanel({
           {messages.length === 0 ? (
             <div className="py-6 space-y-5">
               <div className="space-y-1.5">
-                <div className="inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.16em] text-[#8A5A3C]">
+                <div className="inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.16em] text-[#68625B]">
                   <Bot className="h-3.5 w-3.5" /> DB-Only Intelligence · Zero Hallucination
                 </div>
-                <h3 className="font-display text-2xl tracking-[-0.02em] text-[#0E0C0B]">
+                <h3 className="font-display text-2xl tracking-[-0.02em] text-[#111010]">
                   Ask only about your Fosters Media database.
                 </h3>
-                <p className="text-xs text-[#6B5F55] leading-relaxed max-w-lg">
+                <p className="text-xs text-[#68625B] leading-relaxed max-w-lg">
                   Every answer is pulled live from your database tables with exact sources and
                   filters cited. Off-topic general questions and encrypted secrets (bank numbers,
                   PAN, raw PINs) are automatically blocked.
@@ -376,7 +376,7 @@ export function AiAssistantPanel({
                     key={p}
                     type="button"
                     onClick={() => sendPrompt(p)}
-                    className="text-left border border-[#DFD7CA] bg-[#FAF7F2] hover:border-[#0E0C0B] hover:bg-[#FFFFFF] p-3 rounded-[2px] text-xs text-[#2E2620] transition-colors cursor-pointer"
+                    className="text-left border border-[#E6E1D9] bg-[#FAF8F5] hover:border-[#111010] hover:bg-[#FFFFFF] p-3 rounded-[2px] text-xs text-[#2E2620] transition-colors cursor-pointer"
                   >
                     {p}
                   </button>
@@ -396,8 +396,8 @@ export function AiAssistantPanel({
                   className={cn(
                     "max-w-[92%] rounded-[2px] px-4 py-3 text-sm leading-relaxed",
                     m.role === "user"
-                      ? "bg-[#0E0C0B] text-[#F7F3EC]"
-                      : "bg-[#FAF7F2] border border-[#DFD7CA] text-[#0E0C0B] w-full"
+                      ? "bg-[#111010] text-[#FAF8F5]"
+                      : "bg-[#FAF8F5] border border-[#E6E1D9] text-[#111010] w-full"
                   )}
                 >
                   {m.tool_calls && m.tool_calls.length > 0 ? (
@@ -405,9 +405,9 @@ export function AiAssistantPanel({
                       {m.tool_calls.map((t, idx) => (
                         <span
                           key={`${t.name}-${idx}`}
-                          className="inline-flex items-center gap-1 font-mono text-[10px] bg-[#FFFFFF] border border-[#DFD7CA] px-2 py-0.5 text-[#4E433B]"
+                          className="inline-flex items-center gap-1 font-mono text-[10px] bg-[#FFFFFF] border border-[#E6E1D9] px-2 py-0.5 text-[#4A4540]"
                         >
-                          <Database className="h-2.5 w-2.5 text-[#8A5A3C]" />
+                          <Database className="h-2.5 w-2.5 text-[#68625B]" />
                           {t.name}
                         </span>
                       ))}
@@ -428,30 +428,30 @@ export function AiAssistantPanel({
                   {m.structured?.tables?.map((tbl) => (
                     <div
                       key={tbl.title}
-                      className="mt-4 border border-[#DFD7CA] bg-[#FFFFFF] rounded-[2px] overflow-hidden"
+                      className="mt-4 border border-[#E6E1D9] bg-[#FFFFFF] rounded-[2px] overflow-hidden"
                     >
-                      <div className="px-3 py-2 border-b border-[#EFE9DF] font-mono text-[10px] uppercase tracking-[0.14em] text-[#6B5F55]">
+                      <div className="px-3 py-2 border-b border-[#F0ECE5] font-mono text-[10px] uppercase tracking-[0.14em] text-[#68625B]">
                         {tbl.title}
                       </div>
                       <div className="overflow-x-auto">
                         <table className="w-full text-xs">
                           <thead>
-                            <tr className="border-b border-[#EFE9DF] bg-[#FAF7F2] text-left">
+                            <tr className="border-b border-[#F0ECE5] bg-[#FAF8F5] text-left">
                               {tbl.columns.map((col) => (
                                 <th
                                   key={col}
-                                  className="px-3 py-2 font-mono text-[10px] uppercase tracking-wider text-[#6B5F55]"
+                                  className="px-3 py-2 font-mono text-[10px] uppercase tracking-wider text-[#68625B]"
                                 >
                                   {col}
                                 </th>
                               ))}
                             </tr>
                           </thead>
-                          <tbody className="divide-y divide-[#EFE9DF]">
+                          <tbody className="divide-y divide-[#F0ECE5]">
                             {tbl.rows.map((row, ri) => (
                               <tr key={ri}>
                                 {tbl.columns.map((col) => (
-                                  <td key={col} className="px-3 py-2 tabular-nums text-[#0E0C0B]">
+                                  <td key={col} className="px-3 py-2 tabular-nums text-[#111010]">
                                     {String(row[col] ?? "—")}
                                   </td>
                                 ))}
@@ -465,8 +465,8 @@ export function AiAssistantPanel({
 
                   {/* Inline Compact Chart */}
                   {m.structured?.chart && m.structured.chart.data.length > 0 ? (
-                    <div className="mt-4 border border-[#DFD7CA] bg-[#FFFFFF] p-3 rounded-[2px]">
-                      <div className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#6B5F55] mb-2">
+                    <div className="mt-4 border border-[#E6E1D9] bg-[#FFFFFF] p-3 rounded-[2px]">
+                      <div className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#68625B] mb-2">
                         {m.structured.chart.title}
                       </div>
                       <div className="h-44 w-full">
@@ -474,9 +474,9 @@ export function AiAssistantPanel({
                           <BarChart data={m.structured.chart.data}>
                             <XAxis
                               dataKey={m.structured.chart.xKey}
-                              tick={{ fontSize: 10, fill: "#6B5F55" }}
+                              tick={{ fontSize: 10, fill: "#68625B" }}
                             />
-                            <YAxis tick={{ fontSize: 10, fill: "#6B5F55" }} />
+                            <YAxis tick={{ fontSize: 10, fill: "#68625B" }} />
                             <Tooltip
                               formatter={(val: unknown) =>
                                 typeof val === "number" && val >= 1000
@@ -486,7 +486,7 @@ export function AiAssistantPanel({
                             />
                             <Bar
                               dataKey={m.structured.chart.yKey}
-                              fill="#3B2418"
+                              fill="#1D1D1B"
                               isAnimationActive={false}
                             />
                           </BarChart>
@@ -497,12 +497,12 @@ export function AiAssistantPanel({
 
                   {/* Deep Links */}
                   {m.structured?.links && m.structured.links.length > 0 ? (
-                    <div className="mt-3 pt-2.5 border-t border-[#EFE9DF] flex flex-wrap gap-2">
+                    <div className="mt-3 pt-2.5 border-t border-[#F0ECE5] flex flex-wrap gap-2">
                       {m.structured.links.map((lk) => (
                         <Link
                           key={lk.href + lk.label}
                           href={lk.href}
-                          className="inline-flex items-center gap-1 text-[11px] font-mono bg-[#FFFFFF] border border-[#DFD7CA] px-2.5 py-1 hover:border-[#0E0C0B] text-[#0E0C0B]"
+                          className="inline-flex items-center gap-1 text-[11px] font-mono bg-[#FFFFFF] border border-[#E6E1D9] px-2.5 py-1 hover:border-[#111010] text-[#111010]"
                         >
                           {lk.label} <ArrowUpRight className="h-3 w-3" />
                         </Link>
@@ -512,19 +512,19 @@ export function AiAssistantPanel({
 
                   {/* Proposed Write Action Card (requires explicit Admin confirmation) */}
                   {m.proposed_action ? (
-                    <div className="mt-4 border border-[#8A5A3C] bg-[#FFFFFF] p-4 rounded-[2px] space-y-3">
+                    <div className="mt-4 border border-[#111010] bg-[#FFFFFF] p-4 rounded-[2px] space-y-3">
                       <div className="flex items-center justify-between">
-                        <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#8A5A3C]">
+                        <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#68625B]">
                           Proposed Action — Confirmation Required
                         </span>
-                        <span className="font-mono text-[10px] text-[#6B5F55]">
+                        <span className="font-mono text-[10px] text-[#68625B]">
                           {m.proposed_action.type}
                         </span>
                       </div>
-                      <p className="text-xs font-medium text-[#0E0C0B]">
+                      <p className="text-xs font-medium text-[#111010]">
                         {m.proposed_action.summary}
                       </p>
-                      <pre className="text-[11px] font-mono bg-[#FAF7F2] border border-[#EFE9DF] p-2.5 overflow-x-auto text-[#4E433B]">
+                      <pre className="text-[11px] font-mono bg-[#FAF8F5] border border-[#F0ECE5] p-2.5 overflow-x-auto text-[#4A4540]">
                         {JSON.stringify(m.proposed_action.payload, null, 2)}
                       </pre>
                       {m.proposed_action.executed ? (
@@ -560,7 +560,7 @@ export function AiAssistantPanel({
             e.preventDefault();
             sendPrompt(input);
           }}
-          className="p-3 sm:p-3.5 pb-[calc(0.75rem+env(safe-area-inset-bottom,0px))] sm:pb-3.5 border-t border-[#DFD7CA] bg-[#FAF7F2] flex items-center gap-2 shrink-0"
+          className="p-3 sm:p-3.5 pb-[calc(0.75rem+env(safe-area-inset-bottom,0px))] sm:pb-3.5 border-t border-[#E6E1D9] bg-[#FAF8F5] flex items-center gap-2 shrink-0"
         >
           <input
             type="text"
@@ -568,7 +568,7 @@ export function AiAssistantPanel({
             onChange={(e) => setInput(e.target.value)}
             disabled={streaming}
             placeholder="Ask about campaigns, creators, visits, INR payouts, leads, or audit logs..."
-            className="flex-1 min-w-0 h-11 sm:h-10 bg-[#FFFFFF] border border-[#DFD7CA] px-3 text-[16px] sm:text-sm rounded-[2px] focus:outline-none focus:border-[#0E0C0B]"
+            className="flex-1 min-w-0 h-11 sm:h-10 bg-[#FFFFFF] border border-[#E6E1D9] px-3 text-[16px] sm:text-sm rounded-[2px] focus:outline-none focus:border-[#111010]"
           />
           <Button type="submit" variant="primary" size="md" disabled={streaming || !input.trim()}>
             {streaming ? (
